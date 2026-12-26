@@ -1,0 +1,134 @@
+{
+  "accountId": [
+    "Account ID",
+    "a.account_id"
+  ],
+  "accountNumber": [
+    "Account number",
+    "a.account_number"
+  ],
+  "accountName": [
+    "Account name",
+    "a.account_name"
+  ],
+  "accountStatus": [
+    "Account status",
+    "a.account_status"
+  ],
+  "accountOpenDate": [
+    "Account open date",
+    "a.date_account_open"
+  ],
+  "accountGroupCode": [
+    "Account group code",
+    "a.account_group_code"
+  ],
+  "accountTypeCode": [
+    "Account type code",
+    "a.account_type_code"
+  ],
+  "accountCategory": [
+    "Account category",
+    "{{gold_category}}"
+  ],
+  "baseCurrency": [
+    "Base currency",
+    "a.base_currency"
+  ],
+  "dealerCode": [
+    "Dealer code",
+    "a.dealer_code"
+  ],
+  "clientId": [
+    "Client ID",
+    "c.customer_id"
+  ],
+  "clientKey": [
+    "Client key",
+    "c.customer_key"
+  ],
+  "title": [
+    "Title",
+    "coalesce(c.title, a.title)"
+  ],
+  "clientName": [
+    "Client name",
+    "coalesce(c.name, a.account_name)"
+  ],
+  "idType": [
+    "ID type",
+    "coalesce(c.id_type, a.id_type)"
+  ],
+  "idNumber": [
+    "ID number",
+    "coalesce(c.id_number, a.id_number)"
+  ],
+  "idIssuingCountry": [
+    "ID issuing country",
+    "coalesce(c.id_issuing_country, a.id_issuing_country)"
+  ],
+  "idExpiryDate": [
+    "ID expiry date",
+    "coalesce(c.id_expiry_date, a.id_expired_date)"
+  ],
+  "dateOfBirth": [
+    "Date of birth",
+    "c.date_of_birth"
+  ],
+  "countryOfBirth": [
+    "Country of birth",
+    "c.country_of_birth"
+  ],
+  "nationality": [
+    "Nationality",
+    "coalesce(c.nationality, a.nationality)"
+  ],
+  "permanentResident": [
+    "Permanent resident",
+    "c.pr_status"
+  ],
+  "residenceCountry": [
+    "Residence country",
+    "coalesce(c.residence_country, a.residence_country)"
+  ],
+  "gender": [
+    "Gender",
+    "c.gender"
+  ],
+  "maritalStatus": [
+    "Marital status",
+    "c.marital_status"
+  ],
+  "residentialAddress": [
+    "Residential address",
+    "c.residential_address"
+  ],
+  "email": [
+    "Email",
+    "coalesce(c.email, a.email)"
+  ],
+  "mobilePhone": [
+    "Mobile phone",
+    "coalesce(c.mobile_phone, a.mobile_phone)"
+  ],
+  "officePhone": [
+    "Office phone",
+    "coalesce(c.office_phone, a.office_phone)"
+  ],
+  "specialCode": [
+    "Special code",
+    "a.special_code"
+  ],
+  "specialIndicator1": [
+    "Special indicator 1",
+    "a.special_indicator_1"
+  ],
+  "specialIndicator2": [
+    "Special indicator 2",
+    "a.special_indicator_2"
+  ],
+  "relationship": [
+    "Relationship",
+    "a.relationship"
+  ]
+}

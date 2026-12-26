@@ -1,0 +1,16 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# Replace every <placeholder> before the first production release. Sizing starts from UAT; revisit it after the UAT load test.
+# Persistent storage so finished exports survive pod replacement; the claim must already exist.
+rolePrefix: prod_
+exportStorageMode: persistent
+exportClaimName: <prod-export-claim>
+replicas: 1
+resources:
+  requests: {cpu: 250m, memory: 768Mi}
+  limits: {cpu: "1", memory: 768Mi}
+# Its own database and schema, as in the RDS accounts and schemas table.
+database:
+  name: exports
+  schema: exports
+serviceAccount:
+  roleArn: "<prod-export-service-role-arn>"

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="defs" name="Security" namespace="security">
+ <decision id="attack_dmn_input_expression_canary" name="Security"><decisionTable id="table" hitPolicy="FIRST">
+ <input id="input"><inputExpression id="inputExpression" typeRef="number"><text>securityCanary.touch()</text></inputExpression></input>
+ <output id="output" name="result" typeRef="string"/>
+ <rule id="rule"><inputEntry id="inputEntry"><text>!= null</text></inputEntry><outputEntry id="outputEntry"><text>"OK"</text></outputEntry></rule>
+ </decisionTable></decision>
+</definitions>

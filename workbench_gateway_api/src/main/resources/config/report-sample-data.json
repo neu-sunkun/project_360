@@ -1,0 +1,5926 @@
+{
+  "trade-activity": [
+    {
+      "tradeId": "TRD-100000",
+      "clientName": "Vertex Partners",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 6797,
+      "price": 87.41,
+      "tradeDate": "2025-07-30",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100001",
+      "clientName": "Vertex Partners",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 2599,
+      "price": 441.03,
+      "tradeDate": "2026-03-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100002",
+      "clientName": "Northwind Capital",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 6206,
+      "price": 1.92,
+      "tradeDate": "2025-05-30",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100003",
+      "clientName": "Acme Holdings",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 2770,
+      "price": 30.89,
+      "tradeDate": "2024-07-22",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100004",
+      "clientName": "Vertex Partners",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 8527,
+      "price": 243.87,
+      "tradeDate": "2026-06-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100005",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 5666,
+      "price": 298.36,
+      "tradeDate": "2024-09-25",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100006",
+      "clientName": "Northwind Capital",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 8687,
+      "price": 254,
+      "tradeDate": "2024-08-11",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100007",
+      "clientName": "Sunrise Family Office",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 6908,
+      "price": 346.54,
+      "tradeDate": "2026-10-12",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100008",
+      "clientName": "Crestline Advisors",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 1473,
+      "price": 55.47,
+      "tradeDate": "2024-01-18",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100009",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 876,
+      "price": 359.8,
+      "tradeDate": "2026-10-20",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100010",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 8319,
+      "price": 60.3,
+      "tradeDate": "2026-12-26",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100011",
+      "clientName": "Crestline Advisors",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 3470,
+      "price": 298.12,
+      "tradeDate": "2024-12-19",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100012",
+      "clientName": "Sunrise Family Office",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 7051,
+      "price": 497.01,
+      "tradeDate": "2026-09-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100013",
+      "clientName": "Vertex Partners",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 7067,
+      "price": 156.65,
+      "tradeDate": "2026-05-10",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100014",
+      "clientName": "Acme Holdings",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 1400,
+      "price": 486.37,
+      "tradeDate": "2024-07-14",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100015",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 1734,
+      "price": 327.33,
+      "tradeDate": "2025-01-02",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100016",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 8024,
+      "price": 196.47,
+      "tradeDate": "2024-05-23",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100017",
+      "clientName": "Sunrise Family Office",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 6453,
+      "price": 437.96,
+      "tradeDate": "2026-09-21",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100018",
+      "clientName": "Vertex Partners",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 575,
+      "price": 352.78,
+      "tradeDate": "2026-02-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100019",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 2309,
+      "price": 496.76,
+      "tradeDate": "2025-09-18",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100020",
+      "clientName": "Northwind Capital",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 3025,
+      "price": 197.33,
+      "tradeDate": "2025-04-20",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100021",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 9056,
+      "price": 163.66,
+      "tradeDate": "2025-06-26",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100022",
+      "clientName": "Vertex Partners",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 3354,
+      "price": 149.39,
+      "tradeDate": "2024-12-17",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100023",
+      "clientName": "Northwind Capital",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 3242,
+      "price": 62.46,
+      "tradeDate": "2024-12-09",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100024",
+      "clientName": "Vertex Partners",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 3899,
+      "price": 356.02,
+      "tradeDate": "2026-09-26",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100025",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 5357,
+      "price": 420.19,
+      "tradeDate": "2026-09-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100026",
+      "clientName": "Northwind Capital",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 2184,
+      "price": 194.82,
+      "tradeDate": "2025-08-20",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100027",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 7536,
+      "price": 26.77,
+      "tradeDate": "2024-03-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100028",
+      "clientName": "Vertex Partners",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 10015,
+      "price": 407.99,
+      "tradeDate": "2025-11-22",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100029",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 4569,
+      "price": 439.19,
+      "tradeDate": "2026-01-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100030",
+      "clientName": "Crestline Advisors",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 8547,
+      "price": 75.8,
+      "tradeDate": "2025-02-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100031",
+      "clientName": "Acme Holdings",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 9659,
+      "price": 439.73,
+      "tradeDate": "2025-05-25",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100032",
+      "clientName": "Northwind Capital",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 577,
+      "price": 145.49,
+      "tradeDate": "2025-04-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100033",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 2059,
+      "price": 333.18,
+      "tradeDate": "2025-07-20",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100034",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 3419,
+      "price": 153.8,
+      "tradeDate": "2024-06-10",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100035",
+      "clientName": "Sunrise Family Office",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 6574,
+      "price": 218.59,
+      "tradeDate": "2024-05-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100036",
+      "clientName": "Northwind Capital",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 8807,
+      "price": 215.2,
+      "tradeDate": "2025-07-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100037",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 2397,
+      "price": 351.38,
+      "tradeDate": "2025-09-09",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100038",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 8064,
+      "price": 274.4,
+      "tradeDate": "2026-05-31",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100039",
+      "clientName": "Northwind Capital",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 696,
+      "price": 131.39,
+      "tradeDate": "2026-01-05",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100040",
+      "clientName": "Vertex Partners",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 4068,
+      "price": 168.92,
+      "tradeDate": "2024-11-07",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100041",
+      "clientName": "Vertex Partners",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 9621,
+      "price": 133.13,
+      "tradeDate": "2025-07-21",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100042",
+      "clientName": "Crestline Advisors",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 8199,
+      "price": 155.99,
+      "tradeDate": "2025-06-24",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100043",
+      "clientName": "Vertex Partners",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 5560,
+      "price": 483.49,
+      "tradeDate": "2026-12-13",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100044",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 8747,
+      "price": 193.42,
+      "tradeDate": "2026-08-19",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100045",
+      "clientName": "Crestline Advisors",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 5429,
+      "price": 418.38,
+      "tradeDate": "2025-11-07",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100046",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 9714,
+      "price": 243.32,
+      "tradeDate": "2024-10-27",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100047",
+      "clientName": "Meridian Group",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 1959,
+      "price": 423.37,
+      "tradeDate": "2026-09-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100048",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 9032,
+      "price": 337.63,
+      "tradeDate": "2025-04-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100049",
+      "clientName": "Vertex Partners",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 533,
+      "price": 83.8,
+      "tradeDate": "2024-04-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100050",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 6933,
+      "price": 42.37,
+      "tradeDate": "2024-02-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100051",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 6361,
+      "price": 454.47,
+      "tradeDate": "2026-08-30",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100052",
+      "clientName": "Acme Holdings",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 4902,
+      "price": 139.37,
+      "tradeDate": "2024-10-11",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100053",
+      "clientName": "Vertex Partners",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 1191,
+      "price": 390.97,
+      "tradeDate": "2026-01-24",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100054",
+      "clientName": "Acme Holdings",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 3505,
+      "price": 120.08,
+      "tradeDate": "2024-09-08",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100055",
+      "clientName": "Vertex Partners",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 6591,
+      "price": 16.04,
+      "tradeDate": "2026-03-15",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100056",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 5151,
+      "price": 69.05,
+      "tradeDate": "2024-03-31",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100057",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 5035,
+      "price": 475.79,
+      "tradeDate": "2024-07-11",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100058",
+      "clientName": "Vertex Partners",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 7802,
+      "price": 120.65,
+      "tradeDate": "2024-05-27",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100059",
+      "clientName": "Vertex Partners",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 9320,
+      "price": 260.88,
+      "tradeDate": "2026-03-26",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100060",
+      "clientName": "Crestline Advisors",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 571,
+      "price": 163.14,
+      "tradeDate": "2026-02-18",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100061",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 1926,
+      "price": 321.33,
+      "tradeDate": "2025-07-09",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100062",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 10050,
+      "price": 105.83,
+      "tradeDate": "2025-05-31",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100063",
+      "clientName": "Vertex Partners",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 1684,
+      "price": 489.52,
+      "tradeDate": "2026-06-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100064",
+      "clientName": "Northwind Capital",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 4560,
+      "price": 242.59,
+      "tradeDate": "2024-10-03",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100065",
+      "clientName": "Acme Holdings",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 4360,
+      "price": 125.77,
+      "tradeDate": "2025-07-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100066",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 7732,
+      "price": 328.96,
+      "tradeDate": "2026-06-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100067",
+      "clientName": "Vertex Partners",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 5224,
+      "price": 237.69,
+      "tradeDate": "2025-05-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100068",
+      "clientName": "Acme Holdings",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 7011,
+      "price": 91.62,
+      "tradeDate": "2025-02-08",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100069",
+      "clientName": "Crestline Advisors",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 9126,
+      "price": 231.06,
+      "tradeDate": "2024-02-19",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100070",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 7638,
+      "price": 60.67,
+      "tradeDate": "2026-02-21",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100071",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 183,
+      "price": 455.25,
+      "tradeDate": "2024-03-09",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100072",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 6201,
+      "price": 425.96,
+      "tradeDate": "2025-12-28",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100073",
+      "clientName": "Crestline Advisors",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 9674,
+      "price": 405.63,
+      "tradeDate": "2024-06-23",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100074",
+      "clientName": "Crestline Advisors",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 8843,
+      "price": 339.59,
+      "tradeDate": "2026-04-29",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100075",
+      "clientName": "Meridian Group",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 6657,
+      "price": 125.27,
+      "tradeDate": "2024-06-19",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100076",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 2494,
+      "price": 310.44,
+      "tradeDate": "2025-02-13",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100077",
+      "clientName": "Crestline Advisors",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 7495,
+      "price": 8.02,
+      "tradeDate": "2026-01-19",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100078",
+      "clientName": "Sunrise Family Office",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 4769,
+      "price": 190.67,
+      "tradeDate": "2026-07-10",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100079",
+      "clientName": "Sunrise Family Office",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 10058,
+      "price": 86.34,
+      "tradeDate": "2025-10-13",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100080",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 6064,
+      "price": 417.4,
+      "tradeDate": "2025-03-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100081",
+      "clientName": "Northwind Capital",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 6894,
+      "price": 354.12,
+      "tradeDate": "2025-09-12",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100082",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 101,
+      "price": 30.2,
+      "tradeDate": "2024-04-14",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100083",
+      "clientName": "Acme Holdings",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 675,
+      "price": 372.55,
+      "tradeDate": "2025-11-25",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100084",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 2083,
+      "price": 371.3,
+      "tradeDate": "2025-12-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100085",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 5900,
+      "price": 207.56,
+      "tradeDate": "2025-10-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100086",
+      "clientName": "Vertex Partners",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 7173,
+      "price": 366.31,
+      "tradeDate": "2024-11-04",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100087",
+      "clientName": "Crestline Advisors",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 3482,
+      "price": 333.09,
+      "tradeDate": "2026-12-07",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100088",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 5185,
+      "price": 458.74,
+      "tradeDate": "2024-09-12",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100089",
+      "clientName": "Sunrise Family Office",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 9860,
+      "price": 10.62,
+      "tradeDate": "2025-12-14",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100090",
+      "clientName": "Crestline Advisors",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 2339,
+      "price": 472.86,
+      "tradeDate": "2024-12-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100091",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 9543,
+      "price": 313.51,
+      "tradeDate": "2024-12-11",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100092",
+      "clientName": "Sunrise Family Office",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 5803,
+      "price": 449.91,
+      "tradeDate": "2025-12-22",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100093",
+      "clientName": "Crestline Advisors",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 4538,
+      "price": 315.45,
+      "tradeDate": "2025-05-13",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100094",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 1831,
+      "price": 2.71,
+      "tradeDate": "2026-02-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100095",
+      "clientName": "Sunrise Family Office",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 6590,
+      "price": 140.56,
+      "tradeDate": "2024-02-17",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100096",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 2252,
+      "price": 139.39,
+      "tradeDate": "2025-11-10",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100097",
+      "clientName": "Sunrise Family Office",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 8259,
+      "price": 42.15,
+      "tradeDate": "2024-08-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100098",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 4758,
+      "price": 87.11,
+      "tradeDate": "2025-12-25",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100099",
+      "clientName": "Meridian Group",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 3861,
+      "price": 81.19,
+      "tradeDate": "2026-09-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100100",
+      "clientName": "Northwind Capital",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 1050,
+      "price": 267.25,
+      "tradeDate": "2025-07-26",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100101",
+      "clientName": "Crestline Advisors",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 5344,
+      "price": 450.4,
+      "tradeDate": "2026-08-26",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100102",
+      "clientName": "Northwind Capital",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 7133,
+      "price": 268.09,
+      "tradeDate": "2025-04-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100103",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 8816,
+      "price": 440.64,
+      "tradeDate": "2024-09-17",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100104",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 5817,
+      "price": 204.33,
+      "tradeDate": "2026-12-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100105",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 584,
+      "price": 60.6,
+      "tradeDate": "2025-01-06",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100106",
+      "clientName": "Vertex Partners",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 10070,
+      "price": 362.97,
+      "tradeDate": "2025-04-25",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100107",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 2740,
+      "price": 56.39,
+      "tradeDate": "2026-07-13",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100108",
+      "clientName": "Acme Holdings",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 7623,
+      "price": 287.55,
+      "tradeDate": "2024-03-12",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100109",
+      "clientName": "Crestline Advisors",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 2296,
+      "price": 486.03,
+      "tradeDate": "2025-05-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100110",
+      "clientName": "Acme Holdings",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 3928,
+      "price": 240.96,
+      "tradeDate": "2025-03-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100111",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 1345,
+      "price": 95,
+      "tradeDate": "2026-01-24",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100112",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 2559,
+      "price": 353.22,
+      "tradeDate": "2025-07-11",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100113",
+      "clientName": "Northwind Capital",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 9181,
+      "price": 465.97,
+      "tradeDate": "2024-09-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100114",
+      "clientName": "Acme Holdings",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 6430,
+      "price": 45.4,
+      "tradeDate": "2025-11-26",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100115",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 2363,
+      "price": 262.78,
+      "tradeDate": "2025-02-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100116",
+      "clientName": "Sunrise Family Office",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 5668,
+      "price": 102.78,
+      "tradeDate": "2024-02-06",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100117",
+      "clientName": "Acme Holdings",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 9624,
+      "price": 474.76,
+      "tradeDate": "2026-04-21",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100118",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 6479,
+      "price": 271.92,
+      "tradeDate": "2025-10-19",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100119",
+      "clientName": "Vertex Partners",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 6946,
+      "price": 311.98,
+      "tradeDate": "2025-04-02",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100120",
+      "clientName": "Northwind Capital",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 9487,
+      "price": 99.55,
+      "tradeDate": "2024-09-09",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100121",
+      "clientName": "Vertex Partners",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 4153,
+      "price": 176.04,
+      "tradeDate": "2025-04-14",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100122",
+      "clientName": "Acme Holdings",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 6585,
+      "price": 439.02,
+      "tradeDate": "2026-07-24",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100123",
+      "clientName": "Meridian Group",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 6631,
+      "price": 200.16,
+      "tradeDate": "2024-08-01",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100124",
+      "clientName": "Crestline Advisors",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 9157,
+      "price": 48.41,
+      "tradeDate": "2025-06-27",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100125",
+      "clientName": "Sunrise Family Office",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 3539,
+      "price": 361.88,
+      "tradeDate": "2025-01-24",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100126",
+      "clientName": "Acme Holdings",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 4699,
+      "price": 148.38,
+      "tradeDate": "2024-10-20",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100127",
+      "clientName": "Sunrise Family Office",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 7192,
+      "price": 77.71,
+      "tradeDate": "2024-10-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100128",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 5595,
+      "price": 226.5,
+      "tradeDate": "2025-01-02",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100129",
+      "clientName": "Vertex Partners",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 8826,
+      "price": 369.85,
+      "tradeDate": "2025-12-30",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100130",
+      "clientName": "Sunrise Family Office",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 3087,
+      "price": 205.51,
+      "tradeDate": "2025-03-26",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100131",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 6545,
+      "price": 395.39,
+      "tradeDate": "2025-09-05",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100132",
+      "clientName": "Meridian Group",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 5184,
+      "price": 194.3,
+      "tradeDate": "2026-07-25",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100133",
+      "clientName": "Acme Holdings",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 1397,
+      "price": 363.47,
+      "tradeDate": "2024-07-03",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100134",
+      "clientName": "Northwind Capital",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 4914,
+      "price": 358.4,
+      "tradeDate": "2026-07-28",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100135",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 2657,
+      "price": 29.3,
+      "tradeDate": "2026-03-02",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100136",
+      "clientName": "Crestline Advisors",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 6263,
+      "price": 317.81,
+      "tradeDate": "2024-10-28",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100137",
+      "clientName": "Meridian Group",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 5224,
+      "price": 456.43,
+      "tradeDate": "2025-03-22",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100138",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 7286,
+      "price": 417.55,
+      "tradeDate": "2024-09-22",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100139",
+      "clientName": "Meridian Group",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 8759,
+      "price": 204.79,
+      "tradeDate": "2025-02-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100140",
+      "clientName": "Acme Holdings",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 9705,
+      "price": 283.86,
+      "tradeDate": "2025-08-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100141",
+      "clientName": "Acme Holdings",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 2977,
+      "price": 498.19,
+      "tradeDate": "2025-12-25",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100142",
+      "clientName": "Sunrise Family Office",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 9055,
+      "price": 494.13,
+      "tradeDate": "2025-12-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100143",
+      "clientName": "Meridian Group",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 4708,
+      "price": 296.45,
+      "tradeDate": "2025-01-22",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100144",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 2271,
+      "price": 341.9,
+      "tradeDate": "2026-06-06",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100145",
+      "clientName": "Northwind Capital",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 8836,
+      "price": 49.85,
+      "tradeDate": "2025-08-04",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100146",
+      "clientName": "Sunrise Family Office",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 800,
+      "price": 395.96,
+      "tradeDate": "2025-06-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100147",
+      "clientName": "Vertex Partners",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 8492,
+      "price": 489.49,
+      "tradeDate": "2024-07-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100148",
+      "clientName": "Meridian Group",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 908,
+      "price": 136.08,
+      "tradeDate": "2024-09-16",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100149",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 6331,
+      "price": 365.1,
+      "tradeDate": "2026-03-14",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100150",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 7136,
+      "price": 427.21,
+      "tradeDate": "2025-02-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100151",
+      "clientName": "Acme Holdings",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 2877,
+      "price": 484.41,
+      "tradeDate": "2026-11-26",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100152",
+      "clientName": "Crestline Advisors",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 801,
+      "price": 150.02,
+      "tradeDate": "2025-07-19",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100153",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 8220,
+      "price": 496.97,
+      "tradeDate": "2026-05-29",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100154",
+      "clientName": "Vertex Partners",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 5667,
+      "price": 20.92,
+      "tradeDate": "2025-02-07",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100155",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 2313,
+      "price": 389.5,
+      "tradeDate": "2024-11-21",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100156",
+      "clientName": "Northwind Capital",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 9796,
+      "price": 171.66,
+      "tradeDate": "2024-12-27",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100157",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 1801,
+      "price": 290.46,
+      "tradeDate": "2026-09-10",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100158",
+      "clientName": "Meridian Group",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 7291,
+      "price": 122.59,
+      "tradeDate": "2024-10-11",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100159",
+      "clientName": "Northwind Capital",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 5724,
+      "price": 411.03,
+      "tradeDate": "2025-01-04",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100160",
+      "clientName": "Crestline Advisors",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 2082,
+      "price": 254.02,
+      "tradeDate": "2026-08-29",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100161",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 6261,
+      "price": 193.15,
+      "tradeDate": "2024-05-22",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100162",
+      "clientName": "Meridian Group",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 444,
+      "price": 97.04,
+      "tradeDate": "2024-09-23",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100163",
+      "clientName": "Crestline Advisors",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 3429,
+      "price": 252.8,
+      "tradeDate": "2024-09-07",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100164",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 9841,
+      "price": 267.66,
+      "tradeDate": "2024-03-10",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100165",
+      "clientName": "Vertex Partners",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 1557,
+      "price": 274.9,
+      "tradeDate": "2026-12-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100166",
+      "clientName": "Northwind Capital",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 4135,
+      "price": 169.89,
+      "tradeDate": "2025-07-26",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100167",
+      "clientName": "Acme Holdings",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 1433,
+      "price": 11.97,
+      "tradeDate": "2024-11-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100168",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 6400,
+      "price": 208.28,
+      "tradeDate": "2025-11-25",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100169",
+      "clientName": "Crestline Advisors",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 8348,
+      "price": 257.59,
+      "tradeDate": "2025-11-02",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100170",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 5004,
+      "price": 113.48,
+      "tradeDate": "2025-02-10",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100171",
+      "clientName": "Northwind Capital",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 2490,
+      "price": 182.44,
+      "tradeDate": "2024-12-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100172",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 8341,
+      "price": 331,
+      "tradeDate": "2025-05-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100173",
+      "clientName": "Vertex Partners",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 8366,
+      "price": 111.71,
+      "tradeDate": "2025-09-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100174",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 8346,
+      "price": 310.97,
+      "tradeDate": "2025-03-02",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100175",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 7794,
+      "price": 400.56,
+      "tradeDate": "2025-12-03",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100176",
+      "clientName": "Northwind Capital",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 7243,
+      "price": 241.9,
+      "tradeDate": "2025-08-22",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100177",
+      "clientName": "Vertex Partners",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 4261,
+      "price": 497.36,
+      "tradeDate": "2026-08-16",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100178",
+      "clientName": "Acme Holdings",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 2440,
+      "price": 53.32,
+      "tradeDate": "2024-02-29",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100179",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 6145,
+      "price": 28.08,
+      "tradeDate": "2026-10-19",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100180",
+      "clientName": "Vertex Partners",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 8053,
+      "price": 365.83,
+      "tradeDate": "2026-07-18",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100181",
+      "clientName": "Northwind Capital",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 2248,
+      "price": 387.92,
+      "tradeDate": "2025-08-29",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100182",
+      "clientName": "Crestline Advisors",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 2965,
+      "price": 79.39,
+      "tradeDate": "2024-02-29",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100183",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 873,
+      "price": 143.83,
+      "tradeDate": "2025-06-20",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100184",
+      "clientName": "Acme Holdings",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 4897,
+      "price": 235.9,
+      "tradeDate": "2025-02-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100185",
+      "clientName": "Crestline Advisors",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 1709,
+      "price": 39.79,
+      "tradeDate": "2024-02-07",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100186",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 2201,
+      "price": 202.61,
+      "tradeDate": "2026-04-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100187",
+      "clientName": "Northwind Capital",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 4145,
+      "price": 33.53,
+      "tradeDate": "2024-04-21",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100188",
+      "clientName": "Vertex Partners",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 4308,
+      "price": 206.83,
+      "tradeDate": "2024-04-22",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100189",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 9487,
+      "price": 303.83,
+      "tradeDate": "2025-04-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100190",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 6738,
+      "price": 463.49,
+      "tradeDate": "2025-02-20",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100191",
+      "clientName": "Northwind Capital",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 4089,
+      "price": 199.18,
+      "tradeDate": "2025-02-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100192",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 537,
+      "price": 75.62,
+      "tradeDate": "2024-04-13",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100193",
+      "clientName": "Vertex Partners",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 7568,
+      "price": 369.5,
+      "tradeDate": "2025-05-29",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100194",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 8080,
+      "price": 215.26,
+      "tradeDate": "2025-07-14",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100195",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 4611,
+      "price": 78.82,
+      "tradeDate": "2026-08-25",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100196",
+      "clientName": "Vertex Partners",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 1840,
+      "price": 361.29,
+      "tradeDate": "2025-09-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100197",
+      "clientName": "Northwind Capital",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 10052,
+      "price": 481.09,
+      "tradeDate": "2025-08-07",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100198",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 2908,
+      "price": 147.7,
+      "tradeDate": "2024-04-26",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100199",
+      "clientName": "Northwind Capital",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 1778,
+      "price": 463.29,
+      "tradeDate": "2025-04-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100200",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 7539,
+      "price": 274.48,
+      "tradeDate": "2025-04-30",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100201",
+      "clientName": "Sunrise Family Office",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 7890,
+      "price": 381.22,
+      "tradeDate": "2025-07-10",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100202",
+      "clientName": "Sunrise Family Office",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 1948,
+      "price": 471.64,
+      "tradeDate": "2026-10-19",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100203",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 2374,
+      "price": 15.86,
+      "tradeDate": "2026-06-06",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100204",
+      "clientName": "Meridian Group",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 3313,
+      "price": 104.71,
+      "tradeDate": "2024-10-19",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100205",
+      "clientName": "Acme Holdings",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 1976,
+      "price": 98.68,
+      "tradeDate": "2024-09-17",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100206",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 2188,
+      "price": 446.3,
+      "tradeDate": "2025-07-30",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100207",
+      "clientName": "Northwind Capital",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 1632,
+      "price": 396.32,
+      "tradeDate": "2025-12-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100208",
+      "clientName": "Acme Holdings",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 7041,
+      "price": 185.84,
+      "tradeDate": "2026-03-30",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100209",
+      "clientName": "Sunrise Family Office",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 3316,
+      "price": 152.12,
+      "tradeDate": "2026-02-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100210",
+      "clientName": "Sunrise Family Office",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 6123,
+      "price": 355.58,
+      "tradeDate": "2026-02-18",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100211",
+      "clientName": "Sunrise Family Office",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 1022,
+      "price": 437.63,
+      "tradeDate": "2025-10-23",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100212",
+      "clientName": "Vertex Partners",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 1984,
+      "price": 3.34,
+      "tradeDate": "2026-03-10",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100213",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 131,
+      "price": 448.29,
+      "tradeDate": "2026-07-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100214",
+      "clientName": "Acme Holdings",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 1645,
+      "price": 332.39,
+      "tradeDate": "2025-03-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100215",
+      "clientName": "Northwind Capital",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 446,
+      "price": 440.44,
+      "tradeDate": "2025-01-17",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100216",
+      "clientName": "Meridian Group",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 9320,
+      "price": 87.78,
+      "tradeDate": "2026-07-04",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100217",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 9001,
+      "price": 252.42,
+      "tradeDate": "2025-09-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100218",
+      "clientName": "Acme Holdings",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 395,
+      "price": 367.48,
+      "tradeDate": "2025-11-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100219",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 3713,
+      "price": 318.84,
+      "tradeDate": "2024-07-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100220",
+      "clientName": "Acme Holdings",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 3595,
+      "price": 404.97,
+      "tradeDate": "2024-05-08",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100221",
+      "clientName": "Acme Holdings",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 538,
+      "price": 392.7,
+      "tradeDate": "2024-09-20",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100222",
+      "clientName": "Sunrise Family Office",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 9975,
+      "price": 335.16,
+      "tradeDate": "2026-01-22",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100223",
+      "clientName": "Vertex Partners",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 6405,
+      "price": 474.4,
+      "tradeDate": "2024-07-07",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100224",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 660,
+      "price": 275.81,
+      "tradeDate": "2026-01-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100225",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 4457,
+      "price": 68.29,
+      "tradeDate": "2026-10-30",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100226",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 4292,
+      "price": 13.17,
+      "tradeDate": "2024-11-04",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100227",
+      "clientName": "Northwind Capital",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 6742,
+      "price": 82.49,
+      "tradeDate": "2026-09-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100228",
+      "clientName": "Meridian Group",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 8811,
+      "price": 289.73,
+      "tradeDate": "2024-02-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100229",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 5671,
+      "price": 160.17,
+      "tradeDate": "2025-11-18",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100230",
+      "clientName": "Sunrise Family Office",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 1368,
+      "price": 95.01,
+      "tradeDate": "2026-06-29",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100231",
+      "clientName": "Northwind Capital",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 3292,
+      "price": 28.26,
+      "tradeDate": "2025-10-21",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100232",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 8175,
+      "price": 66.83,
+      "tradeDate": "2026-05-17",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100233",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 3279,
+      "price": 32.55,
+      "tradeDate": "2025-06-13",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100234",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 6120,
+      "price": 396.76,
+      "tradeDate": "2025-08-15",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100235",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 9136,
+      "price": 18.56,
+      "tradeDate": "2025-03-13",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100236",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 2859,
+      "price": 255.77,
+      "tradeDate": "2025-01-08",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100237",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 5480,
+      "price": 93.85,
+      "tradeDate": "2026-02-21",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100238",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 4262,
+      "price": 104.63,
+      "tradeDate": "2025-02-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100239",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 8876,
+      "price": 127.45,
+      "tradeDate": "2024-02-17",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100240",
+      "clientName": "Crestline Advisors",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 8307,
+      "price": 326.21,
+      "tradeDate": "2026-01-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100241",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 1248,
+      "price": 196.03,
+      "tradeDate": "2026-03-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100242",
+      "clientName": "Meridian Group",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 5066,
+      "price": 57.51,
+      "tradeDate": "2025-03-12",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100243",
+      "clientName": "Crestline Advisors",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 8270,
+      "price": 20.64,
+      "tradeDate": "2026-09-04",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100244",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 1869,
+      "price": 29.94,
+      "tradeDate": "2024-07-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100245",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 581,
+      "price": 8.08,
+      "tradeDate": "2026-12-21",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100246",
+      "clientName": "Crestline Advisors",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 8763,
+      "price": 476.19,
+      "tradeDate": "2026-01-04",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100247",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 5630,
+      "price": 152.95,
+      "tradeDate": "2025-08-21",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100248",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 8335,
+      "price": 334.92,
+      "tradeDate": "2026-01-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100249",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 1055,
+      "price": 103.55,
+      "tradeDate": "2024-05-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100250",
+      "clientName": "Northwind Capital",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 9096,
+      "price": 198.68,
+      "tradeDate": "2025-12-29",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100251",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 1240,
+      "price": 470.45,
+      "tradeDate": "2026-11-01",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100252",
+      "clientName": "Northwind Capital",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 5014,
+      "price": 333.36,
+      "tradeDate": "2025-07-12",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100253",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 1459,
+      "price": 28.94,
+      "tradeDate": "2024-07-28",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100254",
+      "clientName": "Acme Holdings",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 2514,
+      "price": 289.72,
+      "tradeDate": "2024-02-24",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100255",
+      "clientName": "Northwind Capital",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 7316,
+      "price": 327.02,
+      "tradeDate": "2026-12-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100256",
+      "clientName": "Sunrise Family Office",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 8326,
+      "price": 114.8,
+      "tradeDate": "2024-04-23",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100257",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 7260,
+      "price": 111.92,
+      "tradeDate": "2024-09-03",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100258",
+      "clientName": "Sunrise Family Office",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 1921,
+      "price": 90.65,
+      "tradeDate": "2024-08-11",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100259",
+      "clientName": "Sunrise Family Office",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 4503,
+      "price": 416.84,
+      "tradeDate": "2026-01-16",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100260",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 6549,
+      "price": 305.21,
+      "tradeDate": "2026-01-26",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100261",
+      "clientName": "Crestline Advisors",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 9892,
+      "price": 169.35,
+      "tradeDate": "2024-11-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100262",
+      "clientName": "Acme Holdings",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 1449,
+      "price": 344.32,
+      "tradeDate": "2025-05-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100263",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 8339,
+      "price": 439.16,
+      "tradeDate": "2025-06-10",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100264",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 4661,
+      "price": 42.64,
+      "tradeDate": "2025-10-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100265",
+      "clientName": "Acme Holdings",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 1350,
+      "price": 465.15,
+      "tradeDate": "2024-05-29",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100266",
+      "clientName": "Northwind Capital",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 391,
+      "price": 323.77,
+      "tradeDate": "2026-10-18",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100267",
+      "clientName": "Vertex Partners",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 2469,
+      "price": 275.45,
+      "tradeDate": "2024-01-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100268",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 576,
+      "price": 313.62,
+      "tradeDate": "2024-06-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100269",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 155,
+      "price": 352.08,
+      "tradeDate": "2025-05-20",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100270",
+      "clientName": "Crestline Advisors",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 5675,
+      "price": 94.78,
+      "tradeDate": "2026-08-20",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100271",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 3280,
+      "price": 133.42,
+      "tradeDate": "2025-06-14",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100272",
+      "clientName": "Crestline Advisors",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 7431,
+      "price": 2.69,
+      "tradeDate": "2024-04-10",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100273",
+      "clientName": "Northwind Capital",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 9047,
+      "price": 192.41,
+      "tradeDate": "2024-09-06",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100274",
+      "clientName": "Acme Holdings",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 8197,
+      "price": 238.5,
+      "tradeDate": "2024-01-24",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100275",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 8227,
+      "price": 263.34,
+      "tradeDate": "2026-01-29",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100276",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 7558,
+      "price": 32.83,
+      "tradeDate": "2026-10-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100277",
+      "clientName": "Northwind Capital",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 3355,
+      "price": 442.32,
+      "tradeDate": "2026-10-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100278",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 6186,
+      "price": 85.1,
+      "tradeDate": "2025-05-29",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100279",
+      "clientName": "Acme Holdings",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 122,
+      "price": 113.88,
+      "tradeDate": "2026-04-17",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100280",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 2584,
+      "price": 490.49,
+      "tradeDate": "2025-02-16",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100281",
+      "clientName": "Acme Holdings",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 6213,
+      "price": 20.06,
+      "tradeDate": "2026-08-26",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100282",
+      "clientName": "Vertex Partners",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 5497,
+      "price": 437.53,
+      "tradeDate": "2026-01-30",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100283",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 4941,
+      "price": 357.62,
+      "tradeDate": "2025-08-22",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100284",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 7380,
+      "price": 422.72,
+      "tradeDate": "2024-03-13",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100285",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 4754,
+      "price": 427.57,
+      "tradeDate": "2025-05-10",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100286",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 538,
+      "price": 317.07,
+      "tradeDate": "2026-01-16",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100287",
+      "clientName": "Crestline Advisors",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 2183,
+      "price": 29.36,
+      "tradeDate": "2025-08-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100288",
+      "clientName": "Acme Holdings",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 3791,
+      "price": 237.64,
+      "tradeDate": "2024-06-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100289",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 444,
+      "price": 54.5,
+      "tradeDate": "2024-09-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100290",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 3924,
+      "price": 434.54,
+      "tradeDate": "2024-04-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100291",
+      "clientName": "Vertex Partners",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 2405,
+      "price": 435.14,
+      "tradeDate": "2026-09-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100292",
+      "clientName": "Acme Holdings",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 9926,
+      "price": 29.6,
+      "tradeDate": "2024-10-31",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100293",
+      "clientName": "Vertex Partners",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 3281,
+      "price": 268.77,
+      "tradeDate": "2024-02-15",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100294",
+      "clientName": "Acme Holdings",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 6120,
+      "price": 471.61,
+      "tradeDate": "2025-09-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100295",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 1610,
+      "price": 179.64,
+      "tradeDate": "2024-08-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100296",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 3189,
+      "price": 74.11,
+      "tradeDate": "2024-12-07",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100297",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 9003,
+      "price": 233.85,
+      "tradeDate": "2025-11-21",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100298",
+      "clientName": "Vertex Partners",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 8379,
+      "price": 177.29,
+      "tradeDate": "2025-10-31",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100299",
+      "clientName": "Crestline Advisors",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 9421,
+      "price": 433.54,
+      "tradeDate": "2025-09-12",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100300",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 2098,
+      "price": 456.35,
+      "tradeDate": "2025-03-07",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100301",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 804,
+      "price": 245.7,
+      "tradeDate": "2024-07-31",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100302",
+      "clientName": "Meridian Group",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 3076,
+      "price": 305.81,
+      "tradeDate": "2025-02-03",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100303",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 7019,
+      "price": 333.08,
+      "tradeDate": "2024-08-11",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100304",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 3138,
+      "price": 346.8,
+      "tradeDate": "2025-12-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100305",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 3701,
+      "price": 494.68,
+      "tradeDate": "2024-12-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100306",
+      "clientName": "Acme Holdings",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 5420,
+      "price": 175.27,
+      "tradeDate": "2025-09-22",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100307",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 9818,
+      "price": 448.56,
+      "tradeDate": "2026-01-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100308",
+      "clientName": "Vertex Partners",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 1176,
+      "price": 412.11,
+      "tradeDate": "2025-02-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100309",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 848,
+      "price": 345.09,
+      "tradeDate": "2025-10-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100310",
+      "clientName": "Acme Holdings",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 6639,
+      "price": 348.4,
+      "tradeDate": "2024-12-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100311",
+      "clientName": "Sunrise Family Office",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 5207,
+      "price": 64.05,
+      "tradeDate": "2026-12-11",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100312",
+      "clientName": "Acme Holdings",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 4113,
+      "price": 76.16,
+      "tradeDate": "2024-03-09",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100313",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 8986,
+      "price": 284.84,
+      "tradeDate": "2024-04-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100314",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 6052,
+      "price": 161.11,
+      "tradeDate": "2025-10-14",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100315",
+      "clientName": "Vertex Partners",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 7043,
+      "price": 156.48,
+      "tradeDate": "2026-12-17",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100316",
+      "clientName": "Crestline Advisors",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 1030,
+      "price": 14.63,
+      "tradeDate": "2025-11-01",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100317",
+      "clientName": "Acme Holdings",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 9728,
+      "price": 346.14,
+      "tradeDate": "2025-04-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100318",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 9548,
+      "price": 60.75,
+      "tradeDate": "2025-03-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100319",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 6833,
+      "price": 50.04,
+      "tradeDate": "2026-04-21",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100320",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 1546,
+      "price": 167.08,
+      "tradeDate": "2025-12-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100321",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 5598,
+      "price": 358.64,
+      "tradeDate": "2024-11-05",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100322",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 457,
+      "price": 36.22,
+      "tradeDate": "2026-07-30",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100323",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 4268,
+      "price": 291.38,
+      "tradeDate": "2024-07-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100324",
+      "clientName": "Northwind Capital",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 3048,
+      "price": 92.59,
+      "tradeDate": "2025-03-01",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100325",
+      "clientName": "Northwind Capital",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 3158,
+      "price": 492.51,
+      "tradeDate": "2024-04-18",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100326",
+      "clientName": "Northwind Capital",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 2808,
+      "price": 293.06,
+      "tradeDate": "2025-04-07",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100327",
+      "clientName": "Vertex Partners",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 2482,
+      "price": 405.51,
+      "tradeDate": "2026-02-16",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100328",
+      "clientName": "Northwind Capital",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 4150,
+      "price": 432.73,
+      "tradeDate": "2024-11-13",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100329",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 3201,
+      "price": 431.07,
+      "tradeDate": "2026-05-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100330",
+      "clientName": "Vertex Partners",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 4754,
+      "price": 251.49,
+      "tradeDate": "2025-09-07",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100331",
+      "clientName": "Meridian Group",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 582,
+      "price": 369.26,
+      "tradeDate": "2026-04-01",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100332",
+      "clientName": "Vertex Partners",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 8149,
+      "price": 179.09,
+      "tradeDate": "2026-02-20",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100333",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 624,
+      "price": 358.94,
+      "tradeDate": "2025-03-18",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100334",
+      "clientName": "Acme Holdings",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 5753,
+      "price": 44.59,
+      "tradeDate": "2025-07-10",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100335",
+      "clientName": "Crestline Advisors",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 7521,
+      "price": 159.84,
+      "tradeDate": "2025-04-21",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100336",
+      "clientName": "Acme Holdings",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 654,
+      "price": 453.21,
+      "tradeDate": "2026-02-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100337",
+      "clientName": "Northwind Capital",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 2400,
+      "price": 153,
+      "tradeDate": "2024-03-11",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100338",
+      "clientName": "Northwind Capital",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 5351,
+      "price": 87.49,
+      "tradeDate": "2026-06-15",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100339",
+      "clientName": "Meridian Group",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 1462,
+      "price": 141.6,
+      "tradeDate": "2025-08-03",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100340",
+      "clientName": "Northwind Capital",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 8423,
+      "price": 285.87,
+      "tradeDate": "2026-12-24",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100341",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 3937,
+      "price": 156.67,
+      "tradeDate": "2024-11-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100342",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 3518,
+      "price": 149.6,
+      "tradeDate": "2024-01-09",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100343",
+      "clientName": "Crestline Advisors",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 7476,
+      "price": 29.95,
+      "tradeDate": "2026-09-23",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100344",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 7693,
+      "price": 185.25,
+      "tradeDate": "2026-10-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100345",
+      "clientName": "Vertex Partners",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 3052,
+      "price": 394.44,
+      "tradeDate": "2025-09-26",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100346",
+      "clientName": "Crestline Advisors",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 2426,
+      "price": 432.38,
+      "tradeDate": "2025-01-23",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100347",
+      "clientName": "Acme Holdings",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 4159,
+      "price": 97.43,
+      "tradeDate": "2025-03-07",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100348",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 6453,
+      "price": 305.98,
+      "tradeDate": "2026-08-05",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100349",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 5200,
+      "price": 129.57,
+      "tradeDate": "2026-06-29",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100350",
+      "clientName": "Vertex Partners",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 6964,
+      "price": 175.27,
+      "tradeDate": "2025-09-25",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100351",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 4221,
+      "price": 198.8,
+      "tradeDate": "2025-07-17",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100352",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 5349,
+      "price": 416.48,
+      "tradeDate": "2024-09-17",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100353",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 9910,
+      "price": 32.12,
+      "tradeDate": "2024-10-28",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100354",
+      "clientName": "Northwind Capital",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 8483,
+      "price": 266.55,
+      "tradeDate": "2026-04-23",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100355",
+      "clientName": "Acme Holdings",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 8864,
+      "price": 359.9,
+      "tradeDate": "2024-01-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100356",
+      "clientName": "Vertex Partners",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 2043,
+      "price": 384,
+      "tradeDate": "2025-03-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100357",
+      "clientName": "Crestline Advisors",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 6611,
+      "price": 78.81,
+      "tradeDate": "2026-06-10",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100358",
+      "clientName": "Meridian Group",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 6598,
+      "price": 418.01,
+      "tradeDate": "2026-10-21",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100359",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 4322,
+      "price": 43.93,
+      "tradeDate": "2025-06-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100360",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 1206,
+      "price": 167.38,
+      "tradeDate": "2026-11-17",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100361",
+      "clientName": "Vertex Partners",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 8159,
+      "price": 70.25,
+      "tradeDate": "2024-06-23",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100362",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 2514,
+      "price": 164.27,
+      "tradeDate": "2026-08-11",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100363",
+      "clientName": "Crestline Advisors",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 10038,
+      "price": 383.24,
+      "tradeDate": "2024-09-11",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100364",
+      "clientName": "Northwind Capital",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 1082,
+      "price": 482.77,
+      "tradeDate": "2024-05-12",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100365",
+      "clientName": "Meridian Group",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 5418,
+      "price": 57.41,
+      "tradeDate": "2025-12-14",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100366",
+      "clientName": "Crestline Advisors",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 6596,
+      "price": 35.73,
+      "tradeDate": "2025-09-24",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100367",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 1758,
+      "price": 429.28,
+      "tradeDate": "2024-09-29",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100368",
+      "clientName": "Acme Holdings",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 369,
+      "price": 26.08,
+      "tradeDate": "2026-05-28",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100369",
+      "clientName": "Acme Holdings",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 6239,
+      "price": 331.66,
+      "tradeDate": "2026-05-03",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100370",
+      "clientName": "Acme Holdings",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 8332,
+      "price": 472.95,
+      "tradeDate": "2026-11-30",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100371",
+      "clientName": "Northwind Capital",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 7264,
+      "price": 260.37,
+      "tradeDate": "2026-05-10",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100372",
+      "clientName": "Acme Holdings",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 10064,
+      "price": 196.35,
+      "tradeDate": "2024-05-05",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100373",
+      "clientName": "Northwind Capital",
+      "instrument": "AAPL",
+      "side": "BUY",
+      "quantity": 786,
+      "price": 321.02,
+      "tradeDate": "2024-08-25",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100374",
+      "clientName": "Vertex Partners",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 7443,
+      "price": 223.16,
+      "tradeDate": "2026-01-09",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100375",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 3786,
+      "price": 351.62,
+      "tradeDate": "2025-11-28",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100376",
+      "clientName": "Crestline Advisors",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 9419,
+      "price": 227.44,
+      "tradeDate": "2025-08-02",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100377",
+      "clientName": "Crestline Advisors",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 6858,
+      "price": 253.53,
+      "tradeDate": "2025-02-22",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100378",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 6277,
+      "price": 370.91,
+      "tradeDate": "2025-10-22",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100379",
+      "clientName": "Acme Holdings",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 553,
+      "price": 339.15,
+      "tradeDate": "2024-12-26",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100380",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 8690,
+      "price": 444.14,
+      "tradeDate": "2024-08-24",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100381",
+      "clientName": "Meridian Group",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 2510,
+      "price": 489.43,
+      "tradeDate": "2026-12-20",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100382",
+      "clientName": "Vertex Partners",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 5070,
+      "price": 294.27,
+      "tradeDate": "2026-06-26",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100383",
+      "clientName": "Acme Holdings",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 6135,
+      "price": 163.11,
+      "tradeDate": "2024-11-02",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100384",
+      "clientName": "Acme Holdings",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 4922,
+      "price": 435.63,
+      "tradeDate": "2024-01-02",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100385",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 5977,
+      "price": 288.48,
+      "tradeDate": "2026-06-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100386",
+      "clientName": "Meridian Group",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 2835,
+      "price": 385.89,
+      "tradeDate": "2024-10-04",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100387",
+      "clientName": "Northwind Capital",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 6396,
+      "price": 455.1,
+      "tradeDate": "2025-05-17",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100388",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 1437,
+      "price": 65.9,
+      "tradeDate": "2024-03-25",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100389",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 8824,
+      "price": 15,
+      "tradeDate": "2025-10-28",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100390",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 5350,
+      "price": 253.62,
+      "tradeDate": "2026-07-16",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100391",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 8220,
+      "price": 397.17,
+      "tradeDate": "2026-05-21",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100392",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 8104,
+      "price": 370.72,
+      "tradeDate": "2025-06-19",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100393",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 6413,
+      "price": 230.8,
+      "tradeDate": "2025-03-02",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100394",
+      "clientName": "Meridian Group",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 4151,
+      "price": 363.33,
+      "tradeDate": "2025-01-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100395",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 4319,
+      "price": 58.27,
+      "tradeDate": "2024-06-10",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100396",
+      "clientName": "Vertex Partners",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 148,
+      "price": 386,
+      "tradeDate": "2025-01-17",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100397",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 8731,
+      "price": 331.99,
+      "tradeDate": "2024-10-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100398",
+      "clientName": "Sunrise Family Office",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 4980,
+      "price": 425.85,
+      "tradeDate": "2026-11-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100399",
+      "clientName": "Sunrise Family Office",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 8166,
+      "price": 6.69,
+      "tradeDate": "2025-11-18",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100400",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 2608,
+      "price": 483.03,
+      "tradeDate": "2024-07-13",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100401",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 5036,
+      "price": 153.69,
+      "tradeDate": "2026-04-15",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100402",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 1939,
+      "price": 312.87,
+      "tradeDate": "2024-08-02",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100403",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 535,
+      "price": 368.58,
+      "tradeDate": "2026-05-10",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100404",
+      "clientName": "Northwind Capital",
+      "instrument": "US10Y",
+      "side": "SELL",
+      "quantity": 9631,
+      "price": 261.94,
+      "tradeDate": "2026-10-22",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100405",
+      "clientName": "Meridian Group",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 2140,
+      "price": 289.03,
+      "tradeDate": "2026-11-23",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100406",
+      "clientName": "Crestline Advisors",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 2958,
+      "price": 311.89,
+      "tradeDate": "2026-09-25",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100407",
+      "clientName": "Acme Holdings",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 1372,
+      "price": 370.71,
+      "tradeDate": "2026-12-09",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100408",
+      "clientName": "Acme Holdings",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 7150,
+      "price": 480.21,
+      "tradeDate": "2026-01-12",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100409",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 6227,
+      "price": 294.12,
+      "tradeDate": "2025-10-01",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100410",
+      "clientName": "Northwind Capital",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 5365,
+      "price": 469.68,
+      "tradeDate": "2025-04-10",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100411",
+      "clientName": "Meridian Group",
+      "instrument": "GOLD",
+      "side": "BUY",
+      "quantity": 2547,
+      "price": 216.62,
+      "tradeDate": "2026-05-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100412",
+      "clientName": "Vertex Partners",
+      "instrument": "SGX:D05",
+      "side": "BUY",
+      "quantity": 3604,
+      "price": 159.44,
+      "tradeDate": "2026-05-24",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100413",
+      "clientName": "Northwind Capital",
+      "instrument": "EURUSD",
+      "side": "BUY",
+      "quantity": 5423,
+      "price": 302.62,
+      "tradeDate": "2025-10-30",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100414",
+      "clientName": "Sunrise Family Office",
+      "instrument": "EURUSD",
+      "side": "SELL",
+      "quantity": 9348,
+      "price": 421.33,
+      "tradeDate": "2025-04-08",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100415",
+      "clientName": "Meridian Group",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 4256,
+      "price": 171.9,
+      "tradeDate": "2025-03-21",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100416",
+      "clientName": "Vertex Partners",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 4182,
+      "price": 143.03,
+      "tradeDate": "2026-05-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100417",
+      "clientName": "Sunrise Family Office",
+      "instrument": "MSFT",
+      "side": "BUY",
+      "quantity": 673,
+      "price": 449.9,
+      "tradeDate": "2024-09-26",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100418",
+      "clientName": "Crestline Advisors",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 3322,
+      "price": 160.71,
+      "tradeDate": "2025-03-14",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100419",
+      "clientName": "Meridian Group",
+      "instrument": "HKEX:0700",
+      "side": "SELL",
+      "quantity": 506,
+      "price": 80.01,
+      "tradeDate": "2025-06-16",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100420",
+      "clientName": "Golden Gate Wealth",
+      "instrument": "GOLD",
+      "side": "SELL",
+      "quantity": 5068,
+      "price": 316.13,
+      "tradeDate": "2024-12-09",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100421",
+      "clientName": "Northwind Capital",
+      "instrument": "HKEX:0700",
+      "side": "BUY",
+      "quantity": 630,
+      "price": 460.11,
+      "tradeDate": "2026-08-06",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100422",
+      "clientName": "Crestline Advisors",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 8745,
+      "price": 35.63,
+      "tradeDate": "2025-12-13",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100423",
+      "clientName": "Acme Holdings",
+      "instrument": "SPY",
+      "side": "SELL",
+      "quantity": 5503,
+      "price": 429.36,
+      "tradeDate": "2025-09-18",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100424",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 8090,
+      "price": 11.59,
+      "tradeDate": "2026-09-27",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100425",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SGX:D05",
+      "side": "SELL",
+      "quantity": 3105,
+      "price": 384.92,
+      "tradeDate": "2024-09-29",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100426",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "US10Y",
+      "side": "BUY",
+      "quantity": 3138,
+      "price": 72.58,
+      "tradeDate": "2024-02-21",
+      "status": "SETTLED"
+    },
+    {
+      "tradeId": "TRD-100427",
+      "clientName": "Acme Holdings",
+      "instrument": "AAPL",
+      "side": "SELL",
+      "quantity": 8210,
+      "price": 309.42,
+      "tradeDate": "2025-03-30",
+      "status": "FAILED"
+    },
+    {
+      "tradeId": "TRD-100428",
+      "clientName": "Meridian Group",
+      "instrument": "MSFT",
+      "side": "SELL",
+      "quantity": 2656,
+      "price": 60.88,
+      "tradeDate": "2025-05-03",
+      "status": "PENDING"
+    },
+    {
+      "tradeId": "TRD-100429",
+      "clientName": "Blue Harbor Trust",
+      "instrument": "SPY",
+      "side": "BUY",
+      "quantity": 6063,
+      "price": 124.14,
+      "tradeDate": "2024-03-04",
+      "status": "FAILED"
+    }
+  ],
+  "client-accounts-summary": [
+    {
+      "accountId": "ACC-500000",
+      "clientName": "Meridian Group",
+      "accountType": "Individual",
+      "balance": 398838.76,
+      "currency": "SGD",
+      "openedDate": "2011-03-17",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500001",
+      "clientName": "Northwind Capital",
+      "accountType": "Joint",
+      "balance": 340988.26,
+      "currency": "EUR",
+      "openedDate": "2015-08-24",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500002",
+      "clientName": "Meridian Group",
+      "accountType": "Joint",
+      "balance": 129335.39,
+      "currency": "HKD",
+      "openedDate": "2022-10-14",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500003",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Corporate",
+      "balance": 302297.74,
+      "currency": "SGD",
+      "openedDate": "2015-12-13",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500004",
+      "clientName": "Crestline Advisors",
+      "accountType": "Corporate",
+      "balance": 240455.43,
+      "currency": "USD",
+      "openedDate": "2021-06-27",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500005",
+      "clientName": "Acme Holdings",
+      "accountType": "Corporate",
+      "balance": 406257.79,
+      "currency": "USD",
+      "openedDate": "2010-04-13",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500006",
+      "clientName": "Acme Holdings",
+      "accountType": "Individual",
+      "balance": 466353.36,
+      "currency": "EUR",
+      "openedDate": "2017-02-16",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500007",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Individual",
+      "balance": 88271.06,
+      "currency": "USD",
+      "openedDate": "2016-04-05",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500008",
+      "clientName": "Meridian Group",
+      "accountType": "Corporate",
+      "balance": 167217.43,
+      "currency": "USD",
+      "openedDate": "2025-02-25",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500009",
+      "clientName": "Acme Holdings",
+      "accountType": "Trust",
+      "balance": 147341.57,
+      "currency": "USD",
+      "openedDate": "2021-01-06",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500010",
+      "clientName": "Vertex Partners",
+      "accountType": "Trust",
+      "balance": 413237.5,
+      "currency": "HKD",
+      "openedDate": "2020-02-15",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500011",
+      "clientName": "Acme Holdings",
+      "accountType": "Trust",
+      "balance": 214415.29,
+      "currency": "HKD",
+      "openedDate": "2011-08-07",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500012",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Individual",
+      "balance": 292658.68,
+      "currency": "USD",
+      "openedDate": "2018-08-28",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500013",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Individual",
+      "balance": 495188.32,
+      "currency": "HKD",
+      "openedDate": "2021-11-30",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500014",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Individual",
+      "balance": 271014.94,
+      "currency": "HKD",
+      "openedDate": "2024-02-28",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500015",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Trust",
+      "balance": 332604.24,
+      "currency": "EUR",
+      "openedDate": "2021-09-19",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500016",
+      "clientName": "Meridian Group",
+      "accountType": "Individual",
+      "balance": 227971.32,
+      "currency": "SGD",
+      "openedDate": "2013-07-06",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500017",
+      "clientName": "Northwind Capital",
+      "accountType": "Corporate",
+      "balance": 460478.34,
+      "currency": "SGD",
+      "openedDate": "2019-05-30",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500018",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Individual",
+      "balance": 151533.29,
+      "currency": "EUR",
+      "openedDate": "2017-07-02",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500019",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Joint",
+      "balance": 45625.84,
+      "currency": "EUR",
+      "openedDate": "2018-07-07",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500020",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Joint",
+      "balance": 179411.88,
+      "currency": "EUR",
+      "openedDate": "2012-05-28",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500021",
+      "clientName": "Vertex Partners",
+      "accountType": "Joint",
+      "balance": 172806.86,
+      "currency": "SGD",
+      "openedDate": "2012-02-03",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500022",
+      "clientName": "Vertex Partners",
+      "accountType": "Corporate",
+      "balance": 271085.72,
+      "currency": "HKD",
+      "openedDate": "2012-10-16",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500023",
+      "clientName": "Northwind Capital",
+      "accountType": "Individual",
+      "balance": 170640.99,
+      "currency": "EUR",
+      "openedDate": "2025-03-12",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500024",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Joint",
+      "balance": 314925.01,
+      "currency": "SGD",
+      "openedDate": "2017-11-11",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500025",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Individual",
+      "balance": 91014.5,
+      "currency": "HKD",
+      "openedDate": "2021-04-08",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500026",
+      "clientName": "Vertex Partners",
+      "accountType": "Joint",
+      "balance": 251016.88,
+      "currency": "USD",
+      "openedDate": "2018-01-10",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500027",
+      "clientName": "Acme Holdings",
+      "accountType": "Joint",
+      "balance": 170470.5,
+      "currency": "SGD",
+      "openedDate": "2010-11-26",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500028",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Corporate",
+      "balance": 358455.87,
+      "currency": "USD",
+      "openedDate": "2015-12-13",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500029",
+      "clientName": "Crestline Advisors",
+      "accountType": "Joint",
+      "balance": 473684,
+      "currency": "EUR",
+      "openedDate": "2016-01-28",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500030",
+      "clientName": "Crestline Advisors",
+      "accountType": "Corporate",
+      "balance": 111690.99,
+      "currency": "EUR",
+      "openedDate": "2019-08-01",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500031",
+      "clientName": "Meridian Group",
+      "accountType": "Joint",
+      "balance": 357255.9,
+      "currency": "USD",
+      "openedDate": "2015-05-21",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500032",
+      "clientName": "Acme Holdings",
+      "accountType": "Joint",
+      "balance": 129206.76,
+      "currency": "EUR",
+      "openedDate": "2012-12-14",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500033",
+      "clientName": "Acme Holdings",
+      "accountType": "Trust",
+      "balance": 441231.81,
+      "currency": "EUR",
+      "openedDate": "2013-12-12",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500034",
+      "clientName": "Vertex Partners",
+      "accountType": "Trust",
+      "balance": 447797.22,
+      "currency": "SGD",
+      "openedDate": "2014-12-05",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500035",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Individual",
+      "balance": 397723.09,
+      "currency": "SGD",
+      "openedDate": "2018-04-25",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500036",
+      "clientName": "Crestline Advisors",
+      "accountType": "Joint",
+      "balance": 398259.65,
+      "currency": "SGD",
+      "openedDate": "2015-05-23",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500037",
+      "clientName": "Vertex Partners",
+      "accountType": "Individual",
+      "balance": 316489.28,
+      "currency": "SGD",
+      "openedDate": "2024-07-21",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500038",
+      "clientName": "Acme Holdings",
+      "accountType": "Corporate",
+      "balance": 427849.28,
+      "currency": "SGD",
+      "openedDate": "2025-03-13",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500039",
+      "clientName": "Northwind Capital",
+      "accountType": "Individual",
+      "balance": 342223.51,
+      "currency": "HKD",
+      "openedDate": "2011-03-16",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500040",
+      "clientName": "Northwind Capital",
+      "accountType": "Trust",
+      "balance": 159782.52,
+      "currency": "EUR",
+      "openedDate": "2020-10-06",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500041",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Individual",
+      "balance": 174449.55,
+      "currency": "HKD",
+      "openedDate": "2014-10-01",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500042",
+      "clientName": "Vertex Partners",
+      "accountType": "Trust",
+      "balance": 409911.48,
+      "currency": "USD",
+      "openedDate": "2010-08-22",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500043",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Corporate",
+      "balance": 255786.54,
+      "currency": "HKD",
+      "openedDate": "2024-06-14",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500044",
+      "clientName": "Meridian Group",
+      "accountType": "Corporate",
+      "balance": 277385.94,
+      "currency": "EUR",
+      "openedDate": "2010-07-22",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500045",
+      "clientName": "Crestline Advisors",
+      "accountType": "Individual",
+      "balance": 237842.37,
+      "currency": "USD",
+      "openedDate": "2021-01-11",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500046",
+      "clientName": "Northwind Capital",
+      "accountType": "Corporate",
+      "balance": 141643.96,
+      "currency": "USD",
+      "openedDate": "2024-08-01",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500047",
+      "clientName": "Acme Holdings",
+      "accountType": "Trust",
+      "balance": 181872.75,
+      "currency": "EUR",
+      "openedDate": "2021-12-12",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500048",
+      "clientName": "Crestline Advisors",
+      "accountType": "Trust",
+      "balance": 282718.67,
+      "currency": "USD",
+      "openedDate": "2015-10-09",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500049",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Joint",
+      "balance": 28723.88,
+      "currency": "EUR",
+      "openedDate": "2014-10-21",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500050",
+      "clientName": "Acme Holdings",
+      "accountType": "Joint",
+      "balance": 349380.88,
+      "currency": "USD",
+      "openedDate": "2024-06-23",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500051",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Trust",
+      "balance": 102995.29,
+      "currency": "USD",
+      "openedDate": "2010-09-06",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500052",
+      "clientName": "Crestline Advisors",
+      "accountType": "Trust",
+      "balance": 71461.63,
+      "currency": "EUR",
+      "openedDate": "2024-07-29",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500053",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Joint",
+      "balance": 266711.41,
+      "currency": "SGD",
+      "openedDate": "2017-02-07",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500054",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Trust",
+      "balance": 68736.02,
+      "currency": "SGD",
+      "openedDate": "2014-08-19",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500055",
+      "clientName": "Acme Holdings",
+      "accountType": "Corporate",
+      "balance": 18612.15,
+      "currency": "USD",
+      "openedDate": "2012-08-01",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500056",
+      "clientName": "Crestline Advisors",
+      "accountType": "Trust",
+      "balance": 435762.49,
+      "currency": "SGD",
+      "openedDate": "2021-05-05",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500057",
+      "clientName": "Crestline Advisors",
+      "accountType": "Corporate",
+      "balance": 290741.58,
+      "currency": "SGD",
+      "openedDate": "2019-02-21",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500058",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Trust",
+      "balance": 275067.11,
+      "currency": "EUR",
+      "openedDate": "2024-12-22",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500059",
+      "clientName": "Acme Holdings",
+      "accountType": "Trust",
+      "balance": 357588.08,
+      "currency": "HKD",
+      "openedDate": "2019-01-10",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500060",
+      "clientName": "Acme Holdings",
+      "accountType": "Individual",
+      "balance": 316035.87,
+      "currency": "HKD",
+      "openedDate": "2017-08-21",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500061",
+      "clientName": "Northwind Capital",
+      "accountType": "Joint",
+      "balance": 344667.28,
+      "currency": "HKD",
+      "openedDate": "2012-05-05",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500062",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Trust",
+      "balance": 363499.75,
+      "currency": "SGD",
+      "openedDate": "2012-07-25",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500063",
+      "clientName": "Northwind Capital",
+      "accountType": "Individual",
+      "balance": 129837.47,
+      "currency": "SGD",
+      "openedDate": "2018-10-09",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500064",
+      "clientName": "Crestline Advisors",
+      "accountType": "Corporate",
+      "balance": 446616.8,
+      "currency": "HKD",
+      "openedDate": "2017-08-28",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500065",
+      "clientName": "Crestline Advisors",
+      "accountType": "Individual",
+      "balance": 227643.74,
+      "currency": "HKD",
+      "openedDate": "2024-08-22",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500066",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Joint",
+      "balance": 260361.72,
+      "currency": "USD",
+      "openedDate": "2022-07-30",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500067",
+      "clientName": "Acme Holdings",
+      "accountType": "Individual",
+      "balance": 191581.76,
+      "currency": "EUR",
+      "openedDate": "2011-06-13",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500068",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Joint",
+      "balance": 301150.2,
+      "currency": "HKD",
+      "openedDate": "2017-12-28",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500069",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Joint",
+      "balance": 451593.24,
+      "currency": "EUR",
+      "openedDate": "2011-09-25",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500070",
+      "clientName": "Northwind Capital",
+      "accountType": "Corporate",
+      "balance": 145686.63,
+      "currency": "EUR",
+      "openedDate": "2015-05-21",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500071",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Trust",
+      "balance": 145845.83,
+      "currency": "SGD",
+      "openedDate": "2012-08-12",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500072",
+      "clientName": "Meridian Group",
+      "accountType": "Individual",
+      "balance": 147588.91,
+      "currency": "USD",
+      "openedDate": "2012-02-15",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500073",
+      "clientName": "Northwind Capital",
+      "accountType": "Corporate",
+      "balance": 6886.13,
+      "currency": "HKD",
+      "openedDate": "2017-09-30",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500074",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Trust",
+      "balance": 137430.99,
+      "currency": "SGD",
+      "openedDate": "2020-10-27",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500075",
+      "clientName": "Meridian Group",
+      "accountType": "Trust",
+      "balance": 16669.36,
+      "currency": "SGD",
+      "openedDate": "2011-07-13",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500076",
+      "clientName": "Meridian Group",
+      "accountType": "Trust",
+      "balance": 104462.08,
+      "currency": "HKD",
+      "openedDate": "2023-11-23",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500077",
+      "clientName": "Crestline Advisors",
+      "accountType": "Individual",
+      "balance": 194792.91,
+      "currency": "SGD",
+      "openedDate": "2010-05-23",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500078",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Joint",
+      "balance": 9136.65,
+      "currency": "USD",
+      "openedDate": "2022-05-04",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500079",
+      "clientName": "Vertex Partners",
+      "accountType": "Joint",
+      "balance": 53408.48,
+      "currency": "USD",
+      "openedDate": "2019-01-18",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500080",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Trust",
+      "balance": 473514.36,
+      "currency": "EUR",
+      "openedDate": "2012-09-03",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500081",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Individual",
+      "balance": 406544.27,
+      "currency": "HKD",
+      "openedDate": "2021-03-12",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500082",
+      "clientName": "Meridian Group",
+      "accountType": "Corporate",
+      "balance": 274206.32,
+      "currency": "EUR",
+      "openedDate": "2023-11-19",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500083",
+      "clientName": "Northwind Capital",
+      "accountType": "Trust",
+      "balance": 399768.05,
+      "currency": "SGD",
+      "openedDate": "2012-04-26",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500084",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Trust",
+      "balance": 468815.78,
+      "currency": "EUR",
+      "openedDate": "2025-07-26",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500085",
+      "clientName": "Vertex Partners",
+      "accountType": "Corporate",
+      "balance": 44394.41,
+      "currency": "EUR",
+      "openedDate": "2010-12-03",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500086",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Individual",
+      "balance": 141637.71,
+      "currency": "EUR",
+      "openedDate": "2013-01-19",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500087",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Trust",
+      "balance": 252457.38,
+      "currency": "USD",
+      "openedDate": "2021-12-22",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500088",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Individual",
+      "balance": 67993.21,
+      "currency": "HKD",
+      "openedDate": "2021-02-07",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500089",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Corporate",
+      "balance": 136579.62,
+      "currency": "EUR",
+      "openedDate": "2023-06-21",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500090",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Individual",
+      "balance": 191138.42,
+      "currency": "HKD",
+      "openedDate": "2016-03-24",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500091",
+      "clientName": "Vertex Partners",
+      "accountType": "Joint",
+      "balance": 385702.48,
+      "currency": "USD",
+      "openedDate": "2015-12-26",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500092",
+      "clientName": "Vertex Partners",
+      "accountType": "Trust",
+      "balance": 453234.16,
+      "currency": "SGD",
+      "openedDate": "2022-12-30",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500093",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Trust",
+      "balance": 246335.87,
+      "currency": "HKD",
+      "openedDate": "2011-06-01",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500094",
+      "clientName": "Northwind Capital",
+      "accountType": "Joint",
+      "balance": 479036.32,
+      "currency": "EUR",
+      "openedDate": "2018-07-18",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500095",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Individual",
+      "balance": 95315.59,
+      "currency": "USD",
+      "openedDate": "2017-04-16",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500096",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Trust",
+      "balance": 353386.5,
+      "currency": "SGD",
+      "openedDate": "2021-09-06",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500097",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Corporate",
+      "balance": 45803.98,
+      "currency": "HKD",
+      "openedDate": "2024-03-17",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500098",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Trust",
+      "balance": 348216.92,
+      "currency": "EUR",
+      "openedDate": "2020-10-21",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500099",
+      "clientName": "Vertex Partners",
+      "accountType": "Individual",
+      "balance": 372285.65,
+      "currency": "EUR",
+      "openedDate": "2019-04-07",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500100",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Trust",
+      "balance": 159134.82,
+      "currency": "SGD",
+      "openedDate": "2019-09-21",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500101",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Individual",
+      "balance": 129434.87,
+      "currency": "SGD",
+      "openedDate": "2015-10-04",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500102",
+      "clientName": "Crestline Advisors",
+      "accountType": "Corporate",
+      "balance": 94124.81,
+      "currency": "HKD",
+      "openedDate": "2013-09-07",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500103",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Trust",
+      "balance": 442104.26,
+      "currency": "EUR",
+      "openedDate": "2011-05-01",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500104",
+      "clientName": "Vertex Partners",
+      "accountType": "Corporate",
+      "balance": 232158.61,
+      "currency": "USD",
+      "openedDate": "2019-04-16",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500105",
+      "clientName": "Northwind Capital",
+      "accountType": "Trust",
+      "balance": 101879.45,
+      "currency": "HKD",
+      "openedDate": "2010-03-02",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500106",
+      "clientName": "Northwind Capital",
+      "accountType": "Corporate",
+      "balance": 102507.02,
+      "currency": "EUR",
+      "openedDate": "2013-08-31",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500107",
+      "clientName": "Meridian Group",
+      "accountType": "Joint",
+      "balance": 247064.64,
+      "currency": "USD",
+      "openedDate": "2019-03-31",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500108",
+      "clientName": "Northwind Capital",
+      "accountType": "Trust",
+      "balance": 498768.07,
+      "currency": "EUR",
+      "openedDate": "2011-05-03",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500109",
+      "clientName": "Crestline Advisors",
+      "accountType": "Joint",
+      "balance": 432653.03,
+      "currency": "SGD",
+      "openedDate": "2014-08-29",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500110",
+      "clientName": "Northwind Capital",
+      "accountType": "Joint",
+      "balance": 50343.96,
+      "currency": "SGD",
+      "openedDate": "2020-01-10",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500111",
+      "clientName": "Crestline Advisors",
+      "accountType": "Trust",
+      "balance": 155274.94,
+      "currency": "EUR",
+      "openedDate": "2015-09-18",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500112",
+      "clientName": "Northwind Capital",
+      "accountType": "Joint",
+      "balance": 215971.81,
+      "currency": "HKD",
+      "openedDate": "2019-11-27",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500113",
+      "clientName": "Crestline Advisors",
+      "accountType": "Trust",
+      "balance": 236854.28,
+      "currency": "HKD",
+      "openedDate": "2022-02-13",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500114",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Joint",
+      "balance": 349604.75,
+      "currency": "EUR",
+      "openedDate": "2017-03-27",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500115",
+      "clientName": "Vertex Partners",
+      "accountType": "Trust",
+      "balance": 196156.07,
+      "currency": "USD",
+      "openedDate": "2020-09-01",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500116",
+      "clientName": "Acme Holdings",
+      "accountType": "Trust",
+      "balance": 313983.62,
+      "currency": "USD",
+      "openedDate": "2015-09-16",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500117",
+      "clientName": "Vertex Partners",
+      "accountType": "Joint",
+      "balance": 61209.72,
+      "currency": "EUR",
+      "openedDate": "2023-06-29",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500118",
+      "clientName": "Vertex Partners",
+      "accountType": "Joint",
+      "balance": 78616.99,
+      "currency": "USD",
+      "openedDate": "2020-08-20",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500119",
+      "clientName": "Northwind Capital",
+      "accountType": "Joint",
+      "balance": 250916.05,
+      "currency": "SGD",
+      "openedDate": "2019-08-06",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500120",
+      "clientName": "Northwind Capital",
+      "accountType": "Joint",
+      "balance": 152104.92,
+      "currency": "SGD",
+      "openedDate": "2016-03-06",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500121",
+      "clientName": "Northwind Capital",
+      "accountType": "Corporate",
+      "balance": 275292.3,
+      "currency": "SGD",
+      "openedDate": "2022-09-19",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500122",
+      "clientName": "Acme Holdings",
+      "accountType": "Individual",
+      "balance": 391543.77,
+      "currency": "EUR",
+      "openedDate": "2020-03-18",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500123",
+      "clientName": "Crestline Advisors",
+      "accountType": "Corporate",
+      "balance": 414448.49,
+      "currency": "USD",
+      "openedDate": "2019-10-10",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500124",
+      "clientName": "Vertex Partners",
+      "accountType": "Joint",
+      "balance": 214442.83,
+      "currency": "USD",
+      "openedDate": "2011-09-15",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500125",
+      "clientName": "Meridian Group",
+      "accountType": "Individual",
+      "balance": 154570.74,
+      "currency": "HKD",
+      "openedDate": "2011-05-10",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500126",
+      "clientName": "Northwind Capital",
+      "accountType": "Trust",
+      "balance": 235856.8,
+      "currency": "SGD",
+      "openedDate": "2015-12-22",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500127",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Individual",
+      "balance": 190267.35,
+      "currency": "SGD",
+      "openedDate": "2010-10-04",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500128",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Corporate",
+      "balance": 487511.46,
+      "currency": "SGD",
+      "openedDate": "2015-05-22",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500129",
+      "clientName": "Northwind Capital",
+      "accountType": "Individual",
+      "balance": 16669.39,
+      "currency": "USD",
+      "openedDate": "2024-12-16",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500130",
+      "clientName": "Acme Holdings",
+      "accountType": "Individual",
+      "balance": 207640.03,
+      "currency": "SGD",
+      "openedDate": "2024-01-15",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500131",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Individual",
+      "balance": 141906.72,
+      "currency": "HKD",
+      "openedDate": "2022-08-26",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500132",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Trust",
+      "balance": 486673.54,
+      "currency": "USD",
+      "openedDate": "2014-06-12",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500133",
+      "clientName": "Vertex Partners",
+      "accountType": "Individual",
+      "balance": 120699.73,
+      "currency": "USD",
+      "openedDate": "2020-08-08",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500134",
+      "clientName": "Meridian Group",
+      "accountType": "Corporate",
+      "balance": 224151.29,
+      "currency": "SGD",
+      "openedDate": "2024-06-20",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500135",
+      "clientName": "Acme Holdings",
+      "accountType": "Corporate",
+      "balance": 331096.67,
+      "currency": "SGD",
+      "openedDate": "2016-03-25",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500136",
+      "clientName": "Northwind Capital",
+      "accountType": "Corporate",
+      "balance": 412822.37,
+      "currency": "EUR",
+      "openedDate": "2023-01-05",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500137",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Joint",
+      "balance": 341239.77,
+      "currency": "SGD",
+      "openedDate": "2010-12-12",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500138",
+      "clientName": "Crestline Advisors",
+      "accountType": "Individual",
+      "balance": 12966.19,
+      "currency": "HKD",
+      "openedDate": "2012-03-21",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500139",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Individual",
+      "balance": 46138.73,
+      "currency": "USD",
+      "openedDate": "2016-02-22",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500140",
+      "clientName": "Crestline Advisors",
+      "accountType": "Trust",
+      "balance": 343892.87,
+      "currency": "SGD",
+      "openedDate": "2022-02-21",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500141",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Joint",
+      "balance": 260527.77,
+      "currency": "HKD",
+      "openedDate": "2015-03-25",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500142",
+      "clientName": "Vertex Partners",
+      "accountType": "Corporate",
+      "balance": 313735.96,
+      "currency": "HKD",
+      "openedDate": "2016-06-15",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500143",
+      "clientName": "Acme Holdings",
+      "accountType": "Joint",
+      "balance": 124826.3,
+      "currency": "EUR",
+      "openedDate": "2023-03-21",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500144",
+      "clientName": "Northwind Capital",
+      "accountType": "Corporate",
+      "balance": 455222.74,
+      "currency": "HKD",
+      "openedDate": "2023-02-22",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500145",
+      "clientName": "Crestline Advisors",
+      "accountType": "Corporate",
+      "balance": 492055.89,
+      "currency": "EUR",
+      "openedDate": "2019-05-16",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500146",
+      "clientName": "Northwind Capital",
+      "accountType": "Trust",
+      "balance": 274101.98,
+      "currency": "USD",
+      "openedDate": "2016-06-24",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500147",
+      "clientName": "Vertex Partners",
+      "accountType": "Corporate",
+      "balance": 128874.68,
+      "currency": "USD",
+      "openedDate": "2014-03-18",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500148",
+      "clientName": "Acme Holdings",
+      "accountType": "Joint",
+      "balance": 126239.11,
+      "currency": "EUR",
+      "openedDate": "2024-01-30",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500149",
+      "clientName": "Vertex Partners",
+      "accountType": "Joint",
+      "balance": 148924.28,
+      "currency": "USD",
+      "openedDate": "2016-04-29",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500150",
+      "clientName": "Crestline Advisors",
+      "accountType": "Trust",
+      "balance": 254965.66,
+      "currency": "HKD",
+      "openedDate": "2010-05-22",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500151",
+      "clientName": "Northwind Capital",
+      "accountType": "Individual",
+      "balance": 156852.24,
+      "currency": "EUR",
+      "openedDate": "2021-03-05",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500152",
+      "clientName": "Northwind Capital",
+      "accountType": "Corporate",
+      "balance": 85226.77,
+      "currency": "SGD",
+      "openedDate": "2011-10-21",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500153",
+      "clientName": "Vertex Partners",
+      "accountType": "Trust",
+      "balance": 214662.52,
+      "currency": "SGD",
+      "openedDate": "2022-05-11",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500154",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Individual",
+      "balance": 371062.17,
+      "currency": "EUR",
+      "openedDate": "2021-03-16",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500155",
+      "clientName": "Meridian Group",
+      "accountType": "Joint",
+      "balance": 99758.05,
+      "currency": "EUR",
+      "openedDate": "2020-04-09",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500156",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Joint",
+      "balance": 15356.83,
+      "currency": "EUR",
+      "openedDate": "2020-12-11",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500157",
+      "clientName": "Vertex Partners",
+      "accountType": "Trust",
+      "balance": 487064.56,
+      "currency": "USD",
+      "openedDate": "2014-04-02",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500158",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Corporate",
+      "balance": 465507.29,
+      "currency": "HKD",
+      "openedDate": "2025-11-30",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500159",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Trust",
+      "balance": 241087.95,
+      "currency": "HKD",
+      "openedDate": "2021-05-23",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500160",
+      "clientName": "Northwind Capital",
+      "accountType": "Trust",
+      "balance": 104593.32,
+      "currency": "EUR",
+      "openedDate": "2013-07-11",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500161",
+      "clientName": "Northwind Capital",
+      "accountType": "Individual",
+      "balance": 350317.4,
+      "currency": "SGD",
+      "openedDate": "2023-07-11",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500162",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Individual",
+      "balance": 271373.26,
+      "currency": "HKD",
+      "openedDate": "2019-05-09",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500163",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Joint",
+      "balance": 369472.99,
+      "currency": "USD",
+      "openedDate": "2013-05-18",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500164",
+      "clientName": "Crestline Advisors",
+      "accountType": "Trust",
+      "balance": 267863.23,
+      "currency": "SGD",
+      "openedDate": "2023-01-13",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500165",
+      "clientName": "Golden Gate Wealth",
+      "accountType": "Joint",
+      "balance": 246108.34,
+      "currency": "HKD",
+      "openedDate": "2022-03-16",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500166",
+      "clientName": "Sunrise Family Office",
+      "accountType": "Individual",
+      "balance": 39444.18,
+      "currency": "SGD",
+      "openedDate": "2023-01-13",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500167",
+      "clientName": "Acme Holdings",
+      "accountType": "Trust",
+      "balance": 489375.57,
+      "currency": "SGD",
+      "openedDate": "2024-10-03",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500168",
+      "clientName": "Crestline Advisors",
+      "accountType": "Individual",
+      "balance": 5780.22,
+      "currency": "SGD",
+      "openedDate": "2022-11-12",
+      "riskRating": "Low"
+    },
+    {
+      "accountId": "ACC-500169",
+      "clientName": "Crestline Advisors",
+      "accountType": "Corporate",
+      "balance": 266290.74,
+      "currency": "EUR",
+      "openedDate": "2019-12-14",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500170",
+      "clientName": "Acme Holdings",
+      "accountType": "Joint",
+      "balance": 223146.01,
+      "currency": "HKD",
+      "openedDate": "2012-08-04",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500171",
+      "clientName": "Acme Holdings",
+      "accountType": "Trust",
+      "balance": 250846.23,
+      "currency": "SGD",
+      "openedDate": "2013-09-28",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500172",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Individual",
+      "balance": 444161.15,
+      "currency": "USD",
+      "openedDate": "2021-03-27",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500173",
+      "clientName": "Crestline Advisors",
+      "accountType": "Individual",
+      "balance": 474532.35,
+      "currency": "USD",
+      "openedDate": "2021-12-27",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500174",
+      "clientName": "Blue Harbor Trust",
+      "accountType": "Joint",
+      "balance": 18723.98,
+      "currency": "EUR",
+      "openedDate": "2022-02-02",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500175",
+      "clientName": "Vertex Partners",
+      "accountType": "Individual",
+      "balance": 308997.22,
+      "currency": "USD",
+      "openedDate": "2014-04-26",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500176",
+      "clientName": "Acme Holdings",
+      "accountType": "Joint",
+      "balance": 475327.23,
+      "currency": "USD",
+      "openedDate": "2014-07-05",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500177",
+      "clientName": "Northwind Capital",
+      "accountType": "Individual",
+      "balance": 198132.18,
+      "currency": "HKD",
+      "openedDate": "2020-12-20",
+      "riskRating": "High"
+    },
+    {
+      "accountId": "ACC-500178",
+      "clientName": "Vertex Partners",
+      "accountType": "Individual",
+      "balance": 427492.26,
+      "currency": "EUR",
+      "openedDate": "2025-11-25",
+      "riskRating": "Medium"
+    },
+    {
+      "accountId": "ACC-500179",
+      "clientName": "Northwind Capital",
+      "accountType": "Corporate",
+      "balance": 485931.5,
+      "currency": "EUR",
+      "openedDate": "2016-07-06",
+      "riskRating": "High"
+    }
+  ]
+}

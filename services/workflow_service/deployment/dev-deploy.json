@@ -1,0 +1,28 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for workflow as <prefix>workflow_role.",
+  "release": "workflow-service",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "images": [
+    {
+      "repository": "workflow-service",
+      "context": ".",
+      "dockerfile": "deployment/docker/workflow-service.Dockerfile",
+      "tagValue": "image.tag",
+      "requires": [
+        "java21",
+        "maven"
+      ],
+      "build": "mvn -B -ntp verify"
+    }
+  ],
+  "secrets": [],
+  "database": {
+    "endpointOnly": true
+  },
+  "smoke": {
+    "service": "workflow-service",
+    "port": 8080,
+    "path": "/actuator/health/readiness"
+  }
+}

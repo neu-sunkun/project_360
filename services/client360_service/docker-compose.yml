@@ -1,0 +1,31 @@
+name: client360-service
+services:
+  client360-service:
+    image: workbench-client360:local
+    build: .
+    env_file:
+      - path: .env.local
+        format: raw
+    environment:
+      PORT: 8080
+      SERVICE_DATABASES: centralised_address
+      FEATURE_SERVICE_ID: client360
+      FEATURE_SIGNING_KEY_FILE: /run/secrets/feature-signing.jwk
+      FEATURE_TRUST_FILE: /etc/workbench/feature-trust.json
+    ports: ["127.0.0.1:4011:8080"]
+    volumes:
+      - ./.local/feature-auth/signing.jwk:/run/secrets/feature-signing.jwk:ro
+      - ./.local/feature-auth/trust.json:/etc/workbench/feature-trust.json:ro
+    networks:
+      workbench:
+        aliases: [client360-service]
+    healthcheck:
+      test: [CMD, wget, --spider, -q, http://127.0.0.1:8080/health]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+networks:
+  workbench:
+    external: true
+    name: workbench_appshell_default

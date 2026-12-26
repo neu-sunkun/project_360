@@ -1,0 +1,16 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+#
+# Dev has no public entry point (the cluster is reachable only from the office network), so the Ingress stays off:
+# open the page with `kubectl -n dev port-forward svc/pif-client-ui 8080:8080`. The browser calls the gateway
+# through the Workbench shell's internal NLB, whose nginx proxies /api to workbench-api; the gateway must allow the
+# page's origin in CORS before acceptance works from it.
+replicas: 1
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { memory: 128Mi }
+
+env:
+  PIF_GATEWAY_ORIGIN: https://360-dev-workbench-nlb-08be6093f26a6a62.elb.ap-southeast-1.amazonaws.com
+
+ingress:
+  enabled: false

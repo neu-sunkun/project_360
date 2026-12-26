@@ -1,0 +1,180 @@
+{{- if not (regexMatch "^((dev|uat|prod)_)?$" (toString .Values.rolePrefix)) }}{{ fail "rolePrefix must be empty, dev_, uat_ or prod_" }}{{ end }}
+{{- $serviceAuth := .Values.serviceAuth | default dict }}
+{{- include "serviceAuth.validateHttpTest" . }}
+{{- if and $serviceAuth.enabled (not .Values.workflowCases.enabled) }}
+{{- fail "serviceAuth requires workflowCases.enabled" }}
+{{- end }}
+{{- if not (or ($serviceAuth.enabled | default false) (.Values.workflowCases.enabled | default false)) }}
+{{- fail "either serviceAuth.enabled or workflowCases.enabled must be true" }}
+{{- end }}
+{{- if $serviceAuth.enabled }}
+{{- $transport := $serviceAuth.transport | default "tls" }}
+{{- if not (has $transport (list "tls" "mesh" "insecure-http-test")) }}
+{{- fail "serviceAuth.transport must be tls, mesh or explicitly enabled insecure-http-test" }}
+{{- end }}
+{{- range $field := list "gatewayUrl" "peerUrl" }}
+{{- $url := required (printf "serviceAuth.%s is required" $field) (get $serviceAuth $field) }}
+{{- if not (or (hasPrefix "https://" $url) (and (has $transport (list "mesh" "insecure-http-test")) (hasPrefix "http://" $url))) }}
+{{- fail (printf "serviceAuth.%s requires HTTPS or explicitly configured alternate transport" $field) }}
+{{- end }}
+{{- if and (eq $transport "insecure-http-test") (hasPrefix "http://" $url) (not (has $url $serviceAuth.httpTest.allowedOrigins)) }}
+{{- fail (printf "serviceAuth.%s is outside the HTTP test origin allowlist" $field) }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- $db := .Values.database }}
+{{- if not .Values.serviceAccount.podIdentity }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ required "serviceAccount.name is required" .Values.serviceAccount.name }}
+  labels: {{- include "dev.labels" . | nindent 4 }}
+  annotations:
+    eks.amazonaws.com/role-arn: {{ required "serviceAccount.roleArn is required unless serviceAccount.podIdentity is true" .Values.serviceAccount.roleArn | quote }}
+automountServiceAccountToken: true
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: case-api
+  labels:
+    {{- include "dev.labels" . | nindent 4 }}
+    app.kubernetes.io/name: case-api
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: case-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: case-api
+    spec:
+      serviceAccountName: {{ required "serviceAccount.name is required" .Values.serviceAccount.name }}
+      automountServiceAccountToken: true
+      securityContext: {{- include "dev.rosaPodSecurity" . | nindent 8 }}
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: case-api
+          image: {{ include "dev.image" (dict "root" . "image" .Values.image) }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.port }}
+          env:
+            - { name: SERVICE_AUTH_MODE, value: {{ ternary "jwt" "shared-key" ($serviceAuth.enabled | default false) | quote }} }
+            {{- if $serviceAuth.enabled }}
+            - { name: SERVICE_AUTH_ISSUER, value: {{ required "serviceAuth.issuer is required" $serviceAuth.issuer | quote }} }
+            - { name: SERVICE_AUTH_GATEWAY_URL, value: {{ required "serviceAuth.gatewayUrl is required" $serviceAuth.gatewayUrl | quote }} }
+            - { name: SERVICE_AUTH_TRANSPORT, value: {{ $serviceAuth.transport | default "tls" | quote }} }
+            {{- include "serviceAuth.httpTestEnv" $ | nindent 12 }}
+            - { name: SERVICE_AUTH_SUBJECT, value: case-api }
+            - { name: SERVICE_AUTH_WORKLOAD_TOKEN_FILE, value: /run/secrets/service-workload/token }
+            - { name: WORKFLOW_SERVICE_URL, value: {{ required "serviceAuth.peerUrl is required" $serviceAuth.peerUrl | quote }} }
+            {{- end }}
+            - { name: WORKBENCH_RBAC_URL, value: {{ ternary $serviceAuth.gatewayUrl .Values.workflowCases.rbacUrl ($serviceAuth.enabled | default false) | default "" | trim | required "WORKBENCH_RBAC_URL is required" | quote }} }
+            {{- if .Values.workflowCases.enabled }}
+            - { name: WORKFLOW_LIVE_ENABLED, value: "true" }
+            - { name: WORKFLOW_LIVE_RABBIT_HOST, value: {{ required "workflowCases.brokerHost is required" .Values.workflowCases.brokerHost | quote }} }
+            - { name: WORKFLOW_LIVE_RABBIT_PORT, value: {{ .Values.workflowCases.brokerPort | quote }} }
+            - { name: WORKFLOW_LIVE_RABBIT_TLS, value: {{ .Values.workflowCases.brokerTls | quote }} }
+            - { name: WORKFLOW_LIVE_RABBIT_VHOST, value: {{ .Values.workflowCases.brokerVirtualHost | quote }} }
+            - { name: WORKFLOW_LIVE_RABBIT_USERNAME, value: case-events }
+            - { name: WORKFLOW_LIVE_RABBIT_PASSWORD_FILE, value: /run/secrets/workflow-cases/broker-password }
+            {{- if not $serviceAuth.enabled }}
+            - { name: EXECUTION_RECOVERY_CASE_KEY_FILE, value: /run/secrets/workflow-cases/case-api.key }
+            - { name: EXECUTION_RECOVERY_GATEWAY_KEY_FILE, value: /run/secrets/execution-recovery/gateway.key }
+            {{- end }}
+            {{- end }}
+            - name: SERVER_PORT
+              value: {{ .Values.port | quote }}
+            {{- range $name, $value := .Values.env }}
+            {{- if not (and $serviceAuth.enabled (eq $name "WORKFLOW_SERVICE_URL")) }}
+            - name: {{ $name }}
+              value: {{ $value | quote }}
+            {{- end }}
+            {{- end }}
+            # The shared dev RDS instance, which requires TLS; dev-deploy-script sets database.host and .port.
+            - { name: DATABASE_AUTH, value: "iam" }
+            - { name: AWS_REGION, value: {{ $.Values.awsRegion | quote }} }
+            - { name: DATABASE_ROLE_PREFIX, value: {{ $.Values.rolePrefix | quote }} }
+            - name: DB_URL
+              value: "jdbc:aws-wrapper:postgresql://{{ required "database.host is required" .Values.database.host }}:{{ .Values.database.port }}/{{ .Values.database.name }}?sslmode=verify-full&sslrootcert=/app/rds-global-bundle.pem"
+            - name: DB_USERNAME
+              value: "{{ $.Values.rolePrefix }}case_api_role"
+          # Allows a slow JVM start (up to 3 minutes); liveness only begins once startup succeeds.
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 5
+            failureThreshold: 36
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: http }
+            periodSeconds: 5
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext: {{- include "dev.containerSecurity" . | nindent 12 }}
+          volumeMounts:
+            {{- if $serviceAuth.enabled }}
+            - { name: service-workload, mountPath: /run/secrets/service-workload, readOnly: true }
+            {{- end }}
+            {{- if .Values.workflowCases.enabled }}
+            - { name: workflow-cases, mountPath: /run/secrets/workflow-cases, readOnly: true }
+            {{- if not $serviceAuth.enabled }}
+            - { name: execution-recovery, mountPath: /run/secrets/execution-recovery, readOnly: true }
+            {{- end }}
+            {{- end }}
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        {{- if $serviceAuth.enabled }}
+        - name: service-workload
+          projected:
+            defaultMode: 0440
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  audience: {{ required "serviceAuth.workloadAudience is required" $serviceAuth.workloadAudience | quote }}
+                  expirationSeconds: 600
+        {{- end }}
+        {{- if .Values.workflowCases.enabled }}
+        - name: workflow-cases
+          projected:
+            defaultMode: 0440
+            sources:
+              - secret:
+                  name: {{ required "workflowCases.credentialsSecret is required" .Values.workflowCases.credentialsSecret | quote }}
+                  items:
+                    - { key: {{ .Values.workflowCases.passwordKey | quote }}, path: broker-password }
+              {{- if not $serviceAuth.enabled }}
+              - secret:
+                  # Compatibility only: JWT deployments do not mount a Case key.
+                  name: {{ default .Values.workflowCases.credentialsSecret .Values.workflowCases.caseSecretName | quote }}
+                  items:
+                    - { key: {{ .Values.workflowCases.caseKey | quote }}, path: case-api.key }
+              {{- end }}
+        {{- if not $serviceAuth.enabled }}
+        - name: execution-recovery
+          secret:
+            optional: {{ $serviceAuth.enabled | default false }}
+            secretName: {{ required "workflowCases.gatewaySecretName is required" .Values.workflowCases.gatewaySecretName | quote }}
+            defaultMode: 0440
+            items:
+              - { key: gateway.key, path: gateway.key }
+        {{- end }}
+        {{- end }}
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: case-api
+  labels: {{- include "dev.labels" . | nindent 4 }}
+spec:
+  selector:
+    app.kubernetes.io/name: case-api
+  ports:
+    - name: http
+      port: {{ .Values.port }}
+      targetPort: http

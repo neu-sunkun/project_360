@@ -1,0 +1,105 @@
+{{- /*
+The workbench shell, run as on ROSA: an arbitrary non-root UID with group 0 (wb.rosaPodSecurity) and a read-only
+root filesystem. The browser loads the shell from workbench-frontend, whose nginx proxies /api to the Java API and
+serves each federated module at /modules/<key>/. The modules are static bundles, so they run no pods of their own:
+one init container per module in .Values.mfes copies its image's files into the shared modules volume. The API is
+the workbench_gateway_api repository's own release (Service workbench-api). For the backend-Entra cutover,
+update this compatible shell before activating the backend's service-login mode.
+*/ -}}
+{{- with .Values.frontend }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workbench-frontend
+  labels:
+    {{- include "wb.labels" $ | nindent 4 }}
+    app.kubernetes.io/name: workbench-frontend
+spec:
+  replicas: {{ .replicas }}
+  selector:
+    matchLabels: { app.kubernetes.io/name: workbench-frontend }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: workbench-frontend }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {{- include "wb.rosaPodSecurity" $ | nindent 8 }}
+      # Best effort, so one replica or a one-zone node group still schedules: replicas go to different zones, then
+      # different nodes.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app.kubernetes.io/name: workbench-frontend } }
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app.kubernetes.io/name: workbench-frontend } }
+      initContainers:
+        {{- range $key, $mfe := $.Values.mfes }}
+        - name: mfe-{{ $key }}
+          image: {{ include "wb.image" (dict "root" $ "image" $mfe.image) }}
+          command: [sh, -c, "mkdir -p /modules/{{ $key }} && cp -R /usr/share/nginx/html/. /modules/{{ $key }}/"]
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { memory: 64Mi }
+          securityContext:
+            {{- include "wb.containerSecurity" $ | nindent 12 }}
+            readOnlyRootFilesystem: true
+          volumeMounts: [{ name: modules, mountPath: /modules }]
+        {{- end }}
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: frontend
+          image: {{ include "wb.image" (dict "root" $ "image" .image) }}
+          ports: [{ name: http, containerPort: 8080 }]
+          env:
+            - { name: BACKEND_URL, value: "http://workbench-api:4000" }
+            # Rewritten to the request's host in /api/modules (see frontend/nginx.eks.conf.template).
+            - { name: PUBLIC_URL, value: {{ required "publicUrl is required" $.Values.publicUrl | trimSuffix "/" | quote }} }
+            # The nginx entrypoint puts the pod's DNS servers into NGINX_LOCAL_RESOLVERS for the template.
+            - { name: NGINX_ENTRYPOINT_LOCAL_RESOLVERS, value: "1" }
+            - name: POD_NAMESPACE
+              valueFrom: { fieldRef: { fieldPath: metadata.namespace } }
+          readinessProbe:
+            httpGet: { path: /, port: http }
+            periodSeconds: 5
+          resources: {{- toYaml .resources | nindent 12 }}
+          securityContext:
+            {{- include "wb.containerSecurity" $ | nindent 12 }}
+            readOnlyRootFilesystem: true
+          # nginx renders its config into conf.d at startup and writes its cache and pid file.
+          volumeMounts:
+            - { name: conf, mountPath: /etc/nginx/conf.d }
+            - { name: cache, mountPath: /var/cache/nginx }
+            - { name: tmp, mountPath: /tmp }
+            - { name: modules, mountPath: /srv/modules, readOnly: true }
+      volumes:
+        - { name: modules, emptyDir: {} }
+        - { name: conf, emptyDir: {} }
+        - { name: cache, emptyDir: {} }
+        - { name: tmp, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: workbench-frontend
+  labels: {{- include "wb.labels" $ | nindent 4 }}
+spec:
+  selector: { app.kubernetes.io/name: workbench-frontend }
+  ports: [{ name: http, port: 8080, targetPort: http }]
+{{- if gt (int .replicas) 1 }}
+---
+# Keeps one shell pod serving while nodes are drained (node group updates); only with more than one replica, since
+# a budget on a single replica would block the drain.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: workbench-frontend
+  labels: {{- include "wb.labels" $ | nindent 4 }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: workbench-frontend }
+{{- end }}
+{{- end }}

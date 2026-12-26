@@ -1,0 +1,20 @@
+@import "./theme.css";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+}
+
+a {
+  color: var(--wb-navy-500);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--wb-navy);
+  text-decoration: underline;
+}

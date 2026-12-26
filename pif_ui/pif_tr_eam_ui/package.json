@@ -1,0 +1,7 @@
+{
+  "name": "pif-portals", "private": true, "version": "0.1.0", "type": "module",
+  "workspaces": ["TR", "EAM", "shared"],
+  "scripts": { "build:tr": "npm run build --workspace pif-tr", "build:eam": "npm run build --workspace pif-eam" },
+  "engines": { "node": ">=22.18.0" },
+  "overrides": { "vite": "8.3.3" }
+}

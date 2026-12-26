@@ -1,0 +1,40 @@
+{{- /*
+Optional public entry point per portal. TLS ends at the ingress controller's load balancer. Each portal keeps its own
+host, so its cookies and its exact origin (the gateway's PIF_TR_ORIGIN / PIF_EAM_ORIGIN) stay separate. Health checks
+use /healthz.
+*/ -}}
+{{- if .Values.ingress.enabled }}
+{{- range $key, $portal := .Values.portals }}
+{{- $name := printf "pif-%s-ui" $key }}
+{{- $ingress := $portal.ingress | default dict }}
+{{- $host := required (printf "portals.%s.ingress.host is required when the ingress is enabled" $key) $ingress.host }}
+{{- $annotations := merge (deepCopy ($ingress.annotations | default dict)) ($.Values.ingress.annotations | default dict) }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $name }}
+  labels: {{- include "pifPortals.labels" $ | nindent 4 }}
+  {{- with $annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with $.Values.ingress.className }}
+  ingressClassName: {{ . | quote }}
+  {{- end }}
+  {{- if $.Values.ingress.tls.enabled }}
+  tls:
+    - hosts: [{{ $host | quote }}]
+      {{- with $ingress.tlsSecretName }}
+      secretName: {{ . | quote }}
+      {{- end }}
+  {{- end }}
+  rules:
+    - host: {{ $host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: {{ $name }}, port: { name: http } } }
+---
+{{- end }}
+{{- end }}

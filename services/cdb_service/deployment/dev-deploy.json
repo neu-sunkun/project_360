@@ -1,0 +1,39 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for cdb as <prefix>cdb_role.",
+  "release": "cdb-service",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "database": {
+    "endpointOnly": true
+  },
+  "images": [
+    {
+      "repository": "cdb-service",
+      "context": ".",
+      "dockerfile": "Dockerfile",
+      "inputs": [
+        "pom.xml",
+        "src/main",
+        "Dockerfile",
+        "deployment/dev-deploy.json"
+      ],
+      "tagValue": "image.tag"
+    }
+  ],
+  "secrets": [
+    {
+      "name": "cdb-service-feature-signing",
+      "requiredKeys": [
+        "signing.jwk"
+      ]
+    }
+  ],
+  "featureTrust": {
+    "configMapName": "cdb-feature-trust"
+  },
+  "smoke": {
+    "service": "cdb-service",
+    "port": 8080,
+    "path": "/ready"
+  }
+}

@@ -1,0 +1,94 @@
+.login-card { max-width: 460px; margin: 12vh auto; padding: 30px; background: white; border: 1px solid #dfe5ed; border-radius: 10px; }
+.login-card h1 { font-size: 23px; line-height: 1.4; margin: 12px 0; }
+.login-card p { margin: 12px 0; font-size: 14px; line-height: 1.5; }
+.login-card form { margin-top: 12px; }
+.login-card .portal-primary, .login-card button { min-height: 44px; }
+.login-brand { color: #225580; font-size: 28px; font-weight: 800; }
+.portal-primary { display: inline-block; padding: 10px 16px; border: 1px solid #225580; border-radius: 5px; background: #225580; color: #fff; text-decoration: none; }
+.portal-header { display: flex; align-items: center; gap: 16px; padding: 12px 24px; }
+.portal-header span { margin-left: auto; }
+.portal-header button, .login-card button, .portal-actions button { padding: 7px 12px; border: 1px solid #ccd4df; border-radius: 5px; color: #225580; background: white; }
+.portal-error { margin: 12px 0; color: #a32020; white-space: pre-wrap; }
+.portal-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+button:disabled { opacity: .5; cursor: default; }
+.portal-preview { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0; padding: 16px; border: 1px solid #ccd4df; border-radius: 5px; }
+.portal-fields { border: 0; padding: 0; }
+
+/* Shared live-portal scale. Higher specificity keeps the original mock palettes,
+   borders and badges while replacing their screenshot-sized desktop dimensions. */
+body { font-size: 14px; line-height: 1.5; }
+body .page-content, body .review-page { width: 90%; max-width: none; margin: 28px auto 40px; }
+body .portal-header { width: 90%; min-height: 72px; margin: 0 auto; padding: 0; justify-content: space-between; gap: 24px; }
+body .portal-header span { margin-left: 0; }
+.portal-user { display: flex; align-items: center; justify-content: flex-end; gap: 16px; min-width: 0; }
+body .portal-header .brand { display: flex; align-items: baseline; gap: 10px; }
+body .portal-header .brand-mark { color: #225580; font-size: 25px; font-weight: 800; }
+body .portal-header .brand-label { color: #4d5a6e; font-size: 14px; }
+body .portal-header .staff-details { color: #647086; font-size: 13px; overflow-wrap: anywhere; }
+body h1, body .review-card h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+body .introduction, body .review-introduction { color: #657186; font-size: 14px; line-height: 22px; }
+.catalogue-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; }
+body .catalogue-toolbar .view-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+body .view-button { min-height: 38px; padding: 8px 16px; font-size: 14px; line-height: 20px; }
+body table { min-width: 1000px; font-size: 14px; line-height: 21px; }
+body th, body td { padding: 14px 18px; }
+body thead th { height: 44px; font-size: 11px; line-height: 16px; letter-spacing: .7px; }
+body tbody th, body tbody td { height: 62px; overflow-wrap: anywhere; }
+body .order-reference, body .notice-reference { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; line-height: 20px; font-weight: 500; white-space: normal; overflow-wrap: anywhere; }
+body .reference-column { width: 22%; }
+body .client-column { width: 18%; }
+body .product-column { width: 22%; }
+body .received-column { width: 18%; }
+body .check-column { width: 12%; }
+body .action-column { width: 8%; }
+body .notice-table .selection-column { width: 4%; }
+body .notice-table .reference-column { width: 27%; }
+body .notice-table .client-column { width: 20%; }
+body .notice-table .product-column { width: 20%; }
+body .notice-table .sent-column { width: 16%; }
+body .notice-table .action-column { width: 13%; }
+body .action-cell { text-align: right; padding-right: 18px; }
+body .check-badge, body .due-badge { padding: 4px 10px; font-size: 12px; line-height: 18px; }
+body .review-button, body .accept-button { min-height: 36px; padding: 8px 16px; font-size: 14px; line-height: 20px; }
+body .checkbox-cell { text-align: center; padding-inline: 12px; }
+body input[type="checkbox"] { width: 17px; height: 17px; }
+body .table-note, body .security-note { padding: 14px 18px; font-size: 13px; line-height: 21px; }
+body .security-note { margin-top: 20px; }
+body .bulk-actions { padding: 16px 18px; gap: 16px; border-top: 1px solid #edf0f4; }
+body .bulk-actions p { color: #647086; font-size: 13px; line-height: 20px; }
+body .portal-actions { gap: 10px; margin: 20px 0; font-size: 14px; }
+body .portal-actions button, body .portal-header button { min-height: 38px; padding: 8px 14px; font-size: 14px; line-height: 20px; }
+body .portal-actions .approve-button { background: #225580; color: white; border-color: #225580; }
+body .portal-actions .approve-button:disabled { background: #99b1c7; border-color: #99b1c7; }
+body .breadcrumbs { margin-bottom: 18px; font-size: 14px; line-height: 22px; }
+body .review-layout { grid-template-columns: minmax(300px, 1fr) minmax(0, 2fr); gap: 24px; }
+body .instruction-card, body .review-card { padding: 24px; }
+body .instruction-card h2 { margin-bottom: 14px; font-size: 12px; line-height: 18px; }
+body .instruction-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; padding-bottom: 16px; font-size: 13px; line-height: 20px; }
+body .instruction-meta dt { font-weight: 600; }
+body .instruction-text { margin-top: 16px; padding: 16px; font-size: 13px; line-height: 21px; }
+body .review-information, body .send-note { margin-top: 16px; padding: 14px; font-size: 13px; line-height: 21px; }
+body .review-fields { gap: 16px; margin-top: 18px; }
+body .field { gap: 6px; font-size: 13px; line-height: 20px; }
+body .field-warning { font-size: 13px; line-height: 20px; }
+body .review-fields input, body .field textarea { width: 100%; min-width: 0; min-height: 40px; height: auto; padding: 9px 11px; border: 1px solid #dfe5ed; border-radius: 5px; font: inherit; font-size: 14px; line-height: 20px; }
+body .field textarea { min-height: 90px; resize: vertical; }
+.portal-fields legend { margin-top: 20px; font-size: 15px; font-weight: 650; }
+.login-card { width: min(460px, calc(100% - 32px)); }
+@media (max-width: 1000px) {
+  body .review-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  body .portal-header { min-height: 86px; flex-wrap: wrap; gap: 8px; padding: 14px 0; }
+  body .portal-header .brand-label { font-size: 13px; }
+  .portal-user { flex: 1 1 100%; justify-content: space-between; }
+  body .page-content, body .review-page { margin-top: 22px; }
+  body h1, body .review-card h1 { font-size: 23px; }
+  body .view-button { padding-inline: 12px; }
+  body .instruction-card, body .review-card { padding: 18px; }
+  body .review-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body .bulk-actions { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 400px) {
+  body .review-fields { grid-template-columns: minmax(0, 1fr); }
+}

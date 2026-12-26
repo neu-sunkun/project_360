@@ -1,0 +1,26 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and each portal's
+# image tag.
+#
+# Dev has no public entry point (the cluster is reachable only from the office network), so the Ingress stays off.
+# Open a portal with `kubectl -n dev port-forward svc/pif-tr-ui 5193:8080` (EAM: svc/pif-eam-ui 5192:8080): those
+# origins are the gateway's default PIF_TR_ORIGIN / PIF_EAM_ORIGIN, and Entra needs the matching Web redirect URIs
+# http://localhost:5193/api/auth/entra/callback/pif-tr and http://localhost:5192/api/auth/entra/callback/pif-eam.
+# Sign-in also needs the gateway's portal settings (PIF_PORTAL_ENABLED and the rest; see chart/values.yaml).
+
+# The Workbench gateway's in-cluster Service, which owns /api/portal/{tr|eam}/* and the Entra callbacks.
+backendUrl: http://workbench-api:4000
+
+portals:
+  tr:
+    replicas: 1
+    resources:
+      requests: { cpu: 50m, memory: 64Mi }
+      limits: { memory: 128Mi }
+  eam:
+    replicas: 1
+    resources:
+      requests: { cpu: 50m, memory: 64Mi }
+      limits: { memory: 128Mi }
+
+ingress:
+  enabled: false

@@ -1,0 +1,49 @@
+{{- $daily := .Values.dailyProcessing | default dict }}
+{{- $serviceAuth := .Values.serviceAuth | default dict }}
+{{- if and $daily.enabled (eq ($daily.mode | default "service") "eks") }}
+{{- $ns := required "dailyProcessing.jobsNamespace is required" $daily.jobsNamespace }}
+{{- $name := printf "workbench-daily-processing-%s" .Release.Namespace }}
+{{- if not (or $serviceAuth.enabled .Values.serviceAccount.podIdentity) }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: workbench-api-daily-processing
+  annotations:
+    eks.amazonaws.com/role-arn: {{ required "serviceAccount.roleArn is required unless serviceAccount.podIdentity is true" .Values.serviceAccount.roleArn | quote }}
+automountServiceAccountToken: true
+---
+{{- end }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $name | quote }}
+  namespace: {{ $ns | quote }}
+rules:
+  - apiGroups: ["batch"]
+    resources: ["cronjobs"]
+    resourceNames: ["gold-daily-refresh", "inhousesystems-daily-processing", "cdb-daily-processing", "pdpa-daily-processing"]
+    verbs: ["get"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list"{{ if $daily.allowRuns }}, "create"{{ end }}]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["list"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $name | quote }}
+  namespace: {{ $ns | quote }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ $name | quote }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ ternary $serviceAuth.serviceAccountName "workbench-api-daily-processing" (or $serviceAuth.enabled .Values.serviceAccount.podIdentity | default false) | quote }}
+    namespace: {{ .Release.Namespace | quote }}
+{{- end }}

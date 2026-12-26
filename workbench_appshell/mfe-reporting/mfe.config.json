@@ -1,0 +1,9 @@
+{
+  "name": "mfe-reporting",
+  "moduleKey": "report",
+  "basePath": "/reference/reporting",
+  "contractVersion": 1,
+  "apiPrefixes": [
+    "/reporting"
+  ]
+}

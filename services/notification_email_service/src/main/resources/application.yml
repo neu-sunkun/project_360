@@ -1,0 +1,114 @@
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5435/sharedservices}
+    username: ${DB_USERNAME:notification}
+    password: ${DB_PASSWORD:notification_local_only}
+    hikari:
+      schema: notification
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+  jackson:
+    deserialization:
+      # The contract rejects unknown fields; HTTP and the RabbitMQ listener both parse with this mapper.
+      fail-on-unknown-properties: true
+  flyway:
+    # Apply migrations through tools.MigrateApplication before replacing the serving image.
+    enabled: false
+    default-schema: notification
+    schemas: notification
+    locations: classpath:db/migration
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:notification-service}
+    password: ${RABBITMQ_PASSWORD:notification_local_only}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    listener:
+      simple:
+        acknowledge-mode: auto
+        prefetch: 10
+        # A listener failure is never requeued in a loop: after the bounded retries below it is dead-lettered.
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1s
+          multiplier: 2
+          max-interval: 10s
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:false}
+      # With STARTTLS on, refuse to continue in plain text if the server does not offer it.
+      mail.smtp.starttls.required: ${SMTP_STARTTLS:false}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+      # Send to every address the server accepts, so a refused CC or BCC copy does not block the primary recipient.
+      mail.smtp.sendpartial: true
+
+authoring:
+  gateway-url: ${WORKBENCH_GATEWAY_URL:}
+
+notification:
+  service-auth:
+    mode: ${NOTIFICATION_SERVICE_AUTH_MODE:off}
+    issuer: ${NOTIFICATION_SERVICE_AUTH_ISSUER:}
+    jwks-url: ${NOTIFICATION_SERVICE_AUTH_JWKS_URL:}
+    transport: ${NOTIFICATION_SERVICE_AUTH_TRANSPORT:}
+  recovery:
+    gateway-key-file: ${NOTIFICATION_RECOVERY_GATEWAY_KEY_FILE:${NOTIFICATION_DLQ_GATEWAY_KEY_FILE:}}
+  delivery:
+    # ALLOWLIST (default) suppresses every address not matched below. Only production sets LIVE.
+    mode: ${DELIVERY_MODE:ALLOWLIST}
+    allowlist: ${DELIVERY_ALLOWLIST:*@example.com}
+    from-address: ${MAIL_FROM_ADDRESS:no-reply@localhost}
+    from-name: ${MAIL_FROM_NAME:Notification Service}
+    max-attempts: ${DELIVERY_MAX_ATTEMPTS:5}
+    initial-backoff: ${DELIVERY_INITIAL_BACKOFF:30s}
+    max-backoff: ${DELIVERY_MAX_BACKOFF:30m}
+    lease: ${DELIVERY_LEASE:5m}
+    batch-size: ${DELIVERY_BATCH_SIZE:20}
+    poll-interval-ms: ${DELIVERY_POLL_INTERVAL_MS:2000}
+    # SMTP sends through spring.mail above. SES sends through the AWS SDK with the pod's IAM role and AWS_REGION,
+    # never access keys; spring.mail is then unused.
+    transport: ${DELIVERY_TRANSPORT:SMTP}
+    ses-configuration-set: ${SES_CONFIGURATION_SET:}
+    # Set when SES is in another account: the pod's role assumes this one and sends with its temporary credentials.
+    ses-role-arn: ${SES_ROLE_ARN:}
+    # SES events (delivery, bounce, complaint, delay, reject): the configuration set publishes to SNS, SNS delivers to
+    # this SQS queue in our account, and SesEventPoller records them. Empty: not tracked (local, SMTP).
+    ses-events-queue-url: ${SES_EVENTS_QUEUE_URL:}
+  messaging:
+    # Registered producers: RabbitMQ user -> producer key (shared-services/AGENTS.md). A message is accepted only
+    # when its broker-validated user_id is listed here, correlation.source is the key and notificationId starts
+    # with "<key>:".
+    producers:
+      pif-service: pif
+      workflow-service: workflow
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+server:
+  port: ${SERVER_PORT:8082}
+  forward-headers-strategy: framework
+  shutdown: graceful
+  error:
+    include-message: never

@@ -1,0 +1,183 @@
+{{- if not (regexMatch "^((dev|uat|prod)_)?$" (toString .Values.rolePrefix)) }}{{ fail "rolePrefix must be empty, dev_, uat_ or prod_" }}{{ end }}
+{{- $db := .Values.database }}
+{{- $mq := .Values.rabbitmq }}
+{{- $serviceAuth := .Values.serviceAuth | default dict }}
+{{- $env := .Values.env | default dict }}
+{{- $featureSigning := eq ($env.PIF_CLIENT_CONTACTS_PROVIDER | default "LOCAL") "CLIENT360" }}
+{{- $graphMailbox := eq ($env.PIF_MAILBOX_PROVIDER | default "NONE") "GRAPH" }}
+{{- if not .Values.serviceAccount.podIdentity }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ required "serviceAccount.name is required" .Values.serviceAccount.name }}
+  labels: {{- include "dev.labels" . | nindent 4 }}
+  annotations:
+    eks.amazonaws.com/role-arn: {{ required "serviceAccount.roleArn is required unless serviceAccount.podIdentity is true" .Values.serviceAccount.roleArn | quote }}
+automountServiceAccountToken: true
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pif-service
+  labels:
+    {{- include "dev.labels" . | nindent 4 }}
+    app.kubernetes.io/name: pif-service
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pif-service
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pif-service
+    spec:
+      serviceAccountName: {{ required "serviceAccount.name is required" .Values.serviceAccount.name }}
+      automountServiceAccountToken: true
+      securityContext: {{- include "dev.rosaPodSecurity" . | nindent 8 }}
+      # Longer than Spring's 30s graceful shutdown plus the preStop pause, so in-flight work finishes.
+      terminationGracePeriodSeconds: 45
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: pif-service
+          image: {{ include "dev.image" (dict "root" . "image" .Values.image) }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.port }}
+          env:
+            - name: SERVER_PORT
+              value: {{ .Values.port | quote }}
+            - name: SERVICE_AUTH_ENABLED
+              value: {{ ternary "true" "false" ($serviceAuth.enabled | default false) | quote }}
+            {{- if $serviceAuth.enabled }}
+            - name: SERVICE_AUTH_GATEWAY_URL
+              value: {{ required "serviceAuth.gatewayUrl is required" $serviceAuth.gatewayUrl | quote }}
+            - name: SERVICE_AUTH_WORKLOAD_TOKEN_FILE
+              value: /run/secrets/service-workload/token
+            - name: SERVICE_AUTH_INSECURE_HTTP
+              value: {{ ternary "true" "false" (eq ($serviceAuth.transport | default "tls") "insecure-http-test") | quote }}
+            {{- end }}
+            {{- range $name, $value := $env }}
+            - name: {{ $name }}
+              value: {{ $value | quote }}
+            {{- end }}
+            {{- if $graphMailbox }}
+            {{- range $name := list "PIF_GRAPH_TENANT_ID" "PIF_GRAPH_CLIENT_ID" "PIF_GRAPH_MAILBOX" }}
+            - name: {{ $name }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ required "graphMailboxCredentialsSecretName is required for Graph intake" $.Values.graphMailboxCredentialsSecretName | quote }}
+                  key: {{ $name }}
+            {{- end }}
+            - name: PIF_GRAPH_CLIENT_SECRET_FILE
+              value: /run/secrets/pif-graph/client-secret
+            {{- end }}
+            # The shared dev RDS instance, which requires TLS; dev-deploy-script sets database.host and .port.
+            - { name: DATABASE_AUTH, value: "iam" }
+            - { name: AWS_REGION, value: {{ $.Values.awsRegion | quote }} }
+            - { name: DATABASE_ROLE_PREFIX, value: {{ $.Values.rolePrefix | quote }} }
+            - name: DB_URL
+              value: "jdbc:aws-wrapper:postgresql://{{ required "database.host is required" .Values.database.host }}:{{ .Values.database.port }}/{{ .Values.database.name }}?sslmode=verify-full&sslrootcert=/app/rds-global-bundle.pem"
+            - name: DB_USERNAME
+              value: "{{ $.Values.rolePrefix }}pif_role"
+            - name: RABBITMQ_HOST
+              value: {{ $mq.host | quote }}
+            - name: RABBITMQ_PORT
+              value: {{ $mq.port | quote }}
+            - name: RABBITMQ_TLS
+              value: {{ $mq.tls | default false | quote }}
+            - name: RABBITMQ_VHOST
+              value: {{ $mq.virtualHost | default "/" | quote }}
+            {{- with $mq.addresses }}
+            - name: SPRING_RABBITMQ_ADDRESSES
+              value: {{ . | quote }}
+            {{- end }}
+            - name: RABBITMQ_USERNAME
+              value: {{ $mq.username | quote }}
+            - name: RABBITMQ_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ $mq.credentialsSecret }}, key: {{ $mq.passwordKey }} } }
+            # The gateway's shared feature-service key; only callers holding it reach /api/** (GatewayAuthentication).
+            - name: FEATURE_SERVICE_KEY_FILE
+              value: /run/secrets/features/channel.key
+            {{- if $featureSigning }}
+            # Feature-v2 signing for the one outbound call, Client 360's account contact (common/FeatureSigner).
+            - name: FEATURE_SERVICE_ID
+              value: pif-service
+            - name: FEATURE_SIGNING_KEY_FILE
+              value: /run/secrets/feature-signing.jwk
+            {{- end }}
+          # Liveness only begins once startup (JVM plus Flyway) has succeeded.
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 5
+            failureThreshold: 36
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: http }
+            periodSeconds: 5
+          # A few seconds out of the Service endpoints before Spring starts shutting down.
+          lifecycle:
+            preStop:
+              exec: { command: ["sleep", "5"] }
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext: {{- include "dev.containerSecurity" . | nindent 12 }}
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: channel, mountPath: /run/secrets/features, readOnly: true }
+            {{- if $serviceAuth.enabled }}
+            - { name: service-workload, mountPath: /run/secrets/service-workload, readOnly: true }
+            {{- end }}
+            {{- if $featureSigning }}
+            - { name: feature-signing, mountPath: /run/secrets/feature-signing.jwk, subPath: signing.jwk, readOnly: true }
+            {{- end }}
+            {{- if $graphMailbox }}
+            - { name: graph-mailbox, mountPath: /run/secrets/pif-graph, readOnly: true }
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: channel
+          secret:
+            secretName: {{ required "channelSecretName is required" .Values.channelSecretName }}
+            items: [{ key: channel.key, path: channel.key }]
+            defaultMode: 0440
+        {{- if $graphMailbox }}
+        - name: graph-mailbox
+          secret:
+            secretName: {{ .Values.graphMailboxCredentialsSecretName | quote }}
+            items: [{ key: PIF_GRAPH_CLIENT_SECRET, path: client-secret }]
+            defaultMode: 0440
+        {{- end }}
+        {{- if $featureSigning }}
+        - name: feature-signing
+          secret:
+            secretName: {{ required "featureSigningSecretName is required for CLIENT360 contacts" .Values.featureSigningSecretName }}
+            items: [{ key: signing.jwk, path: signing.jwk }]
+            defaultMode: 0440
+        {{- end }}
+        {{- if $serviceAuth.enabled }}
+        - name: service-workload
+          projected:
+            defaultMode: 0440
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  audience: {{ required "serviceAuth.workloadAudience is required" $serviceAuth.workloadAudience | quote }}
+                  expirationSeconds: 600
+        {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pif-service
+  labels: {{- include "dev.labels" . | nindent 4 }}
+spec:
+  selector:
+    app.kubernetes.io/name: pif-service
+  ports:
+    - name: http
+      port: {{ .Values.port }}
+      targetPort: http

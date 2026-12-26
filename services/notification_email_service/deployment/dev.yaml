@@ -1,0 +1,47 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`,
+# `notification.image.tag` and `database.host`.
+# The dev cluster runs on EC2 managed node groups, so RabbitMQ and Mailpit keep their data on EBS-backed volumes
+# (persistence below). The cluster needs the Amazon EBS CSI driver and a default StorageClass (gp3, with
+# volumeBindingMode WaitForFirstConsumer so each volume is created in the zone its pod is scheduled to).
+rolePrefix: dev_
+notification:
+  replicas: 1
+  env:
+    # Set to the approved HTTPS Workbench Gateway origin before enabling template authoring.
+    WORKBENCH_GATEWAY_URL: "http://workbench-api:4000"
+    SERVICE_AUTH_TRANSPORT: insecure-http-test
+    SERVICE_AUTH_HTTP_TEST_NAMESPACE: dev
+    SERVICE_AUTH_HTTP_TEST_ALLOWED_ORIGINS: "http://workbench-api:4000"
+    NOTIFICATION_SERVICE_AUTH_MODE: "off"
+    NOTIFICATION_SERVICE_AUTH_ISSUER: "" # Set to the Gateway's SERVICE_JWT_ISSUER before enabling.
+    NOTIFICATION_SERVICE_AUTH_JWKS_URL: "http://workbench-api:4000/api/service-auth/jwks.json"
+    NOTIFICATION_SERVICE_AUTH_TRANSPORT: insecure-http-test
+    # SES_CONFIGURATION_SET: notification-dev
+    # SES_EVENTS_QUEUE_URL: https://sqs.ap-southeast-1.amazonaws.com/<ACCOUNT_ID>/notification-ses-events
+    DELIVERY_MODE: ALLOWLIST
+    # Keep the existing test inbox and permit the exact PIF Review recipient override.
+    DELIVERY_ALLOWLIST: aaronsohyh@uobkayhian.com,aaronsohyh@uobkh.com
+  aws:
+    # The IRSA role in the dev account.
+    roleName: aws_ses_role
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits: { memory: 1Gi }
+rabbitmq:
+  # An empty storageClass uses the cluster's default StorageClass. The claim is kept when the release is uninstalled.
+  persistence: { enabled: true, storageClass: "", size: 2Gi }
+  # Users of other services on this broker, recreated on every broker start with the password from the Secret that
+  # service already reads (no copy in Git or in credentialsSecret). Rotating one needs a broker restart. Grants
+  # match services/notification_inbox_service/deployment/initialize-local.ps1; a user already in the base definitions is skipped.
+  extraUsers:
+    # The in-app inbox consumer (release shared-inbox): declares and consumes only its workbench-inbox resources.
+    - name: inbox-service
+      secretName: shared-inbox-credentials
+      passwordKey: broker.password
+      tags: []
+      configure: '^workbench-inbox(\..*)?$'
+      write: '^workbench-inbox(\..*)?$'
+      read: '^workbench-inbox(\..*)?$'
+mailpit:
+  # Keeps captured emails across restarts, on the default StorageClass like RabbitMQ.
+  persistence: { enabled: true, storageClass: "", size: 1Gi }

@@ -1,0 +1,22 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and each image tag.
+# Replace every <placeholder> before the first production release. Sizing starts from UAT; revisit it after the UAT load test.
+# The shell's HTTPS origin: the Entra redirect URI, and the same value as the workbench_gateway_api release's publicUrl
+# and PUBLIC_URL. The images are built with this environment's VITE_ENTRA_* settings.
+publicUrl: https://<prod-workbench-host>
+
+# The chart's internal NLB in every zone (templates/load-balancer.yaml); <prod-workbench-host> resolves to it.
+loadBalancer:
+  enabled: true
+  name: workbench-nlb
+  loadBalancerName: <prod-workbench-nlb-name>
+  scheme: internal
+  certificateArn: <prod-acm-certificate-arn>
+  # Optional: one private subnet per zone (else the controller's subnet discovery) and fixed IPs in the same order.
+  subnets: []
+  privateIPv4Addresses: []
+
+frontend:
+  replicas: 2
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { memory: 128Mi }

@@ -1,0 +1,7 @@
+apiVersion: v2
+name: workbench-dev
+description: >-
+  EKS dev only. Runs the workbench shell (frontend) and its federated modules. The Java API they call at /api is the
+  workbench_gateway_api repository's own release (Service workbench-api).
+type: application
+version: 0.5.0

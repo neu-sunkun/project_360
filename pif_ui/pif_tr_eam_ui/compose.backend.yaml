@@ -1,0 +1,57 @@
+name: pif-portals
+x-backend: &backend
+  image: local/pif-portals-backend:0.1.0-SNAPSHOT
+  env_file: ./.local/backend.env
+  read_only: true
+  tmpfs: ["/tmp:size=128m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  user: "1001:0"
+  networks: [backend, workbench]
+services:
+  postgres:
+    image: postgres:18.6-alpine3.23
+    env_file: ./.local/database.env
+    ports: ["127.0.0.1:${PIF_PORTAL_DB_PORT:-15437}:5432"]
+    volumes: [pif-pgdata:/var/lib/postgresql]
+    networks: [backend]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U pif -d pif"]
+      interval: 5s
+      retries: 20
+  migrate:
+    <<: *backend
+    profiles: [tools]
+    entrypoint: [java, -jar, /app/app.jar, --migrate-only]
+    depends_on:
+      postgres: {condition: service_healthy}
+  # Compose publishes service names on every attached network. Keep Workbench's
+  # existing `backend` DNS name exclusive to its Gateway.
+  pif-portals-backend:
+    <<: *backend
+    environment: { PIF_CLIENT_ACCEPTANCE_BASE_URL: "${PIF_CLIENT_ACCEPTANCE_BASE_URL:-http://127.0.0.1:5191}" }
+    networks:
+      backend:
+        aliases: [pif-portals-backend]
+      workbench: {}
+    restart: unless-stopped
+    build: ../../services/pif_service
+    expose: ["8083"]
+    volumes:
+      - ./.local/portal-gateway.key:/run/secrets/pif/portal-gateway.key:ro
+      - ./.local/portal.properties:/app/config/application.properties:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:8083/actuator/health/readiness]
+      interval: 10s
+      retries: 12
+      start_period: 40s
+networks:
+  backend: {name: pif_portals_backend}
+  workbench:
+    external: true
+    name: workbench_appshell_default
+volumes:
+  pif-pgdata:

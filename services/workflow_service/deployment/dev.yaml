@@ -1,0 +1,48 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `image.tag` and `database.host`.
+# Provision the database and IAM login before the first deployment.
+rolePrefix: dev_
+serviceAuth:
+  # Agreed dev service-token issuer; separate from the Entra/Kubernetes issuers.
+  issuer: workbench-eks-dev
+  # Explicit EKS dev HTTP testing; restore protected URLs and tls after testing.
+  gatewayUrl: "http://workbench-api:4000"
+  peerUrl: "http://case-api:8081"
+  transport: insecure-http-test
+  httpTest:
+    allowedOrigins:
+      - http://workbench-api:4000
+      - http://workflow-service:8080
+      - http://case-api:8081
+      - http://notification:8082
+workflowCases:
+  rbacUrl: http://workbench-api:4000
+  # Required: the EKS in-app broker endpoint; do not copy the local Docker hostname.
+  brokerHost: "notification-rabbitmq.dev.svc.cluster.local"
+  brokerPort: 5671
+  brokerTls: true
+# The notification release's in-cluster broker. Its Secret holds a password per RabbitMQ user, generated from
+# services/notification_email_service/rabbitmq/definitions.json, so notification must be deployed first.
+rabbitmq:
+  host: notification-rabbitmq
+  port: 5672
+  tls: false
+env:
+  CORS_ORIGIN: "https://360-dev-workbench-nlb-08be6093f26a6a62.elb.ap-southeast-1.amazonaws.com"
+  CASE_API_URL: http://case-api:8081
+  NOTIFICATION_SERVICE_URL: http://notification:8082
+  DELEGATION_ENTRA_TENANT_ID: "7eadc1e1-1a4d-4f70-9305-931a048687ff"
+  DELEGATION_ENTRA_AUDIENCE: "2049b968-1864-4ad1-a385-38eb417098d5"
+  DELEGATION_ENTRA_V1_AUDIENCE: "api://2049b968-1864-4ad1-a385-38eb417098d5"
+  DELEGATION_ENTRA_SCOPE: "api://2049b968-1864-4ad1-a385-38eb417098d5/UOBKH_SG_PROJECT360_Access"
+  DELEGATION_ENTRA_ALLOWED_CLIENT_IDS: "2049b968-1864-4ad1-a385-38eb417098d5"
+  DELEGATION_ENTRA_TOKEN_VERSIONS: "1.0,2.0"
+  # Sample users with example.com addresses, which the dev notification allowlist accepts. Replace with the Entra
+  # directory once the dev app registrations exist.
+  USER_DIRECTORY_ENTRA_TENANT_ID: "7eadc1e1-1a4d-4f70-9305-931a048687ff"
+  USER_DIRECTORY_ENTRA_CLIENT_ID: "2049b968-1864-4ad1-a385-38eb417098d5"
+replicas: 1
+resources:
+  requests: { cpu: 500m, memory: 1536Mi }
+  limits: { memory: 1536Mi }
+serviceAccount:
+  roleArn: "<dev-workflow-service-role-arn>"

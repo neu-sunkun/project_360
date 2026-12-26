@@ -1,0 +1,8 @@
+services:
+  web:
+    image: local/pif-tr-portal:0.1.0
+    networks: [portal]
+networks:
+  portal:
+    external: true
+    name: pif_portals_backend

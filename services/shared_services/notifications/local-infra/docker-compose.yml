@@ -1,0 +1,29 @@
+name: workbench_sharedservices_infra
+services:
+  inbox-rabbitmq:
+    image: rabbitmq:4.1-management-alpine
+    hostname: workbench-inbox-rabbitmq
+    restart: unless-stopped
+    networks: [workbench]
+    ports:
+      - "127.0.0.1:${INBOX_RABBITMQ_LOCAL_PORT:-5673}:5672"
+      - "127.0.0.1:${INBOX_RABBITMQ_MANAGEMENT_PORT:-15673}:15672"
+    volumes:
+      - inbox-rabbitmq-data:/var/lib/rabbitmq
+      - ../../../notification_inbox_service/.local/broker-definitions.json:/etc/rabbitmq/definitions.json:ro
+      - ./20-inbox.conf:/etc/rabbitmq/conf.d/20-inbox.conf:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 20s
+networks:
+  workbench:
+    external: true
+    name: ${WORKBENCH_NETWORK:-workbench_appshell_default}
+volumes:
+  inbox-rabbitmq-data:
+    external: true
+    # Keep the existing broker data and node name during the ownership move.
+    name: ${INBOX_BROKER_VOLUME:-workbench_backend_inbox-rabbitmq-data}

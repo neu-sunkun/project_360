@@ -1,0 +1,26 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# Replace every <placeholder> before the first production release. Sizing starts from UAT; revisit it after the UAT load test.
+# The prod Workbench Entra registration (public identifiers, not secrets).
+rolePrefix: prod_
+application:
+  tenantId: <prod-entra-tenant-id>
+  clientId: <prod-workbench-client-id>
+  publicBaseUrl: https://<prod-workbench-host>
+  scope: api://<prod-workbench-client-id>/UOBKH_SG_PROJECT360_Access
+# ElastiCache (Valkey) primary endpoint. The chart builds a plain redis:// URL today; an in-transit-encrypted
+# ElastiCache needs rediss:// support in templates/service.yaml first.
+redis:
+  host: <prod-elasticache-primary-host>
+serviceAuth:
+  # Must match the gateway's serviceAuth.issuer in this environment.
+  issuer: workbench-eks-prod
+  gatewayUrl: "https://<prod-gateway-internal-host>"
+  transport: tls
+  directoryLookup:
+    callerWorkload: system:serviceaccount:<prod-namespace>:pif-service
+replicas: 2
+resources:
+  requests: { cpu: 250m, memory: 768Mi }
+  limits: { cpu: "1", memory: 1Gi }
+serviceAccount:
+  roleArn: "<prod-shared-entra-role-arn>"

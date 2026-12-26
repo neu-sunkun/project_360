@@ -1,0 +1,55 @@
+{{- $policy := .Values.moduleAccess | default dict }}
+{{- if $policy.migrate }}
+{{- if not .Values.serviceAccount.podIdentity }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: workbench-api-migrate
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-50"
+    helm.sh/hook-delete-policy: before-hook-creation
+    eks.amazonaws.com/role-arn: {{ required "serviceAccount.roleArn is required unless serviceAccount.podIdentity is true" .Values.serviceAccount.roleArn | quote }}
+automountServiceAccountToken: true
+---
+{{- end }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: workbench-module-access
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    spec:
+      restartPolicy: Never
+      # With Pod Identity the Job shares the runtime account: it exists before the hook and has the role association.
+      serviceAccountName: {{ ternary (required "serviceAuth.serviceAccountName is required" .Values.serviceAuth.serviceAccountName) "workbench-api-migrate" .Values.serviceAccount.podIdentity }}
+      automountServiceAccountToken: true
+      securityContext: {{- include "api.rosaPodSecurity" . | nindent 8 }}
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: migrate
+          image: {{ include "api.image" (dict "root" . "image" .Values.api.image) }}
+          args: ["--migrate-module-access"]
+          env:
+            - { name: DATABASE_AUTH, value: "iam" }
+            - { name: AWS_REGION, value: {{ $.Values.awsRegion | quote }} }
+            - { name: DATABASE_ROLE_PREFIX, value: {{ $.Values.rolePrefix | quote }} }
+            - { name: MODULE_ACCESS_JDBC_URL, value: {{ printf "jdbc:aws-wrapper:postgresql://%s:%v/entra_access?sslmode=verify-full&sslrootcert=/app/rds-global-bundle.pem" (required "database.host is required" .Values.database.host) .Values.database.port | quote }} }
+          securityContext:
+            {{- include "api.containerSecurity" . | nindent 12 }}
+            readOnlyRootFilesystem: true
+          resources:
+            requests: { cpu: 100m, memory: 192Mi }
+            limits: { cpu: "1", memory: 384Mi }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: {}
+{{- end }}

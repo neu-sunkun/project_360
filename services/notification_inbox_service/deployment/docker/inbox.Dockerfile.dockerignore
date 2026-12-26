@@ -1,0 +1,10 @@
+# This Dockerfile-specific allowlist overrides the local prebuilt-jar .dockerignore.
+**
+!pom.xml
+!src/
+!src/main/
+!src/main/**
+!deployment/
+!deployment/docker/
+!deployment/docker/inbox.Dockerfile
+!deployment/docker/inbox.Dockerfile.dockerignore

@@ -1,0 +1,27 @@
+{
+  "$comment": "Build and Helm inputs for the PIF TR and EAM portals to EKS dev. Paths are relative to pif_ui/pif_tr_eam_ui. Both images share one build step (deployment/build.sh, run once): npm ci at the workspace root, the portal tests, then both production builds, in a throwaway Node container; each Dockerfile copies its dist/ into nginx. No secrets: portal sign-in and sessions live in the Workbench gateway (workbench-api), which each portal's nginx proxies /api/ to.",
+  "release": "pif-tr-eam-ui",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "images": [
+    {
+      "repository": "pif-tr-ui",
+      "context": "TR",
+      "dockerfile": "Dockerfile",
+      "inputs": ["TR", "shared", "package.json", "package-lock.json", "vitest.config.ts", "deployment/build.sh"],
+      "tagValue": "portals.tr.image.tag",
+      "requires": ["docker"],
+      "build": "bash deployment/build.sh"
+    },
+    {
+      "repository": "pif-eam-ui",
+      "context": "EAM",
+      "dockerfile": "Dockerfile",
+      "inputs": ["EAM", "shared", "package.json", "package-lock.json", "vitest.config.ts", "deployment/build.sh"],
+      "tagValue": "portals.eam.image.tag",
+      "requires": ["docker"],
+      "build": "bash deployment/build.sh"
+    }
+  ],
+  "smoke": { "service": "pif-tr-ui", "port": 8080, "path": "/healthz" }
+}

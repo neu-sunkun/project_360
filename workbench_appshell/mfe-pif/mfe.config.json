@@ -1,0 +1,9 @@
+{
+  "name": "mfe-pif",
+  "moduleKey": "pif",
+  "basePath": "/orders/pif",
+  "contractVersion": 1,
+  "apiPrefixes": [
+    "/pif"
+  ]
+}

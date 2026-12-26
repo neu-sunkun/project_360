@@ -1,0 +1,16 @@
+# Used by BuildKit only for mfe.Dockerfile (context: the repo root). Everything is excluded except each module's
+# prebuilt dist folder and the nginx config; sources, .env files and node_modules never enter the image.
+*
+!mfe-client360/dist
+!mfe-inhousesystems/dist
+!mfe-cdb/dist
+!mfe-mastersearch/dist
+!mfe-reporting/dist
+!mfe-admin/dist
+!mfe-delegation/dist
+!mfe-pif-review/dist
+!deployment/docker/mfe-nginx.conf
+!deployment/docker/non-root-nginx.conf
+**/node_modules
+**/.env
+**/.env.*

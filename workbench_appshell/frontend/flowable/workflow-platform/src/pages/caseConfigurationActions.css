@@ -1,0 +1,57 @@
+.workflow-platform-root :is(.configuration-page, .configuration-detail-page) .configuration-sticky-heading {
+  flex-wrap: wrap;
+}
+
+.workflow-platform-root .configuration-entry-actions {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.workflow-platform-root .configuration-entry-actions > a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  max-width: 100%;
+  padding: 0 14px;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+
+.workflow-platform-root .configuration-entry-actions > .link-button:hover {
+  background: var(--navy-soft);
+  text-decoration: none;
+}
+
+.workflow-platform-root :is(.configuration-entry-actions, .configuration-row-actions) > .primary-button:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--link-button);
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .workflow-platform-root :is(.configuration-page, .configuration-detail-page).responsive-page {
+    overflow: auto;
+  }
+
+  .workflow-platform-root .configuration-entry-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    width: 100%;
+  }
+
+  .workflow-platform-root .configuration-entry-actions > a {
+    min-height: 44px;
+  }
+
+  .workflow-platform-root :is(.configuration-page, .configuration-detail-page) > :is(.configuration-table, .configuration-detail-content) {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+}

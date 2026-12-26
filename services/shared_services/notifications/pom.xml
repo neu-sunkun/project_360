@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.workbench.sharedservices</groupId>
+  <artifactId>notifications</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>Workbench Notifications</name>
+  <description>Build entry point for independently deployed email and in-app services.</description>
+  <modules>
+    <module>../../notification_email_service</module>
+    <module>../../notification_inbox_service</module>
+  </modules>
+</project>

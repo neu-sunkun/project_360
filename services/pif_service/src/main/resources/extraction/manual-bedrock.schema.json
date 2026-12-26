@@ -1,0 +1,137 @@
+{
+  "type": "object",
+  "properties": {
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "quoteId",
+              "issuer",
+              "product",
+              "currency",
+              "tenor",
+              "size",
+              "strike",
+              "coupon",
+              "koType",
+              "koLevel",
+              "kiType",
+              "kiLevel",
+              "observationFrequency",
+              "initialPriceBasis",
+              "issuePrice",
+              "tradeDate",
+              "strikeDate",
+              "issueDate",
+              "finalValuationDate",
+              "maturityDate",
+              "effectiveDateOffset",
+              "side",
+              "reofferPrice",
+              "clientPrice"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "PASTED_QUOTE",
+              "FREE_TEXT"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "value",
+          "source",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "underlyings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "spot": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticker",
+          "name",
+          "spot",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "clients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "accountNumber": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountNumber",
+          "name",
+          "currency",
+          "amount",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "feeRemarks": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "fields",
+    "underlyings",
+    "clients",
+    "feeRemarks",
+    "warnings"
+  ],
+  "additionalProperties": false
+}

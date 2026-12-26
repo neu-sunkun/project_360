@@ -1,0 +1,39 @@
+name: cdb-service
+services:
+  cdb-service:
+    image: workbench-cdb:local
+    build: .
+    env_file:
+      - path: .env.local
+        required: true
+        format: raw
+    environment:
+      PORT: 8080
+      FEATURE_SERVICE_ID: cdb
+      FEATURE_SIGNING_KEY_FILE: /run/secrets/feature-signing.jwk
+      FEATURE_TRUST_FILE: /etc/workbench/feature-trust.json
+    ports: ["127.0.0.1:4014:8080"]
+    volumes:
+      - type: bind
+        source: ./.local/feature-auth/signing.jwk
+        target: /run/secrets/feature-signing.jwk
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./.local/feature-auth/trust.json
+        target: /etc/workbench/feature-trust.json
+        read_only: true
+        bind: {create_host_path: false}
+    networks:
+      workbench:
+        aliases: [cdb-service]
+    healthcheck:
+      test: [CMD, wget, --spider, -q, http://127.0.0.1:8080/ready]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+networks:
+  workbench:
+    external: true
+    name: workbench_appshell_default

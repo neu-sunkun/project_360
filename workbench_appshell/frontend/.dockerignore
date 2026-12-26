@@ -1,0 +1,6 @@
+# Keep the frontend Docker image isolated from host-installed dependencies.
+node_modules
+dist
+.npm-cache
+
+**/node_modules

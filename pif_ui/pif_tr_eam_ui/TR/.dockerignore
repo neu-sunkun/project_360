@@ -1,0 +1,6 @@
+*
+!dist/
+!dist/**
+!nginx/
+!nginx/nginx.conf
+!nginx/start.sh

@@ -1,0 +1,20 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# Replace every <placeholder> before the first production release. Sizing starts from UAT; revisit it after the UAT load test.
+rolePrefix: prod_
+serviceAuth:
+  # Must match the gateway's serviceAuth.issuer in this environment.
+  issuer: workbench-eks-prod
+  gatewayUrl: "https://<prod-gateway-internal-host>"
+  transport: tls
+  pifDirectory:
+    callerWorkload: system:serviceaccount:<prod-namespace>:pif-service
+replicas: 2
+resources:
+  requests: {cpu: 250m, memory: 512Mi}
+  limits: {cpu: "1", memory: 768Mi}
+# Its tables in the mastersearch schema, as in the RDS accounts and schemas table.
+database:
+  schemas:
+    mastersearch: mastersearch
+serviceAccount:
+  roleArn: "<prod-mastersearch-service-role-arn>"

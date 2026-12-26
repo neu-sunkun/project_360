@@ -1,0 +1,21 @@
+server:
+  port: ${PORT:8083}
+  shutdown: graceful
+spring:
+  application:
+    name: shared-inbox-service
+  autoconfigure:
+    exclude: org.springframework.boot.amqp.autoconfigure.RabbitAutoConfiguration
+  datasource:
+    url: ${INBOX_DB_URL:jdbc:postgresql://localhost:5435/workbench}
+    username: ${INBOX_DB_USERNAME:workbench_inbox_service}
+    hikari:
+      # The JDBC URL selects the schema for both the pool and LISTEN connection.
+      maximum-pool-size: 5
+      minimum-idle: 0
+  sql:
+    init:
+      mode: never
+  mvc:
+    async:
+      request-timeout: 0

@@ -1,0 +1,50 @@
+{
+  "name": "workbench-frontend",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build --configLoader native",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "build:cases": "tsc -p ../mfe-cases/tsconfig.json --pretty false && vite build --config ../mfe-cases/vite.config.ts --configLoader native && node ../mfe-cases/scripts/generate-manifest.mjs",
+    "check:cases": "node ../mfe-cases/scripts/check-bundle.mjs",
+    "test": "npm run test:host && npm run test:flowable",
+    "test:host": "node --test test/*.test.js",
+    "test:flowable": "vitest run",
+    "test:e2e:task-actions": "npx --yes playwright@1.65.0 test --config flowable-shared-components/e2e/playwright.config.mjs --reporter=line",
+    "test:workflow": "vitest run flowable/workflow-platform",
+    "test:email": "vitest run flowable/email-template-editor",
+    "preview:cases": "vite preview --config ../mfe-cases/vite.config.ts --configLoader native --port 5189 --strictPort"
+  },
+  "dependencies": {
+    "@azure/msal-browser": "^3.27.0",
+    "@azure/msal-react": "^2.1.1",
+    "@tanstack/react-query": "5.104.3",
+    "axios": "^1.7.7",
+    "bpmn-js": "18.28.0",
+    "bpmn-moddle": "10.2.0",
+    "dmn-js": "^17.10.2",
+    "keycloak-js": "^25.0.6",
+    "lucide-react": "^0.446.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.4"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "jsdom": "^28.0.0",
+    "postcss-selector-parser": "^7.1.0",
+    "typescript": "5.9.3",
+    "vite": "^8.3.0",
+    "vitest": "5.0.3"
+  },
+  "engines": {
+    "node": ">=26.13.0 <27"
+  }
+}

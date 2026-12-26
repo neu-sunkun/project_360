@@ -1,0 +1,6 @@
+node_modules/
+dist/
+coverage/
+*.log
+!scripts/manifest.mjs
+!scripts/check-artifact.mjs

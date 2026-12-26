@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "notification.send.v1.schema.json",
+  "title": "notification.send.v1",
+  "description": "Command to send a templated email to one or more recipients. Accepted as the body of POST /api/v1/notifications and as a RabbitMQ message on exchange 'notification', routing key 'notification.send.v1'. Each resolved recipient receives a separate email, with any CC and BCC copies attached.",
+  "type": "object",
+  "required": ["notificationId", "template", "recipients", "correlation"],
+  "additionalProperties": false,
+  "properties": {
+    "notificationId": {
+      "description": "Producer-generated idempotency key, unique per logical send across all producers. Format '<producer key>:<business id>[:<qualifier>]', where the producer key equals correlation.source, for example 'pif:ORD-123:client:1' or 'workflow:<outbox row ID>'. Resending the same command with the same ID is a no-op; reusing the ID for a different command is rejected.",
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]*$"
+    },
+    "template": {
+      "type": "object",
+      "required": ["key"],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "Template key, named '<owner>.<name>', for example 'pif.client-order-notice'.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,99}$"
+        },
+        "version": {
+          "description": "Exact template version. Omit to use the latest version at intake; the version used is recorded.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "recipients": {
+      "description": "At least one address in 'to' or one group is required; 'cc' and 'bcc' alone send nothing. Every resolved 'to' or group address receives its own email, and duplicates across 'to' and 'groups' are sent once.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "type": "array",
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/address" }
+        },
+        "groups": {
+          "description": "Recipient-group keys managed in this service, named '<owner>.<name>', for example 'pif.products-desk'.",
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,99}$" }
+        },
+        "cc": {
+          "description": "Copied visibly on every email this command sends, so with several primary recipients each CC address receives one copy per email. An address that is also a primary recipient is dropped. In ALLOWLIST mode an address that is not allowlisted is dropped from the email and recorded as suppressed.",
+          "type": "array",
+          "maxItems": 50,
+          "items": { "$ref": "#/$defs/address" }
+        },
+        "bcc": {
+          "description": "Blind-copied on every email this command sends, with the same rules as 'cc'. An address that is also in 'cc' is copied as CC only.",
+          "type": "array",
+          "maxItems": 50,
+          "items": { "$ref": "#/$defs/address" }
+        }
+      }
+    },
+    "data": {
+      "description": "Template variables. 'recipient.email' and 'recipient.name' are added per recipient. Send only what the template needs.",
+      "type": "object"
+    },
+    "correlation": {
+      "description": "Where the command came from, for tracing and audit. Stored with the notification.",
+      "type": "object",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "Registered producer key, for example 'pif' or 'workflow'. See shared-services/AGENTS.md.",
+          "type": "string",
+          "maxLength": 100
+        },
+        "caseId": { "type": "string", "maxLength": 200 },
+        "caseNumber": { "type": "string", "maxLength": 200 },
+        "processInstanceId": { "type": "string", "maxLength": 200 },
+        "activityId": { "type": "string", "maxLength": 200 },
+        "businessKey": { "type": "string", "maxLength": 200 },
+        "traceId": { "type": "string", "maxLength": 200 }
+      }
+    }
+  },
+  "$defs": {
+    "address": {
+      "type": "object",
+      "required": ["email"],
+      "additionalProperties": false,
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 320 },
+        "name": { "type": "string", "maxLength": 200 }
+      }
+    }
+  }
+}

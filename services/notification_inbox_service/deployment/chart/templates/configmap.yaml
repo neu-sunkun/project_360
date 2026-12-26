@@ -1,0 +1,31 @@
+{{- if not (regexMatch "^((dev|uat|prod)_)?$" (toString .Values.rolePrefix)) }}{{ fail "rolePrefix must be empty, dev_, uat_ or prod_" }}{{ end }}
+{{- $allowed := list "INBOX_RABBITMQ_HOST" "INBOX_RABBITMQ_PORT" "INBOX_RABBITMQ_VHOST" "INBOX_RABBITMQ_TLS" "INBOX_RABBITMQ_USERNAME" "INBOX_GATEWAY_BROKER_USER" "INBOX_RABBITMQ_WORKFLOW_USER" "INBOX_SOURCE_ROUTES" "INBOX_MODULE_PRODUCERS" "ENTRA_TENANT_ID" }}
+{{- range $key, $value := .Values.config }}
+{{- if not (has $key $allowed) }}
+{{- fail (printf "Unsupported public config key %s; credentials belong in Secrets" $key) }}
+{{- end }}
+{{- if or (regexMatch "://[^/[:space:]]*@" (toString $value)) (regexMatch "(?i)[?&](password|sslpassword)=" (toString $value)) }}
+{{- fail (printf "Public config %s must not contain URL credentials" $key) }}
+{{- end }}
+{{- end }}
+{{- $db := .Values.database }}
+{{- if not (regexMatch "^[A-Za-z0-9.-]+$" (required "database.host is required" $db.host)) }}
+{{- fail "database.host must be a hostname, without URL credentials" }}
+{{- end }}
+{{- if not (regexMatch "^([a-z_][a-z0-9_]*)?$" (toString $db.schema)) }}{{ fail "database.schema must be a plain schema name" }}{{ end }}
+{{- $url := printf "jdbc:aws-wrapper:postgresql://%s:%v/%s?sslmode=verify-full&sslrootcert=/app/rds-global-bundle.pem%s" (required "database.host is required" $db.host) $db.port $db.name (ternary (printf "&currentSchema=%s" $db.schema) "" (not (empty $db.schema))) }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ required "configMapName is required" .Values.configMapName }}
+data:
+  INBOX_DB_URL: {{ $url | quote }}
+  INBOX_DB_USERNAME: "{{ .Values.rolePrefix }}notification_inbox_role"
+  {{- range $key := list "INBOX_RABBITMQ_HOST" "INBOX_RABBITMQ_USERNAME" "INBOX_GATEWAY_BROKER_USER" "INBOX_RABBITMQ_WORKFLOW_USER" }}
+  {{ $key }}: {{ required (printf "config.%s is required" $key) (index $.Values.config $key) | quote }}
+  {{- end }}
+  {{- range $key := list "INBOX_RABBITMQ_PORT" "INBOX_RABBITMQ_VHOST" "INBOX_RABBITMQ_TLS" "INBOX_SOURCE_ROUTES" "INBOX_MODULE_PRODUCERS" "ENTRA_TENANT_ID" }}
+  {{- if hasKey $.Values.config $key }}
+  {{ $key }}: {{ index $.Values.config $key | quote }}
+  {{- end }}
+  {{- end }}

@@ -1,0 +1,15 @@
+# Dockerfile-specific allowlist for the repository-root build context.
+**
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/flowable.styles.mjs
+!frontend/flowable-shared-components/
+!frontend/flowable-shared-components/**
+!mfe-cases/
+!mfe-cases/**
+**/node_modules
+**/dist
+**/.env
+**/.env.*

@@ -1,0 +1,69 @@
+# Environment files and local secrets
+.local/execution-recovery/
+.local/case-notifications/
+.env
+.env.*
+!.env.example
+
+# Node / Vite
+**/node_modules/
+**/dist/
+**/.vite/
+**/coverage/
+**/*.tsbuildinfo
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Java / Maven
+**/target/
+**/*.class
+
+# Test output
+**/test-results/
+**/.nyc_output/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Logs and runtime files
+*.log
+*.pid
+*.pid.lock
+hs_err_pid*
+replay_pid*
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+tmp/
+temp/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local database directories, if bind-mounted in the future
+**/postgres-data/
+**/postgresql-data/
+
+# Graphify
+.codex/skills/graphify/
+**/graphify-out/
+
+# Local agent instructions
+AGENTS.md
+HANDOFF.md
+
+# Local deployment evidence, backups and server-only runtime snapshots
+/.local/

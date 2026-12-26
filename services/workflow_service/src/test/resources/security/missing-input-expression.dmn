@@ -1,0 +1,7 @@
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="defs" name="Missing input" namespace="security">
+ <decision id="missingInputExpression" name="Missing input"><decisionTable id="table" hitPolicy="FIRST">
+ <input id="input"/>
+ <output id="output" name="result" typeRef="boolean"/>
+ <rule id="rule"><inputEntry id="inputEntry"><text>-</text></inputEntry><outputEntry id="outputEntry"><text>true</text></outputEntry></rule>
+ </decisionTable></decision>
+</definitions>

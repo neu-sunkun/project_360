@@ -1,0 +1,39 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for inhousesystems as <prefix>inhousesystems_role.",
+  "release": "inhousesystems-service",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "database": {
+    "endpointOnly": true
+  },
+  "secrets": [
+    {
+      "name": "inhousesystems-service-feature-signing",
+      "requiredKeys": [
+        "signing.jwk"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "repository": "inhousesystems-service",
+      "context": ".",
+      "dockerfile": "deployment/docker/inhousesystems.Dockerfile",
+      "inputs": [
+        "pom.xml",
+        "src/main",
+        "deployment/docker/inhousesystems.Dockerfile",
+        "deployment/dev-deploy.json"
+      ],
+      "tagValue": "image.tag"
+    }
+  ],
+  "smoke": {
+    "service": "inhousesystems-service",
+    "port": 8080,
+    "path": "/ready"
+  },
+  "featureTrust": {
+    "configMapName": "workbench-feature-trust"
+  }
+}

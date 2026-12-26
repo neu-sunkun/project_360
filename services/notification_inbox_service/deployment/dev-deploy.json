@@ -1,0 +1,36 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for notification_inbox as <prefix>notification_inbox_role.",
+  "release": "shared-inbox",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "database": {
+    "endpointOnly": true
+  },
+  "secrets": [
+    {
+      "name": "shared-inbox-credentials",
+      "requiredKeys": [
+        "broker.password",
+        "gateway.key"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "repository": "shared-inbox",
+      "context": ".",
+      "dockerfile": "deployment/docker/inbox.Dockerfile",
+      "inputs": [
+        "pom.xml",
+        "src/main",
+        "deployment/docker"
+      ],
+      "tagValue": "image.tag"
+    }
+  ],
+  "smoke": {
+    "service": "shared-inbox",
+    "port": 8083,
+    "path": "/ready"
+  }
+}

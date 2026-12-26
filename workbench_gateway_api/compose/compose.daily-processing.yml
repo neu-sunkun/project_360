@@ -1,0 +1,14 @@
+services:
+  api:
+    environment:
+      DAILY_PROCESSING_MODE: local
+      DAILY_PROCESSING_REQUEST_ROOT: /run/workbench-daily/requests
+      DAILY_PROCESSING_STATUS_ROOT: /run/workbench-daily/status
+    volumes:
+      - type: bind
+        source: ./.local/daily-processing/requests
+        target: /run/workbench-daily/requests
+      - type: bind
+        source: ./.local/daily-processing/status
+        target: /run/workbench-daily/status
+        read_only: true

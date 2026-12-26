@@ -1,0 +1,12 @@
+{
+  "name": "mfe-client360",
+  "moduleKey": "client-360",
+  "basePath": "/clients/360",
+  "contractVersion": 1,
+  "apiPrefixes": [
+    "/client-information",
+    "/inhouse-systems/pdpa",
+    "/inhouse-systems/rws",
+    "/cdb"
+  ]
+}

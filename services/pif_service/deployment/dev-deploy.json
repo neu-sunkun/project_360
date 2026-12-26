@@ -1,0 +1,32 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for pif as <prefix>pif_role.",
+  "release": "pif-service",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "images": [
+    {
+      "repository": "pif-service",
+      "context": ".",
+      "dockerfile": "deployment/docker/pif-service.Dockerfile",
+      "tagValue": "image.tag",
+      "requires": [
+        "java21",
+        "maven"
+      ],
+      "build": "mvn -B -ntp verify"
+    }
+  ],
+  "secrets": [
+    {
+      "name": "pif-service-graph-mailbox"
+    }
+  ],
+  "database": {
+    "endpointOnly": true
+  },
+  "smoke": {
+    "service": "pif-service",
+    "port": 8083,
+    "path": "/actuator/health/readiness"
+  }
+}

@@ -1,0 +1,34 @@
+.workflow-platform-embedded .workflow-incidents-page { display: flex; flex-direction: column; overflow: hidden; }
+.incident-navigation { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+.incident-navigation [aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.incident-filters { flex-wrap: wrap; }
+.workflow-incidents-page .incident-table { flex: 1 1 0; min-height: 0; overflow: auto; scrollbar-gutter: stable; }
+.incident-table .table-row { grid-template-columns: minmax(150px, 1fr) minmax(160px, 1fr) minmax(180px, 1.2fr) minmax(150px, 1fr) minmax(220px, 1.7fr) minmax(120px, .8fr) minmax(180px, 1.1fr); }
+.incident-table .table-head { position: sticky; top: 0; z-index: 2; }
+.incident-table [role="cell"] { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; overflow-wrap: anywhere; }
+.incident-table .row-actions { align-items: stretch; }
+.incident-table .row-actions button { text-align: left; }
+.incident-details-dialog { width: min(850px, calc(100vw - 24px)); display: flex; flex-direction: column; overflow: hidden; }
+.incident-details-dialog > .page-heading { flex: 0 0 auto; gap: 16px; }
+.incident-details-dialog > .page-heading { padding: 20px 24px 0; }
+.incident-details-content { min-height: 0; overflow: auto; overflow-wrap: anywhere; padding: 0 24px 24px; }
+.incident-history { padding-left: 24px; }
+.incident-history li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.incident-history time { display: block; }
+.incident-history p { margin: 8px 0; }
+@container workbench-ui (max-width: 900px) {
+  .incident-table .table-row { display: block; }
+  .incident-table .table-head { display: none; }
+  .incident-table [role="cell"][data-label] { display: grid; grid-template-columns: 120px minmax(0, 1fr); padding: 8px; }
+  .incident-table [data-label]::before { content: attr(data-label); font-weight: 600; grid-column: 1; grid-row: 1 / span 5; }
+  .incident-table [data-label] > * { grid-column: 2; }
+  .incident-table .row-actions > :is(button, a) { min-height: 44px; display: inline-flex; align-items: center; }
+  .workflow-incidents-page .page-heading { flex-wrap: wrap; }
+}
+@container workbench-ui (max-width: 600px) {
+  .workflow-incidents-page .incident-filters { flex: 0 1 auto; min-height: 0; max-height: 28%; overflow: auto; }
+  .incident-filters label { flex: 1 1 140px; }
+  .incident-filters select, .incident-filters button { min-height: 44px; }
+  .incident-details-dialog .execution-history-details { grid-template-columns: minmax(0, 1fr); }
+  .incident-details-dialog .execution-history-details dd { margin: 0 0 10px; }
+}

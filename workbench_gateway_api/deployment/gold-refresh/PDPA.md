@@ -1,0 +1,8 @@
+# EKS package for PDPA daily refresh
+
+The full refresh settings include the suspended PDPA CronJob template. The Gold coordinator waits for the exact CDB Job to reach Kubernetes `Complete`, including Third Party CSV delivery. It rechecks the same GOLD publication and creates the PDPA Job. PDPA independently verifies the committed CDB batch in PostgreSQL. Keep all downstream CronJobs suspended. Only GOLD uses a timer.
+
+1. Install and dry-run the database package in `database/pdpa/daily-processing`. Provision the read-only CDB FDW route on the PDPA database server. Apply the database changes before rolling out the Inhouse Systems application image for the joint name lookup.
+2. Build and publish the PDPA image from the PDPA ZIP's `image` context. Use that digest in the PDPA settings and set `pdpaServiceAccountName` and `pdpaCredentialsSecret` to dedicated names. The PDPA Secret contains only `PDPA_PROCESSING_DATABASE_URL`, targeting `inhousesystems` as `pdpa_batch_runner` and using the existing `verify-full` CA URI options.
+3. Render with `Render.ps1`. Confirm the PDPA CronJob is suspended, its Pod has no Kubernetes API token, and its only database credentials are the PDPA runner and the read-only GOLD publication reader. Enable the CDB-to-PDPA wait from the **Gold** package using `-DispatchCdb -DispatchPdpa`, retaining the approved RWS and schedule flags. [Staged rollout guide](STAGED-ROLLOUT.md)
+4. Server-dry-run and apply in the intended namespace. Check the Gold coordinator logs for the CDB completion and PDPA Job name, then verify PDPA completion and the matching `pdpa_daily.batch` and CARS audit records. Use the database runbook for rollback.

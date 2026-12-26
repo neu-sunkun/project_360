@@ -1,0 +1,10 @@
+[
+  "create table if not exists export_jobs (\n        id uuid primary key,\n        owner_key text not null,\n        report_key text not null,\n        report_version integer not null,\n        spec jsonb not null,\n        principal jsonb not null,\n        status text not null check (status in ('queued', 'running', 'completed', 'failed')),\n        row_count integer,\n        estimated_row_count bigint,\n        processed_row_count bigint not null default 0,\n        progress_started_at timestamptz,\n        notification_pending boolean not null default false,\n        byte_count bigint,\n        file_name text,\n        error_message text,\n        created_at timestamptz not null default now(),\n        started_at timestamptz,\n        completed_at timestamptz,\n        expires_at timestamptz not null default (now() + interval '7 days'),\n        lease_token uuid,\n        lease_until timestamptz\n      )",
+  "alter table export_jobs add column if not exists estimated_row_count bigint",
+  "alter table export_jobs add column if not exists processed_row_count bigint not null default 0",
+  "alter table export_jobs add column if not exists progress_started_at timestamptz",
+  "alter table export_jobs add column if not exists notification_pending boolean not null default false",
+  "alter table export_jobs add column if not exists download_completed_at timestamptz",
+  "create index if not exists export_jobs_owner_created on export_jobs (owner_key, created_at desc)",
+  "create index if not exists export_jobs_claim on export_jobs (status, created_at)"
+]

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="defs" name="Functions" namespace="security">
+ <decision id="sandboxFunctions" name="Functions"><decisionTable id="table" hitPolicy="FIRST">
+ <input id="input"><inputExpression id="inputExpression" typeRef="number"><text>amount</text></inputExpression></input>
+ <output id="output" name="result" typeRef="boolean"/>
+ <rule id="rule"><inputEntry id="inputEntry"><text>&gt; 10000</text></inputEntry><outputEntry id="outputEntry"><text>${collection:anyOf(items, 'one') &amp;&amp; date:now() != null &amp;&amp; date:toDate('2026-01-01') != null &amp;&amp; date:addDate(date:toDate('2026-01-01'), 0, 0, 1) != null &amp;&amp; date:subtractDate(date:toDate('2026-01-02'), 0, 0, 1) != null}</text></outputEntry></rule>
+ </decisionTable></decision>
+</definitions>

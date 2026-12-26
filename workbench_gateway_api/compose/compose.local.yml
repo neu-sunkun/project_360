@@ -1,0 +1,37 @@
+# Opt-in separately owned Workflow/Case/Notification integration. No secrets in browser images.
+services:
+  api:
+    environment:
+      # Preserve the live Node baseline: optional integrations stay off unless configured.
+      MS_HR_BASE_URL: ${MS_HR_BASE_URL:-}
+      MS_FINANCE_BASE_URL: ${MS_FINANCE_BASE_URL:-}
+      MS_WORKFLOW_PLATFORM_BASE_URL: http://workflow-service:8080
+      MS_WORKFLOW_PLATFORM_CASES_BASE_URL: http://case-api:8081
+      MS_WORKFLOW_PLATFORM_NOTIFICATIONS_BASE_URL: http://host.docker.internal:8082
+      DELEGATION_AUTH_MODE: entra
+      EXECUTION_RECOVERY_GATEWAY_KEY_FILE: /run/secrets/execution-recovery-gateway
+      NOTIFICATION_RECOVERY_GATEWAY_KEY_FILE: /run/secrets/notification-recovery-gateway
+      CASE_NOTIFICATIONS_KEY_FILE: /run/secrets/case-notifications
+    volumes:
+      - type: bind
+        source: ${CASE_NOTIFICATIONS_KEY_FILE_HOST:?Set the existing credential file path}
+        target: /run/secrets/case-notifications
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${EXECUTION_RECOVERY_GATEWAY_KEY_FILE_HOST:?Set the existing credential file path}
+        target: /run/secrets/execution-recovery-gateway
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${NOTIFICATION_RECOVERY_GATEWAY_KEY_FILE_HOST:-${NOTIFICATION_DLQ_GATEWAY_KEY_FILE_HOST:?Set the existing credential file path}}
+        target: /run/secrets/notification-recovery-gateway
+        read_only: true
+        bind: { create_host_path: false }
+    networks:
+      workbench: {}
+      workflow-platform-integration: {}
+networks:
+  workflow-platform-integration:
+    external: true
+    name: ${WORKFLOW_INTEGRATION_NETWORK:-workflow-platform-integration}

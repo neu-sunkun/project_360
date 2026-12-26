@@ -1,0 +1,21 @@
+# This optional release only submits authenticated service requests.
+registry: ""
+image: {repository: database-jobs, tag: ""}
+scheduler:
+  enabled: false
+  gatewayOrigin: ""
+  gatewayCaConfigMap: ""
+  workloadAudience: workbench-service-exchange
+schedules:
+  gold: {schedule: "0 10 * * 1-5", suspend: true}
+  rws: {schedule: "", suspend: true}
+  cdb: {schedule: "", suspend: true}
+  pdpa: {schedule: "", suspend: true}
+imagePullSecrets: []
+nodeSelector:
+  workload-tier: application
+tolerations:
+  - key: workload-tier
+    operator: Equal
+    value: application
+    effect: NoSchedule

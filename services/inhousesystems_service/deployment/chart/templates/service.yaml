@@ -1,0 +1,107 @@
+{{- if not .Values.serviceAccount.podIdentity }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ required "serviceAccount.name is required" .Values.serviceAccount.name }}
+  annotations:
+    eks.amazonaws.com/role-arn: {{ required "serviceAccount.roleArn is required unless serviceAccount.podIdentity is true" .Values.serviceAccount.roleArn | quote }}
+automountServiceAccountToken: true
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inhousesystems-service
+spec:
+  replicas: {{ .Values.replicas | default 1 }}
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app.kubernetes.io/name: inhousesystems-service}
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+      labels: {app.kubernetes.io/name: inhousesystems-service}
+    spec:
+      serviceAccountName: {{ required "serviceAccount.name is required" .Values.serviceAccount.name }}
+      automountServiceAccountToken: true
+      securityContext: {runAsNonRoot: true, runAsUser: 1000680000, runAsGroup: 0, fsGroup: 0}
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: api
+          image: "{{ .Values.registry }}/{{ .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
+          ports: [{name: http, containerPort: 8080}]
+          envFrom:
+            - configMapRef: {name: {{ required "configMapName is required" .Values.configMapName }}}
+          env:
+            - { name: DATABASE_AUTH, value: "iam" }
+            {{- if $.Values.processing.enabled }}
+            - {name: PROCESSING_WORKER_ENABLED, value: "true"}
+            {{- end }}
+            - { name: AWS_REGION, value: {{ $.Values.awsRegion | quote }} }
+            - { name: DATABASE_ROLE_PREFIX, value: {{ $.Values.rolePrefix | quote }} }
+            - { name: PDPA_DATABASE_SESSION_ROLE, value: "{{ $.Values.rolePrefix }}workbench_pdpa_writer" }
+            - { name: RWS_DATABASE_SESSION_ROLE, value: "{{ $.Values.rolePrefix }}workbench_rws_writer" }
+            {{- include "database.env" . | trim | nindent 12 }}
+            - {name: PORT, value: "8080"}
+            - {name: RWS_DB_USERNAME, value: "{{ .Values.rolePrefix }}inhousesystems_role"}
+            - {name: SERVICE_DATABASES, value: "pdpa,rws"}
+            - {name: FEATURE_SERVICE_ID, value: inhousesystems}
+            - {name: FEATURE_SIGNING_KEY_FILE, value: /run/secrets/feature-signing/signing.jwk}
+            - {name: FEATURE_TRUST_FILE, value: /etc/workbench/feature-trust/trust.json}
+            - {name: JAVA_TOOL_OPTIONS, value: "-XX:MaxRAMPercentage=70"}
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 30
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: feature-signing, mountPath: /run/secrets/feature-signing, readOnly: true}
+            - {name: feature-trust, mountPath: /etc/workbench/feature-trust, readOnly: true}
+            {{- if .Values.databaseCaSecretName }}
+            - {name: database-ca, mountPath: /run/secrets/database, readOnly: true}
+            {{- end }}
+        {{- if .Values.processing.enabled }}
+        {{- include "processing.worker" . | trim | nindent 8 }}
+        {{- end }}
+      volumes:
+        {{- if .Values.processing.enabled }}
+        - name: processing-ca
+          configMap:
+            name: {{ .Values.processing.caConfigMap | quote }}
+            items: [{key: ca-bundle.pem, path: ca-bundle.pem}]
+        - name: processing-tmp
+          emptyDir: {sizeLimit: 256Mi}
+        {{- end }}
+        - {name: tmp, emptyDir: {}}
+        {{- if .Values.databaseCaSecretName }}
+        - name: database-ca
+          secret:
+            secretName: {{ .Values.databaseCaSecretName }}
+        {{- end }}
+        - name: feature-signing
+          secret:
+            secretName: {{ required "signingSecretName is required" .Values.signingSecretName }}
+            defaultMode: 0440
+            items: [{key: signing.jwk, path: signing.jwk}]
+        - name: feature-trust
+          configMap:
+            name: {{ required "trustConfigMapName is required" .Values.trustConfigMapName }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inhousesystems-service
+spec:
+  type: ClusterIP
+  selector: {app.kubernetes.io/name: inhousesystems-service}
+  ports: [{name: http, port: 8080, targetPort: http}]

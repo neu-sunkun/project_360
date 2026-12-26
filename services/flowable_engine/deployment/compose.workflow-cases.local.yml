@@ -1,0 +1,36 @@
+# Append to every saved live override; do not replace publisher/authentication/group mounts.
+services:
+  workflow-service:
+    environment:
+      WORKBENCH_RBAC_URL: http://backend:4000
+      WORKFLOW_LIVE_ENABLED: "true"
+      WORKFLOW_LIVE_RABBIT_HOST: inbox-rabbitmq
+      WORKFLOW_LIVE_RABBIT_PASSWORD_FILE: /run/secrets/workflow-live-password
+    volumes:
+      - type: bind
+        source: ./.local/workflow-cases/workflow.password
+        target: /run/secrets/workflow-live-password
+        read_only: true
+        bind: { create_host_path: false }
+    networks:
+      default: {}
+      workbench: {}
+  case-api:
+    environment:
+      WORKBENCH_RBAC_URL: http://backend:4000
+      WORKFLOW_LIVE_ENABLED: "true"
+      WORKFLOW_LIVE_RABBIT_HOST: inbox-rabbitmq
+      WORKFLOW_LIVE_RABBIT_PASSWORD_FILE: /run/secrets/workflow-live-password
+    volumes:
+      - type: bind
+        source: ./.local/workflow-cases/case-events.password
+        target: /run/secrets/workflow-live-password
+        read_only: true
+        bind: { create_host_path: false }
+    networks:
+      default: {}
+      workbench: {}
+networks:
+  workbench:
+    external: true
+    name: ${WORKBENCH_NETWORK:-workbench_appshell_default}

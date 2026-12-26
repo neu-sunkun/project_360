@@ -1,0 +1,39 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for mastersearch as <prefix>mastersearch_role.",
+  "release": "mastersearch-service",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "database": {
+    "endpointOnly": true
+  },
+  "secrets": [
+    {
+      "name": "mastersearch-service-feature-signing",
+      "requiredKeys": [
+        "signing.jwk"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "repository": "mastersearch-service",
+      "context": ".",
+      "dockerfile": "Dockerfile",
+      "inputs": [
+        "pom.xml",
+        "src/main",
+        "Dockerfile",
+        "deployment/dev-deploy.json"
+      ],
+      "tagValue": "image.tag"
+    }
+  ],
+  "smoke": {
+    "service": "mastersearch-service",
+    "port": 8080,
+    "path": "/ready"
+  },
+  "featureTrust": {
+    "configMapName": "workbench-feature-trust"
+  }
+}

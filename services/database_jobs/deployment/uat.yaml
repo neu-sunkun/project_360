@@ -1,0 +1,8 @@
+# Schedules stay suspended until the owner services have passed a manual end-to-end run.
+scheduler:
+  enabled: false
+  # Supply the approved HTTPS Gateway origin before enabling the scheduler.
+  gatewayOrigin: ""
+schedules:
+  gold:
+    suspend: true

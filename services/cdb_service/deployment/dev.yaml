@@ -1,0 +1,8 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+rolePrefix: dev_
+replicas: 1
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: "1", memory: 512Mi}
+serviceAccount:
+  roleArn: "<dev-cdb-service-role-arn>"

@@ -1,0 +1,40 @@
+# Canonical database role names. Code and SQL use these names; each environment's roles carry its prefix
+# (dev_, uat_, prod_), e.g. uat_gold_role. render-roles.sh applies the prefix to owner-run SQL; charts use their
+# rolePrefix value; runtime code reads DATABASE_ROLE_PREFIX. rds-accounts.tsv says which database each belongs to.
+#
+# RDS IAM authentication: each database has exactly one login, <database>_role, which owns its schemas and is a member
+# of the database's NOLOGIN roles below. Sessions select a privilege role with SET ROLE.
+#
+# Not listed, so never rewritten by render-roles.sh: notification, which is also a schema name. The email chart
+# prefixes it and the migration takes it as NOTIFICATION_RUNTIME_ROLE.
+
+# Logins (RDS IAM) and schema owners: <database>_role
+workflow_role
+case_api_role
+pif_role
+notification_email_role
+notification_inbox_role
+exports_role
+entra_access_role
+gold_role
+centralised_address_role
+mastersearch_role
+inhousesystems_role
+cdb_role
+
+# Batch owners (NOLOGIN): <database>_batch_role, granted to their database's login
+inhousesystems_batch_role
+cdb_batch_role
+
+# Privilege roles (NOLOGIN), granted to their database's login; sessions SET ROLE to them
+workbench_inbox_service
+workbench_entra_sync
+workbench_rbac_manager
+workbench_ca_reader
+workbench_pdpa_writer
+workbench_rws_writer
+rws_batch_runner
+pdpa_batch_runner
+cdb_service_reader
+cdb_service_writer
+cdb_batch_runner

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "local-alice",
+    "name": "Alice Tan",
+    "email": "alice@example.com",
+    "enabled": true
+  },
+  {
+    "id": "local-bob",
+    "name": "Bob Lim",
+    "email": "bob@example.com",
+    "enabled": true
+  },
+  {
+    "id": "local-charlie",
+    "name": "Charlie Wong",
+    "email": "charlie@example.com",
+    "enabled": true
+  },
+  {
+    "id": "local-dana",
+    "name": "Dana Lee",
+    "email": "dana@example.com",
+    "enabled": true
+  },
+  {
+    "id": "local-evelyn",
+    "name": "Evelyn Goh",
+    "email": "evelyn@example.com",
+    "enabled": true
+  },
+  {
+    "id": "local-frank",
+    "name": "Frank Chen",
+    "email": "frank@example.com",
+    "enabled": true
+  },
+  {
+    "id": "local-no-email",
+    "name": "No Email (test)",
+    "email": null,
+    "enabled": true
+  },
+  {
+    "id": "local-disabled",
+    "name": "Disabled User (test)",
+    "email": "disabled@example.com",
+    "enabled": false
+  }
+]

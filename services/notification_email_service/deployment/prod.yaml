@@ -1,0 +1,37 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`,
+# `notification.image.tag` and `database.host`.
+# Replace every <placeholder> before the first production release. Sizing starts from UAT; revisit it after the UAT load test.
+# Open: the chart still runs its own RabbitMQ and Mailpit; pointing the service at Amazon MQ needs a chart change.
+rolePrefix: prod_
+notification:
+  replicas: 1
+  env:
+    WORKBENCH_GATEWAY_URL: "https://<prod-gateway-internal-host>"
+    SERVICE_AUTH_TRANSPORT: tls
+    # Callers (pif-service) present gateway service JWTs; enforce them here.
+    NOTIFICATION_SERVICE_AUTH_MODE: jwt
+    NOTIFICATION_SERVICE_AUTH_ISSUER: workbench-eks-prod
+    NOTIFICATION_SERVICE_AUTH_JWKS_URL: "https://<prod-gateway-internal-host>/api/service-auth/jwks.json"
+    NOTIFICATION_SERVICE_AUTH_TRANSPORT: tls
+  aws:
+    # The IRSA role in the prod account; aws_ses_role in account 381492049084 must trust it.
+    roleName: <prod-notification-ses-role>
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits: { memory: 1Gi }
+rabbitmq:
+  # Users of other services on this broker, recreated on every broker start with the password from the Secret that
+  # service already reads (no copy in Git or in credentialsSecret). Rotating one needs a broker restart. Grants
+  # match services/notification_inbox_service/deployment/initialize-local.ps1; a user already in the base definitions is skipped.
+  extraUsers:
+    # The in-app inbox consumer (release shared-inbox): declares and consumes only its workbench-inbox resources.
+    - name: inbox-service
+      secretName: shared-inbox-credentials
+      passwordKey: broker.password
+      tags: []
+      configure: '^workbench-inbox(\..*)?$'
+      write: '^workbench-inbox(\..*)?$'
+      read: '^workbench-inbox(\..*)?$'
+# Its own database, as in the RDS accounts and schemas table.
+database:
+  name: notification_email

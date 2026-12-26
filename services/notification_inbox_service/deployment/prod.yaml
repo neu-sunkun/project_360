@@ -1,0 +1,18 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# Replace every <placeholder> before the first production release. Sizing starts from UAT; revisit it after the UAT load test.
+rolePrefix: prod_
+config:
+  # Amazon MQ (RabbitMQ) private AMQPS endpoint; the inbox-service user is created on the broker by the platform team.
+  INBOX_RABBITMQ_HOST: <prod-amazon-mq-host>
+  INBOX_RABBITMQ_PORT: "5671"
+  INBOX_RABBITMQ_TLS: "true"
+replicas: 1
+resources:
+  requests: {cpu: 250m, memory: 768Mi}
+  limits: {cpu: "1", memory: 768Mi}
+# Its own database and schema, as in the RDS accounts and schemas table.
+database:
+  name: notification_inbox
+  schema: notification_inbox
+serviceAccount:
+  roleArn: "<prod-shared-inbox-role-arn>"

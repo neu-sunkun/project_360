@@ -1,0 +1,9 @@
+# Used by BuildKit only for frontend.Dockerfile (context: the repo root). Everything is excluded except the prebuilt
+# shell bundle and the nginx files; sources and .env files never enter the image.
+*
+!frontend/dist
+!frontend/nginx.eks.conf.template
+!frontend/nginx.non-root.conf
+**/node_modules
+**/.env
+**/.env.*

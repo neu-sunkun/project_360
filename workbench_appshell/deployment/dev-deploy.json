@@ -1,0 +1,195 @@
+{
+  "$comment": "EKS dev shell and federated modules. Paths are relative to the repository root; images use deployment/docker and exclude local .env files. Each image's \"build\" runs deployment/docker/build-dist.sh before docker build: npm ci and the npm build in a throwaway node:26.13.0-alpine container (the pipeline host needs only Docker), and the Dockerfile copies the resulting dist. The shell's VITE settings are in its build command. The backend's /api/auth/config selects backend-managed Entra login at runtime; the shared Entra service owns private credentials and token refresh. VITE_ENTRA settings are public registration identifiers retained for explicit MSAL rollback, never client secrets. For this authentication cutover deploy services/entra_service, then this compatible appshell, then activate the backend's entraService setting. The shell proxies /api to the independently deployed workbench-api on the same browser origin. Each image revision tracks its declared inputs. Access Rights uses module key access; PIF Review is built under the pif-review key.",
+  "release": "workbench",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "images": [
+    {
+      "repository": "workbench-frontend",
+      "context": ".",
+      "dockerfile": "deployment/docker/frontend.Dockerfile",
+      "inputs": [
+        "frontend",
+        "deployment/docker/frontend.Dockerfile",
+        "deployment/docker/frontend.Dockerfile.dockerignore",
+        "deployment/dev-deploy.json",
+        "deployment/docker/build-dist.sh"
+      ],
+      "tagValue": "frontend.image.tag",
+      "build": "VITE_AUTH_PROVIDER=entra VITE_BYPASS_AUTH=false VITE_BYPASS_USER_NAME= VITE_BYPASS_USER_UPN= VITE_BYPASS_USER_ROLES= VITE_ENTRA_TENANT_ID=7eadc1e1-1a4d-4f70-9305-931a048687ff VITE_ENTRA_CLIENT_ID=2049b968-1864-4ad1-a385-38eb417098d5 VITE_ENTRA_REDIRECT_URI=https://360-dev-workbench-nlb-08be6093f26a6a62.elb.ap-southeast-1.amazonaws.com VITE_ENTRA_API_SCOPE=api://2049b968-1864-4ad1-a385-38eb417098d5/UOBKH_SG_PROJECT360_Access bash deployment/docker/build-dist.sh --dir frontend --out frontend/dist build"
+    },
+    {
+      "repository": "workbench-mfe-client360",
+      "context": ".",
+      "dockerfile": "deployment/docker/mfe.Dockerfile",
+      "inputs": [
+        "mfe-client360",
+        "deployment/docker/mfe.Dockerfile",
+        "deployment/docker/mfe.Dockerfile.dockerignore",
+        "deployment/docker/mfe-nginx.conf",
+        "deployment/docker/non-root-nginx.conf",
+        "deployment/docker/build-dist.sh"
+      ],
+      "tagValue": "mfes.client-360.image.tag",
+      "buildArgs": {
+        "MFE": "mfe-client360"
+      },
+      "build": "bash deployment/docker/build-dist.sh --dir mfe-client360 --out mfe-client360/dist build"
+    },
+    {
+      "repository": "workbench-mfe-inhousesystems",
+      "context": ".",
+      "dockerfile": "deployment/docker/mfe.Dockerfile",
+      "inputs": [
+        "mfe-inhousesystems",
+        "deployment/docker/mfe.Dockerfile",
+        "deployment/docker/mfe.Dockerfile.dockerignore",
+        "deployment/docker/mfe-nginx.conf",
+        "deployment/docker/non-root-nginx.conf",
+        "deployment/docker/build-dist.sh"
+      ],
+      "tagValue": "mfes.inhouse-systems.image.tag",
+      "buildArgs": {
+        "MFE": "mfe-inhousesystems"
+      },
+      "build": "bash deployment/docker/build-dist.sh --dir mfe-inhousesystems --out mfe-inhousesystems/dist build"
+    },
+    {
+      "repository": "workbench-mfe-mastersearch",
+      "context": ".",
+      "dockerfile": "deployment/docker/mfe.Dockerfile",
+      "inputs": [
+        "mfe-mastersearch",
+        "deployment/docker/mfe.Dockerfile",
+        "deployment/docker/mfe.Dockerfile.dockerignore",
+        "deployment/docker/mfe-nginx.conf",
+        "deployment/docker/non-root-nginx.conf",
+        "deployment/docker/build-dist.sh"
+      ],
+      "tagValue": "mfes.master-search.image.tag",
+      "buildArgs": {
+        "MFE": "mfe-mastersearch"
+      },
+      "build": "bash deployment/docker/build-dist.sh --dir mfe-mastersearch --out mfe-mastersearch/dist build"
+    },
+    {
+      "repository": "workbench-mfe-reporting",
+      "context": ".",
+      "dockerfile": "deployment/docker/mfe.Dockerfile",
+      "inputs": [
+        "mfe-reporting",
+        "deployment/docker/mfe.Dockerfile",
+        "deployment/docker/mfe.Dockerfile.dockerignore",
+        "deployment/docker/mfe-nginx.conf",
+        "deployment/docker/non-root-nginx.conf",
+        "deployment/docker/build-dist.sh"
+      ],
+      "tagValue": "mfes.report.image.tag",
+      "buildArgs": {
+        "MFE": "mfe-reporting"
+      },
+      "build": "bash deployment/docker/build-dist.sh --dir mfe-reporting --out mfe-reporting/dist build"
+    },
+    {
+      "repository": "workbench-mfe-cases",
+      "context": ".",
+      "dockerfile": "deployment/docker/mfe-cases.Dockerfile",
+      "inputs": [
+        "mfe-cases",
+        "frontend/package.json",
+        "frontend/package-lock.json",
+        "frontend/tsconfig.json",
+        "frontend/flowable.styles.mjs",
+        "frontend/flowable-shared-components",
+        "deployment/docker/mfe-cases.Dockerfile",
+        "deployment/docker/mfe-cases.Dockerfile.dockerignore",
+        "deployment/docker/mfe-nginx.conf",
+        "deployment/docker/non-root-nginx.conf",
+        "deployment/docker/build-dist.sh"
+      ],
+      "tagValue": "mfes.cases.image.tag",
+      "build": "bash deployment/docker/build-dist.sh --src frontend/package.json --src frontend/package-lock.json --src frontend/tsconfig.json --src frontend/flowable.styles.mjs --src frontend/flowable-shared-components --src mfe-cases --dir frontend --out mfe-cases/dist build:cases check:cases"
+    },
+    {
+      "repository": "workbench-mfe-admin",
+      "context": ".",
+      "dockerfile": "deployment/docker/mfe.Dockerfile",
+      "inputs": [
+        "mfe-admin",
+        "deployment/docker/mfe.Dockerfile",
+        "deployment/docker/mfe.Dockerfile.dockerignore",
+        "deployment/docker/mfe-nginx.conf",
+        "deployment/docker/non-root-nginx.conf",
+        "deployment/dev-deploy.json",
+        "deployment/docker/build-dist.sh"
+      ],
+      "tagValue": "mfes.access.image.tag",
+      "buildArgs": {
+        "MFE": "mfe-admin"
+      },
+      "build": "bash deployment/docker/build-dist.sh --dir mfe-admin --out mfe-admin/dist build"
+    },
+    {
+      "$comment": "Temporary PIF order review module (registry key pif-review); remove with the temporary PIF review feature.",
+      "repository": "workbench-mfe-pif-review",
+      "context": ".",
+      "dockerfile": "deployment/docker/mfe.Dockerfile",
+      "inputs": [
+        "mfe-pif-review",
+        "deployment/docker/mfe.Dockerfile",
+        "deployment/docker/mfe.Dockerfile.dockerignore",
+        "deployment/docker/mfe-nginx.conf",
+        "deployment/docker/non-root-nginx.conf",
+        "deployment/docker/build-dist.sh"
+      ],
+      "tagValue": "mfes.pif-review.image.tag",
+      "buildArgs": {
+        "MFE": "mfe-pif-review"
+      },
+      "build": "bash deployment/docker/build-dist.sh --dir mfe-pif-review --out mfe-pif-review/dist build"
+    },
+    {
+      "repository": "workbench-mfe-delegation",
+      "context": ".",
+      "dockerfile": "deployment/docker/mfe.Dockerfile",
+      "inputs": [
+        "mfe-delegation",
+        "frontend/flowable-shared-components/src/platform/live.ts",
+        "frontend/flowable-shared-components/src/platform/runtime.ts",
+        "deployment/docker/mfe.Dockerfile",
+        "deployment/docker/mfe.Dockerfile.dockerignore",
+        "deployment/docker/mfe-nginx.conf",
+        "deployment/docker/non-root-nginx.conf",
+        "deployment/docker/build-dist.sh"
+      ],
+      "tagValue": "mfes.delegation.image.tag",
+      "buildArgs": {
+        "MFE": "mfe-delegation"
+      },
+      "build": "bash deployment/docker/build-dist.sh --src mfe-delegation --src frontend/flowable-shared-components/src/platform/live.ts --src frontend/flowable-shared-components/src/platform/runtime.ts --dir mfe-delegation --out mfe-delegation/dist build"
+    },
+    {
+      "buildArgs": {
+        "MFE": "mfe-cdb"
+      },
+      "inputs": [
+        "mfe-cdb",
+        "deployment/docker/mfe.Dockerfile",
+        "deployment/docker/mfe.Dockerfile.dockerignore",
+        "deployment/docker/mfe-nginx.conf",
+        "deployment/dev-deploy.json",
+        "deployment/docker/build-dist.sh"
+      ],
+      "context": ".",
+      "dockerfile": "deployment/docker/mfe.Dockerfile",
+      "tagValue": "mfes.cdb.image.tag",
+      "repository": "workbench-mfe-cdb",
+      "build": "bash deployment/docker/build-dist.sh --dir mfe-cdb --out mfe-cdb/dist build"
+    }
+  ],
+  "smoke": {
+    "service": "workbench-frontend",
+    "port": 8080,
+    "path": "/"
+  }
+}

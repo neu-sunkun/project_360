@@ -1,0 +1,9 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# database.host is the centralised_address endpoint. Gold reads use local_gold inside ca.
+rolePrefix: dev_
+replicas: 1
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: "1", memory: 768Mi}
+serviceAccount:
+  roleArn: "<dev-client360-service-role-arn>"

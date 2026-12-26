@@ -1,0 +1,11 @@
+{
+  "name": "mfe-inhousesystems",
+  "moduleKey": "inhouse-systems",
+  "basePath": "/clients/inhouse-systems",
+  "contractVersion": 1,
+  "apiPrefixes": [
+    "/inhouse-systems/pdpa",
+    "/inhouse-systems/rws",
+    "/exports"
+  ]
+}

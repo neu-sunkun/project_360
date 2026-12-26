@@ -1,0 +1,17 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# Replace every <placeholder> with the value agreed for UAT before the first UAT release.
+# One replica with pod-local files, as in dev, until shared export storage is decided.
+rolePrefix: uat_
+exportStorageMode: ephemeral
+replicas: 1
+resources:
+  requests: {cpu: 250m, memory: 768Mi}
+  limits: {cpu: "1", memory: 768Mi}
+# Its own database and schema, as in the RDS accounts and schemas table.
+database:
+  name: exports
+  schema: exports
+# EKS Pod Identity: the platform-owned account below is associated with the uobkh-sg-uat-360portal-exports-eks-app role.
+serviceAccount:
+  name: uobkh-sg-uat-360portal-exports-app
+  podIdentity: true

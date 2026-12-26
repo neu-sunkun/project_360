@@ -1,0 +1,31 @@
+{{- if not (regexMatch "^((dev|uat|prod)_)?$" (toString .Values.rolePrefix)) }}{{ fail "rolePrefix must be empty, dev_, uat_ or prod_" }}{{ end }}
+{{- $allowed := list "MASTERSEARCH_SERVICE_URL" "INHOUSESYSTEMS_SERVICE_URL" "CDB_SERVICE_URL" "WORKBENCH_GATEWAY_URL" }}
+{{- $optional := list "EXPORT_MAX_ROWS" "EXPORT_MAX_BYTES" "EXPORT_WORKER_DISABLED" "CLIENT_DATA_MAX_POOL_SIZE" }}
+{{- range $key, $value := .Values.config }}
+{{- if not (has $key (concat $allowed $optional)) }}
+{{- fail (printf "Unsupported public config key %s; credentials belong in Secrets" $key) }}
+{{- end }}
+{{- if or (regexMatch "://[^/[:space:]]*@" (toString $value)) (regexMatch "(?i)[?&](password|sslpassword)=" (toString $value)) }}
+{{- fail (printf "Public config %s must not contain URL credentials" $key) }}
+{{- end }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ required "configMapName is required" .Values.configMapName }}
+data:
+  {{- range $key := $allowed }}
+  {{ $key }}: {{ required (printf "config.%s is required" $key) (index $.Values.config $key) | quote }}
+  {{- end }}
+  {{- $db := .Values.database }}
+  {{- $host := required "database.host is required" $db.host }}
+  {{- if or (not (regexMatch "^[A-Za-z0-9.-]+$" $host)) (not (regexMatch "^[a-z_][a-z0-9_]*$" (toString $db.user))) (not (regexMatch "^[a-z_][a-z0-9_]*$" $db.name)) }}
+  {{- fail "database host/user/name must be plain identifiers, without credentials" }}
+  {{- end }}
+  {{- if not (regexMatch "^([a-z_][a-z0-9_]*)?$" (toString $db.schema)) }}{{ fail "database.schema must be a plain schema name" }}{{ end }}
+  EXPORT_STORE_URL: {{ printf "postgresql://%s@%s:%v/%s?sslmode=verify-full&sslrootcert=/app/rds-global-bundle.pem%s" (printf "%s%s" .Values.rolePrefix $db.user) $host $db.port $db.name (ternary (printf "&currentSchema=%s" $db.schema) "" (not (empty $db.schema))) | quote }}
+  {{- range $key := $optional }}
+  {{- if hasKey $.Values.config $key }}
+  {{ $key }}: {{ index $.Values.config $key | quote }}
+  {{- end }}
+  {{- end }}

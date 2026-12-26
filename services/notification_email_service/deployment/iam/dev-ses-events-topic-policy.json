@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Id": "notification-ses-events",
+  "Statement": [
+    {
+      "Sid": "SesPublishesThisConfigurationSetsEvents",
+      "Effect": "Allow",
+      "Principal": { "Service": "ses.amazonaws.com" },
+      "Action": "sns:Publish",
+      "Resource": "arn:aws:sns:ap-southeast-1:381492049084:notification-ses-events",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceAccount": "381492049084",
+          "AWS:SourceArn": "arn:aws:ses:ap-southeast-1:381492049084:configuration-set/notification-dev"
+        }
+      }
+    },
+    {
+      "Sid": "TheDevAccountSubscribesItsQueue",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::<ACCOUNT_ID>:root" },
+      "Action": "sns:Subscribe",
+      "Resource": "arn:aws:sns:ap-southeast-1:381492049084:notification-ses-events",
+      "Condition": {
+        "StringEquals": { "sns:Protocol": "sqs" },
+        "StringLike": { "sns:Endpoint": "arn:aws:sqs:ap-southeast-1:<ACCOUNT_ID>:notification-ses-events" }
+      }
+    }
+  ]
+}

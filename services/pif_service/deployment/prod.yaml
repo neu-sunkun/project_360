@@ -1,0 +1,37 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `image.tag` and `database.host`.
+# Replace every <placeholder> before the first production release. Sizing starts from UAT; revisit it after the UAT load test.
+# No dev test flag (PIF_TEST_*, PIF_BEDROCK_TEST_ENABLED, PIF_BATCH_TEST_ENABLED) is set here: the prod profile refuses
+# to start with any of them on (order/DevOnlyTestFlags).
+rolePrefix: prod_
+
+# The pod's IRSA role; its trust must name exactly system:serviceaccount:<prod-namespace>:pif-service.
+serviceAccount:
+  roleArn: arn:aws:iam::<prod-account-id>:role/<prod-pif-service-role>
+
+serviceAuth:
+  gatewayUrl: "https://<prod-gateway-internal-host>"
+  transport: tls
+
+# Amazon MQ (RabbitMQ) private AMQPS endpoint.
+rabbitmq:
+  host: "<prod-amazon-mq-host>"
+  port: 5671
+  tls: true
+
+replicas: 2
+env:
+  SPRING_PROFILES_ACTIVE: prod
+  CASE_API_URL: "https://<prod-case-api-internal-host>"
+  WORKFLOW_SERVICE_URL: "https://<prod-workflow-service-internal-host>"
+  # Templates and recipient groups, read to preview an order's emails and pin template versions at Submit.
+  NOTIFICATION_SERVICE_URL: "https://<prod-notification-internal-host>"
+  MASTERSEARCH_SERVICE_URL: "https://<prod-mastersearch-internal-host>"
+  ENTRA_SERVICE_URL: "https://<prod-shared-entra-internal-host>"
+  PIF_ENTRA_INSECURE_HTTP: "false"
+  PIF_ENTRA_TENANT_ID: "<prod-entra-tenant-id>"
+  PIF_ALLOWED_SENDER_DOMAINS: uobkh.com,uobkayhian.com
+  # The prod application inference profile; its Region must equal PIF_BEDROCK_REGION.
+  PIF_BEDROCK_MODEL: "arn:aws:bedrock:ap-southeast-1:<prod-account-id>:application-inference-profile/<prod-profile-id>"
+resources:
+  requests: { cpu: 500m, memory: 1536Mi }
+  limits: { memory: 1536Mi }

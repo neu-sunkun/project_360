@@ -1,0 +1,4 @@
+*
+!deployment/
+!deployment/docker/
+!deployment/docker/schedule.cjs

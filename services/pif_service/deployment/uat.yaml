@@ -1,0 +1,40 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `image.tag` and `database.host`.
+# Replace every <placeholder> before the first UAT release.
+# No dev test flag (PIF_TEST_*, PIF_BEDROCK_TEST_ENABLED, PIF_BATCH_TEST_ENABLED) is set here: the uat profile refuses
+# to start with any of them on (order/DevOnlyTestFlags).
+rolePrefix: uat_
+
+# EKS Pod Identity: the platform-owned account below is associated with the uobkh-sg-uat-360portal-pif-eks-app role.
+# That role also needs the Bedrock permissions described in deployment/chart/values.yaml.
+serviceAccount:
+  name: uobkh-sg-uat-360portal-pif-app
+  podIdentity: true
+
+serviceAuth:
+  gatewayUrl: "https://<uat-gateway-internal-host>"
+  transport: tls
+
+# Amazon MQ (RabbitMQ) private AMQPS endpoint.
+rabbitmq:
+  host: "<uat-amazon-mq-host>"
+  port: 5671
+  tls: true
+  credentialsSecret: notification-credentials
+
+replicas: 2
+env:
+  SPRING_PROFILES_ACTIVE: uat
+  CASE_API_URL: "https://<uat-case-api-internal-host>"
+  WORKFLOW_SERVICE_URL: "https://<uat-workflow-service-internal-host>"
+  # Templates and recipient groups, read to preview an order's emails and pin template versions at Submit.
+  NOTIFICATION_SERVICE_URL: "https://<uat-notification-internal-host>"
+  MASTERSEARCH_SERVICE_URL: "https://<uat-mastersearch-internal-host>"
+  ENTRA_SERVICE_URL: "https://<uat-shared-entra-internal-host>"
+  PIF_ENTRA_INSECURE_HTTP: "false"
+  PIF_ENTRA_TENANT_ID: "7eadc1e1-1a4d-4f70-9305-931a048687ff"
+  PIF_ALLOWED_SENDER_DOMAINS: uobkh.com,uobkayhian.com
+  # The uat application inference profile; its Region must equal PIF_BEDROCK_REGION.
+  PIF_BEDROCK_MODEL: "arn:aws:bedrock:ap-southeast-1:339712737349:application-inference-profile/<uat-profile-id>"
+resources:
+  requests: { cpu: 500m, memory: 1536Mi }
+  limits: { memory: 1536Mi }

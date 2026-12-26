@@ -1,0 +1,7 @@
+apiVersion: v2
+name: case-api-dev
+description: >-
+  EKS dev only. Runs Case API against its own database on the shared dev RDS instance, calling Workflow Service
+  over HTTP.
+type: application
+version: 0.1.0

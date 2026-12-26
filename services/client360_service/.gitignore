@@ -1,0 +1,7 @@
+.env*
+!.env.example
+.local/
+target/
+.mvn-cache/
+*.log
+*.class

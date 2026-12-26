@@ -1,0 +1,8 @@
+apiVersion: v2
+name: workbench-api-dev
+description: >-
+  EKS dev only. Runs the Workbench Java API (the gateway the workbench shell calls at /api), with its data on the
+  shared dev RDS instance. Login with Microsoft Entra ID (or bypassAuth). The shell and its modules are the
+  workbench_appshell chart.
+type: application
+version: 0.1.0

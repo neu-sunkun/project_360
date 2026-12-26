@@ -1,0 +1,72 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `api.image.tag` and
+# `database.host`.
+#
+# Users reach the shell through the internal NLB 360-dev-workbench-nlb by its DNS name (publicUrl), which is also the
+# Entra redirect URI.
+rolePrefix: dev_
+publicUrl: https://360-dev-workbench-nlb-08be6093f26a6a62.elb.ap-southeast-1.amazonaws.com
+
+entraService:
+  url: http://shared-entra:8095
+  # Matches this development environment's explicit private HTTP transport and local behaviour.
+  # Production must provision a trusted TLS/mesh endpoint and disable this development exception.
+  allowPrivateHttp: true
+
+serviceAuth:
+  # Agreed dev service-token issuer; separate from the Entra/Kubernetes issuers.
+  issuer: workbench-eks-dev
+  # Explicit EKS dev HTTP testing; restore protected URLs and tls after testing.
+  transport: insecure-http-test
+  httpTest:
+    allowedOrigins:
+      - http://workbench-api:4000
+      - http://workflow-service:8080
+      - http://case-api:8081
+      - http://notification:8082
+  # Pending: confirm against the EKS Kubernetes API; never copy the kind audience.
+  kubernetesAudience: "https://kubernetes.default.svc"
+  # Extra subjects use the same {service, grants: {audience: [permissions]}} contract.
+  # The hand-applied TokenReview RBAC (dev-workbench-api-token-review) must accept each subject's
+  # service-account tokens; see docs/pif-mailbox-webhooks.md.
+  clients:
+    # pif-service: creates its configured external case type and delegates only its configured review task.
+    system:serviceaccount:dev:pif-service:
+      service: pif-service
+      grants:
+        case-api: [case.create.service]
+        entra: [directory.lookup.service]
+        mastersearch: [pif.directory.service]
+        notification: [notification.templates.read, notification.recipient-groups.read]
+        workflow-service: [workflow.task.complete.service]
+
+# The shared Entra service owns confidential login/renewal. These public identifiers remain the
+# gateway's independent token-verification policy. Application roles come from PostgreSQL RBAC.
+# Frontend VITE settings remain only for explicit rollback; /api/auth/config selects backend login.
+entra:
+  tenantId: 7eadc1e1-1a4d-4f70-9305-931a048687ff
+  clientId: 2049b968-1864-4ad1-a385-38eb417098d5
+  apiScope: api://2049b968-1864-4ad1-a385-38eb417098d5/UOBKH_SG_PROJECT360_Access
+  # The registration issues v1 access tokens (issuer sts.windows.net; its manifest's accessTokenAcceptedVersion is
+  # not 2), so accept both. Once the manifest sets 2, this can go back to "2.0".
+  tokenVersions: "1.0,2.0"
+
+uam:
+  issuer: workbench-eks-dev
+
+api:
+  replicas: 1
+  env:
+    NODE_ENV: development
+    # Workflow platform (flowable-engine repository) in this namespace: the Workflow, Case and Notification APIs the
+    # gateway proxies at /api/services/workflow-platform*. Delegation forwards the verified user's Entra token; recovery retains its own key.
+    # Notification SMTP recovery and personal-alert publishing retain their separate credentials.
+    MS_WORKFLOW_PLATFORM_BASE_URL: http://workflow-service:8080
+    MS_WORKFLOW_PLATFORM_CASES_BASE_URL: http://case-api:8081
+    MS_WORKFLOW_PLATFORM_NOTIFICATIONS_BASE_URL: http://notification:8082
+  # The scheduler places the pod by its requests; the memory limit matches the request so the JVM heap
+  # (MaxRAMPercentage) is sized from a fixed amount.
+  resources:
+    requests: { cpu: 250m, memory: 768Mi }
+    limits: { memory: 768Mi }
+serviceAccount:
+  roleArn: "<dev-workbench-api-role-arn>"

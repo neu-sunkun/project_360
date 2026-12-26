@@ -1,0 +1,56 @@
+{{- $db := .Values.database }}
+{{- if not .Values.serviceAccount.podIdentity }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pif-service-migrate
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-50"
+    helm.sh/hook-delete-policy: before-hook-creation
+    eks.amazonaws.com/role-arn: {{ required "serviceAccount.roleArn is required unless serviceAccount.podIdentity is true" .Values.serviceAccount.roleArn | quote }}
+automountServiceAccountToken: true
+---
+{{- end }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pif-service-migrate
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-1"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels: {{- include "dev.labels" . | nindent 4 }}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pif-service
+    spec:
+      restartPolicy: Never
+      # With Pod Identity the Job shares the runtime account: it exists before the hook and has the role association.
+      serviceAccountName: {{ ternary (required "serviceAccount.name is required" .Values.serviceAccount.name) "pif-service-migrate" .Values.serviceAccount.podIdentity }}
+      automountServiceAccountToken: true
+      securityContext: {{- include "dev.rosaPodSecurity" . | nindent 8 }}
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: migrate
+          image: {{ include "dev.image" (dict "root" . "image" .Values.image) }}
+          command: [java, -XX:MaxRAMPercentage=75.0, -jar, /app/app.jar, --migrate-only]
+          env:
+            - { name: DATABASE_AUTH, value: "iam" }
+            - { name: AWS_REGION, value: {{ $.Values.awsRegion | quote }} }
+            - { name: DATABASE_ROLE_PREFIX, value: {{ $.Values.rolePrefix | quote }} }
+            - name: DB_URL
+              value: "jdbc:aws-wrapper:postgresql://{{ required "database.host is required" .Values.database.host }}:{{ .Values.database.port }}/{{ .Values.database.name }}?sslmode=verify-full&sslrootcert=/app/rds-global-bundle.pem"
+            - name: DB_USERNAME
+              value: "{{ $.Values.rolePrefix }}pif_role"
+          securityContext: {{- include "dev.containerSecurity" . | nindent 12 }}
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {}

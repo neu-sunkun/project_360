@@ -1,0 +1,20 @@
+# The RDS accounts and schemas table, one row per schema owner, tab-separated. Production mirrors UAT.
+# RDS IAM authentication: each database has exactly one login, <database>_role (Neusoft's role list). It has rds_iam,
+# owns the schemas in its database's first row and is a member of every other role named for its database: batch
+# owners (NOLOGIN) and the privilege roles (NOLOGIN) that sessions select with SET ROLE. No other database logins and
+# no postgres_fdw: the daily jobs copy Gold into each consuming database. roles.txt holds the same names (test-table-roles.sh).
+# instance	database	schemas	owner	roles
+Workflow	workflow	application,flowable	workflow_role
+Case API	case_api	case_application	case_api_role
+PIF	pif	pif	pif_role
+Email Notification	notification_email	notification	notification_email_role	notification
+In-App Inbox	notification_inbox	notification_inbox	notification_inbox_role	workbench_inbox_service
+Export	exports	exports	exports_role
+Shared Entra	entra_access	rbac	entra_access_role	workbench_entra_sync,workbench_rbac_manager
+Gold	gold	gold,app_meta,gold_changes	gold_role
+Client 360	centralised_address	ca,gold_copy	centralised_address_role	workbench_ca_reader
+Master Search	mastersearch	mastersearch,gold,app_meta,gold_copy	mastersearch_role
+Inhouse Systems	inhousesystems	app_meta,cars,gold,gold_delta,rws,gold_copy	inhousesystems_role	workbench_pdpa_writer,workbench_rws_writer
+Inhouse Systems	inhousesystems	rws_processing,pdpa_daily	inhousesystems_batch_role	rws_batch_runner,pdpa_batch_runner
+CDB	cdb	app_meta,audit,corporate,da_sub,estate_trustee,gold,individual,joint,pdpa_reference,ref,shared,third_party,gold_copy	cdb_role	cdb_service_reader,cdb_service_writer
+CDB	cdb	cdb_daily	cdb_batch_role	cdb_batch_runner

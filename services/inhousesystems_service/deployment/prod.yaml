@@ -1,0 +1,9 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# Sizing starts from UAT; revisit it after the UAT load test.
+rolePrefix: prod_
+replicas: 2
+resources:
+  requests: {cpu: 250m, memory: 512Mi}
+  limits: {cpu: "1", memory: 768Mi}
+serviceAccount:
+  roleArn: "<prod-inhousesystems-service-role-arn>"

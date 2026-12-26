@@ -1,0 +1,6 @@
+# Used by BuildKit only for api.Dockerfile (context: the repo root). Everything is excluded except the Maven project's
+# main sources and the registry script: no .env files, .local archives, tests or build output enter the image.
+**
+!pom.xml
+!src/main/**
+!deployment/docker/deployed-registry.mjs

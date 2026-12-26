@@ -1,0 +1,23 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# application tenantId, clientId, publicBaseUrl and scope stay empty here: the sharedservices pipeline fills them
+# from the existing Workbench Deployment.
+rolePrefix: dev_
+redis:
+  host: workbench-redis
+serviceAuth:
+  # Agreed dev service-token issuer; must match the gateway's serviceAuth.issuer.
+  issuer: workbench-eks-dev
+  # Explicit EKS dev HTTP testing; restore an https:// gateway URL and tls after testing.
+  gatewayUrl: "http://workbench-api:4000"
+  transport: insecure-http-test
+  httpTest:
+    allowedOrigins:
+      - http://workbench-api:4000
+  directoryLookup:
+    callerWorkload: system:serviceaccount:dev:pif-service
+replicas: 2
+resources:
+  requests: { cpu: 200m, memory: 384Mi }
+  limits: { cpu: "1", memory: 1Gi }
+serviceAccount:
+  roleArn: "<dev-shared-entra-role-arn>"

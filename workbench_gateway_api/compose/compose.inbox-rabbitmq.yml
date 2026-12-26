@@ -1,0 +1,14 @@
+# Client configuration only. Sharedservices owns broker, consumer, inbox API and database.
+services:
+  api:
+    environment:
+      INBOX_RABBITMQ_ENABLED: "true"
+      INBOX_RABBITMQ_HOST: inbox-rabbitmq
+      INBOX_RABBITMQ_PORT: 5672
+      INBOX_RABBITMQ_USERNAME: workbench-inbox-service
+      INBOX_RABBITMQ_PASSWORD_FILE: /run/secrets/inbox-rabbitmq-password
+      INBOX_SERVICE_URL: http://inbox:8083
+      INBOX_SERVICE_KEY_FILE: /run/secrets/inbox-service-key
+    volumes:
+      - ./.local/inbox-rabbitmq/gateway.password:/run/secrets/inbox-rabbitmq-password:ro
+      - ./.local/inbox-rabbitmq/service.key:/run/secrets/inbox-service-key:ro

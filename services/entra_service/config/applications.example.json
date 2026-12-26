@@ -1,0 +1,15 @@
+[
+  {
+    "id": "workbench",
+    "tenantId": "REPLACE_WITH_ENTRA_TENANT_UUID",
+    "clientId": "REPLACE_WITH_ENTRA_CLIENT_UUID",
+    "clientSecretFile": "/run/secrets/entra/client.secret",
+    "gatewayKeyFile": "/run/secrets/entra/workbench-gateway.key",
+    "publicBaseUrl": "http://localhost:5173",
+    "scope": "api://REPLACE_WITH_ENTRA_CLIENT_UUID/REPLACE_WITH_EXISTING_API_SCOPE",
+    "secureCookie": false,
+    "idleMinutes": 30,
+    "absoluteHours": 10,
+    "directoryRead": true
+  }
+]

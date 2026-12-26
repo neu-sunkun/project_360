@@ -1,0 +1,8 @@
+apiVersion: v2
+name: pif-tr-eam-ui
+description: >-
+  PIF TR and EAM portals: two independent static front ends (one Deployment, Service and optional Ingress each)
+  whose nginx proxies /api/ on the page's own origin to the Workbench gateway, which owns portal sign-in and sessions.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

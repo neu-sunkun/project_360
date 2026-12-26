@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: case-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/workflow_platform}
+    username: ${DB_USERNAME:workflow}
+    password: ${DB_PASSWORD:workflow_local_only}
+    hikari:
+      schema: case_application
+  flyway:
+    enabled: false
+    default-schema: case_application
+    schemas: case_application
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+workflow-service:
+  base-url: ${WORKFLOW_SERVICE_URL:http://localhost:8080}
+  connect-timeout: ${WORKFLOW_SERVICE_CONNECT_TIMEOUT:3s}
+  read-timeout: ${WORKFLOW_SERVICE_READ_TIMEOUT:15s}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+server:
+  port: ${SERVER_PORT:8081}
+  forward-headers-strategy: framework
+  shutdown: graceful
+  error:
+    include-message: never
+execution-recovery:
+  gateway-key-file: ${EXECUTION_RECOVERY_GATEWAY_KEY_FILE:}
+  case-key-file: ${EXECUTION_RECOVERY_CASE_KEY_FILE:}
+
+# Private service routes (access/InternalServiceTrust). With service JWTs the token's subject (the gateway's service
+# name) and scope are checked, plus the Kubernetes workload when set; in shared-key mode each route needs a key file
+# sent as X-Case-Service-Key (workflow-status uses execution-recovery.case-key-file).
+case-api:
+  # Comma-separated service=requestTypeCode grants. Empty is fail-closed.
+  service-grants: ${CASE_SERVICE_CREATE_GRANTS:}
+  service-key-file: ${CASE_SERVICE_KEY_FILE:}
+  workflow-status:
+    service-subject: ${WORKFLOW_STATUS_SERVICE_SUBJECT:workflow-service}
+
+workbench-rbac:
+  base-url: ${WORKBENCH_RBAC_URL:}
+workflow.live:
+  enabled: ${WORKFLOW_LIVE_ENABLED:false}
+  rabbit:
+    host: ${WORKFLOW_LIVE_RABBIT_HOST:inbox-rabbitmq}
+    port: ${WORKFLOW_LIVE_RABBIT_PORT:5672}
+    username: ${WORKFLOW_LIVE_RABBIT_USERNAME:case-events}
+    password-file: ${WORKFLOW_LIVE_RABBIT_PASSWORD_FILE:}
+    virtual-host: ${WORKFLOW_LIVE_RABBIT_VHOST:/}
+    tls: ${WORKFLOW_LIVE_RABBIT_TLS:false}

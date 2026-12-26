@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Id": "notification-ses-events",
+  "Statement": [
+    {
+      "Sid": "TheSesEventsTopicDeliversHere",
+      "Effect": "Allow",
+      "Principal": { "Service": "sns.amazonaws.com" },
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:ap-southeast-1:<ACCOUNT_ID>:notification-ses-events",
+      "Condition": {
+        "ArnEquals": { "aws:SourceArn": "arn:aws:sns:ap-southeast-1:381492049084:notification-ses-events" }
+      }
+    }
+  ]
+}

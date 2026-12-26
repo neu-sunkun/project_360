@@ -1,0 +1,85 @@
+# Email service uses the provisioned sharedservices database on the Workbench network.
+# Mailpit captures every email; nothing leaves the machine.
+#   Swagger:   http://localhost:8082/swagger-ui.html
+#   Mailpit:   http://localhost:8025
+#   RabbitMQ:  http://localhost:15672                  (admin / admin_local_only)
+#   Publishing test commands: user pif-service / pif_local_only, with user_id=pif-service (see README).
+name: notification
+services:
+  postgres:
+    # Retained original volume for coordinated rollback only; never starts by default.
+    profiles: [legacy-database]
+    image: postgres:18.6-alpine3.23
+    environment:
+      POSTGRES_DB: notification
+      POSTGRES_USER: notification
+      POSTGRES_PASSWORD: notification_local_only
+    ports:
+      - "${NOTIFICATION_DB_PORT:-5434}:5432"
+    volumes:
+      - notification-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notification -d notification"]
+      interval: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4.1-management-alpine
+    # Users and permissions mirror production: each service has its own user (rabbitmq/definitions.json).
+    volumes:
+      - ./rabbitmq/definitions.json:/etc/rabbitmq/definitions.json:ro
+      - ./rabbitmq/20-definitions.conf:/etc/rabbitmq/conf.d/20-definitions.conf:ro
+    ports:
+      - "${NOTIFICATION_AMQP_PORT:-5672}:5672"
+      - "${NOTIFICATION_RABBIT_UI_PORT:-15672}:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "${NOTIFICATION_SMTP_PORT:-1025}:1025"
+      - "${NOTIFICATION_MAILPIT_UI_PORT:-8025}:8025"
+
+  # Each instance serves HTTP, consumes RabbitMQ and dispatches deliveries.
+  notification:
+    build: .
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+    networks: [default, workbench]
+    environment:
+      DB_URL: ${DB_URL:-jdbc:postgresql://search-db:5432/sharedservices}
+      DB_USERNAME: ${DB_USERNAME:-notification}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD for the provisioned sharedservices notification role}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USERNAME: notification-service
+      RABBITMQ_PASSWORD: notification_local_only
+      # Local always sends to Mailpit; deployed environments use SES (deployment/dev.yaml).
+      DELIVERY_TRANSPORT: SMTP
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      MAIL_FROM_ADDRESS: no-reply@notification.local
+      DELIVERY_MODE: ALLOWLIST
+      DELIVERY_ALLOWLIST: "*@example.com"
+      NOTIFICATION_RECOVERY_GATEWAY_KEY_FILE: /run/secrets/notification-recovery-gateway
+      WORKBENCH_GATEWAY_URL: ${WORKBENCH_GATEWAY_URL:-}
+      SERVICE_AUTH_TRANSPORT: ${SERVICE_AUTH_TRANSPORT:-tls}
+      SERVICE_AUTH_HTTP_TEST_NAMESPACE: ${SERVICE_AUTH_HTTP_TEST_NAMESPACE:-}
+      SERVICE_AUTH_HTTP_TEST_ALLOWED_ORIGINS: ${SERVICE_AUTH_HTTP_TEST_ALLOWED_ORIGINS:-}
+    volumes:
+      - type: bind
+        source: ./.local/dlq-replay.key
+        target: /run/secrets/notification-recovery-gateway
+        read_only: true
+        bind: { create_host_path: false }
+    ports:
+      - "${NOTIFICATION_API_PORT:-8082}:8082"
+
+volumes:
+  notification-pgdata:
+networks:
+  workbench:
+    external: true
+    name: ${WORKBENCH_NETWORK:-workbench_appshell_default}

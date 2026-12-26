@@ -1,0 +1,199 @@
+spring:
+  application:
+    name: pif-service
+  # Mailbox delta, subscription, fetch, extraction, order sweep, outbox and the batch test all run on the scheduler.
+  task:
+    scheduling:
+      pool:
+        size: ${PIF_SCHEDULER_THREADS:6}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5435/pif}
+    username: ${DB_USERNAME:pif}
+    password: ${DB_PASSWORD:pif_local_only}
+    hikari:
+      schema: pif
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+  flyway:
+    # Run the tested image with --migrate-only before replacing serving replicas.
+    enabled: false
+    default-schema: pif
+    schemas: pif
+    locations: classpath:db/migration
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:pif-service}
+    password: ${RABBITMQ_PASSWORD:pif_local_only}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    ssl:
+      # Amazon MQ uses TLS (normally port 5671); local/dev retain plain AMQP unless explicitly enabled.
+      enabled: ${RABBITMQ_TLS:false}
+      validate-server-certificate: true
+      verify-hostname: true
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      # An unroutable message is returned, so the outbox treats it as a failed publish instead of losing it.
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: auto
+        prefetch: 10
+        # Transient failures are requeued; the quorum queue's delivery limit bounds retries before the DLQ.
+        default-requeue-rejected: true
+        retry:
+          enabled: false
+          max-attempts: 3
+          initial-interval: 1s
+          multiplier: 2
+          max-interval: 10s
+
+pif:
+  # Only the Workbench gateway may call /api/** (common/GatewayAuthentication). PIF_GATEWAY_REQUIRED=false is for
+  # local development only: then X-Actor names the user and no key is checked.
+  gateway:
+    required: ${PIF_GATEWAY_REQUIRED:true}
+    key-file: ${FEATURE_SERVICE_KEY_FILE:}
+  # Temporary: POST /api/pif-test/extractions (bedrocktest package), for the Workbench's pif-test module. EKS dev only.
+  bedrock-test:
+    enabled: ${PIF_BEDROCK_TEST_ENABLED:false}
+  # Temporary: /api/pif-batch-test (bedrocktest package), for the Workbench's pif-batch-test module. EKS dev only. A
+  # .zip of sample order emails is stored and each email run through Bedrock in the background.
+  batch-test:
+    enabled: ${PIF_BATCH_TEST_ENABLED:false}
+    concurrency: ${PIF_BATCH_TEST_CONCURRENCY:3}
+  bedrock:
+    region: ${PIF_BEDROCK_REGION:ap-southeast-1}
+    # PIF's application inference profile (cost allocation tags); BedrockProperties.DEFAULT_MODEL.
+    model: ${PIF_BEDROCK_MODEL:arn:aws:bedrock:ap-southeast-1:542795122026:application-inference-profile/rempxvjv11ck}
+    enabled: ${PIF_BEDROCK_ENABLED:false}
+  # Raw inbound MIME is staged in PostgreSQL, archived by a leased worker and verified using its S3 SHA-256 checksum.
+  email-archive:
+    enabled: ${PIF_EMAIL_ARCHIVE_ENABLED:false}
+    bucket: ${PIF_EMAIL_ARCHIVE_BUCKET:}
+    region: ${PIF_EMAIL_ARCHIVE_REGION:}
+    prefix: ${PIF_EMAIL_ARCHIVE_PREFIX:pif/inbound}
+    expected-bucket-owner: ${PIF_EMAIL_ARCHIVE_EXPECTED_BUCKET_OWNER:}
+    kms-key-id: ${PIF_EMAIL_ARCHIVE_KMS_KEY_ID:}
+    retain-database-copy: ${PIF_EMAIL_ARCHIVE_RETAIN_DATABASE_COPY:false}
+    batch-size: ${PIF_EMAIL_ARCHIVE_BATCH_SIZE:5}
+    poll-interval-ms: ${PIF_EMAIL_ARCHIVE_POLL_INTERVAL_MS:5000}
+    lease: ${PIF_EMAIL_ARCHIVE_LEASE:2m}
+    retry-delay: ${PIF_EMAIL_ARCHIVE_RETRY_DELAY:1m}
+    api-call-timeout: ${PIF_EMAIL_ARCHIVE_API_CALL_TIMEOUT:20s}
+  intake:
+    mailbox-address: ${PIF_MAILBOX_ADDRESS:pif-orders@example.com}
+    # GRAPH reads the order mailbox in Microsoft 365 (pif.graph); MAILPIT the local Mailpit inbox; NONE turns intake off.
+    provider: ${PIF_MAILBOX_PROVIDER:NONE}
+    mailpit-url: ${MAILPIT_URL:http://localhost:8025}
+    poll-interval-ms: ${PIF_MAILBOX_POLL_INTERVAL_MS:10000}
+    require-authenticated-sender: ${PIF_REQUIRE_AUTHENTICATED_SENDER:true}
+    allowed-sender-domains: ${PIF_ALLOWED_SENDER_DOMAINS:}
+    # authserv-ids of the receiving mail server; empty for Exchange Online, which writes none.
+    trusted-authentication-servers: ${PIF_TRUSTED_AUTHENTICATION_SERVERS:}
+  # Microsoft Graph mailbox intake (provider GRAPH). Real values are placeholders until the admin supplies them.
+  graph:
+    tenant-id: ${PIF_GRAPH_TENANT_ID:}
+    client-id: ${PIF_GRAPH_CLIENT_ID:}
+    client-secret-file: ${PIF_GRAPH_CLIENT_SECRET_FILE:}
+    mailbox: ${PIF_GRAPH_MAILBOX:}
+    # Blank: no change-notification subscription; the delta poll alone finds new mail (EKS dev).
+    webhook-url: ${PIF_GRAPH_WEBHOOK_URL:}
+    lifecycle-url: ${PIF_GRAPH_LIFECYCLE_URL:}
+    client-state-file: ${PIF_GRAPH_CLIENT_STATE_FILE:}
+    delta-interval: ${PIF_GRAPH_DELTA_INTERVAL:5m}
+  # Who senders and account owners are: LOCAL (register fixture) or MASTERSEARCH (private lookups, service JWT).
+  directory:
+    provider: ${PIF_DIRECTORY_PROVIDER:LOCAL}
+    mastersearch-url: ${MASTERSEARCH_SERVICE_URL:http://localhost:8090}
+  # Client names and emails by client id (account number): LOCAL (register fixture) or CLIENT360 (private lookup with
+  # a feature protocol v2 assertion signed by common/FeatureSigner from FEATURE_SIGNING_KEY_FILE, FEATURE_SERVICE_ID).
+  client-contacts:
+    provider: ${PIF_CLIENT_CONTACTS_PROVIDER:LOCAL}
+    client360-url: ${CLIENT360_SERVICE_URL:http://localhost:8091}
+  # Entra supplies sender existence/status; TR/EAM codes and account ownership still come from Mastersearch.
+  sender-directory:
+    enabled: ${PIF_ENTRA_SENDER_CHECK_ENABLED:false}
+    tenant-id: ${PIF_ENTRA_TENANT_ID:}
+    entra-url: ${ENTRA_SERVICE_URL:}
+    insecure-http: ${PIF_ENTRA_INSECURE_HTTP:false}
+  # Service JWTs for background calls (Entra, mastersearch, Case API intake), minted by the gateway.
+  service-auth:
+    enabled: ${SERVICE_AUTH_ENABLED:false}
+    gateway-url: ${SERVICE_AUTH_GATEWAY_URL:}
+    workload-token-file: ${SERVICE_AUTH_WORKLOAD_TOKEN_FILE:/var/run/secrets/workbench/serviceaccount/token}
+    insecure-http: ${SERVICE_AUTH_INSECURE_HTTP:false}
+  # Bedrock extraction of accepted mailbox emails: saved prompt and contract; blank thinking/effort = model default.
+  extraction:
+    concurrency: ${PIF_EXTRACTION_CONCURRENCY:3}
+    thinking: ${PIF_EXTRACTION_THINKING:}
+    effort: ${PIF_EXTRACTION_EFFORT:}
+  register:
+    provider: LOCAL
+    local-file: ${PIF_REGISTER_FILE:classpath:register/local-register.json}
+  workflow:
+    case-api-url: ${CASE_API_URL:http://localhost:8081}
+    workflow-service-url: ${WORKFLOW_SERVICE_URL:http://localhost:8080}
+    # Case API request type code for new cases (Case API routes it to a workflow). Default unchanged.
+    request-type: ${PIF_WORKFLOW_REQUEST_TYPE:PIF_ORDER}
+    verify-task-key: ${PIF_WORKFLOW_VERIFY_TASK_KEY:verifyOrder}
+    # The shared EAM approval and the earlier separate tasks, completed through the dev approval test API.
+    either-approval-task-key: ${PIF_WORKFLOW_EITHER_APPROVAL_TASK_KEY:Activity_pifEitherApproval}
+    eam-approval-task-key: ${PIF_WORKFLOW_EAM_APPROVAL_TASK_KEY:Activity_pifEamApproval}
+    client-approval-task-key: ${PIF_WORKFLOW_CLIENT_APPROVAL_TASK_KEY:Activity_pifClientApproval}
+    # Local runs without service JWTs: explicit private service-operation key.
+    service-key-file: ${PIF_WORKFLOW_SERVICE_KEY_FILE:${PIF_WORKFLOW_REVIEW_KEY_FILE:}}
+    case-service-key-file: ${PIF_CASE_SERVICE_KEY_FILE:}
+  # Only the order's own TR (by dealer code, from the directory) may edit and Submit it; no setting.
+  # PIF ops, who decide an order whose send or return notice timed out (Retry, Mark handled, Cancel): comma-separated
+  # Workbench RBAC role names, as the gateway resolves them. Empty means no one.
+  ops:
+    roles: ${PIF_OPS_ROLES:}
+  # EKS dev testing only: the tester who uploaded a sample email (/api/pif-test/intake/emails) may also act as the TR
+  # of the order it made. Startup fails under the uat and prod profiles when this is on (order/DevOnlyTestFlags).
+  test:
+    uploader-acts-as-tr: ${PIF_TEST_UPLOADER_ACTS_AS_TR:false}
+    # EKS dev testing only: open the case of a mailbox order whose sender has no dealer code (trCode empty; the order
+    # stays read-only). Startup fails under the uat and prod profiles when this is on (order/DevOnlyTestFlags).
+    allow-unresolved-owner-case: ${PIF_TEST_ALLOW_UNRESOLVED_OWNER_CASE:false}
+    # EKS dev testing only: the sender and client register/ownership checks are shown as warnings and do not block
+    # Submit (order/OrderValidation). Startup fails under the uat and prod profiles when this is on.
+    ownership-checks-warn-only: ${PIF_TEST_OWNERSHIP_CHECKS_WARN_ONLY:false}
+    # EKS dev testing only: every new case is assigned to this approver (workflow variable verifier) instead of the
+    # verified sender; trEmail still names the sender. Startup fails under the uat and prod profiles when it is set.
+    verifier-override: ${PIF_TEST_VERIFIER_OVERRIDE:}
+    # Dev Review test deployment: one destination for all PIF emails, with original CC/groups removed.
+    recipient-override: ${PIF_TEST_RECIPIENT_OVERRIDE:}
+    # EKS dev testing only: the superadmin approval test API (/api/pif-test/approvals) completes the EAM / client
+    # approval tasks of sent orders. Startup fails under the uat and prod profiles when this is on.
+    approvals-enabled: ${PIF_TEST_APPROVALS_ENABLED:false}
+  sending:
+    desk-group: ${PIF_DESK_GROUP:pif.products-desk}
+  notification:
+    url: ${NOTIFICATION_SERVICE_URL:http://localhost:8082}
+
+logging:
+  level:
+    # POI logs every Outlook .msg property it has no definition for; the batch test reads hundreds.
+    org.apache.poi: ERROR
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+server:
+  port: ${SERVER_PORT:8083}
+  forward-headers-strategy: framework
+  shutdown: graceful
+  error:
+    include-message: never

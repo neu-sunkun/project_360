@@ -1,0 +1,38 @@
+{
+  "users": [
+    {
+      "name": "admin",
+      "password_hash": "cQ7zy/b0orkXdzQE1FrcJyKq6BCqYkShOO0pq2ICHHdSX7fz",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": ["administrator"]
+    },
+    {
+      "name": "notification-service",
+      "password_hash": "4WvOxw5odNdTp+l8zI1NycLWImyj6NuDwlRdbamxDAjMOU+x",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": []
+    },
+    {
+      "name": "pif-service",
+      "password_hash": "JIs8TdLQejyBwiIir7WNWfX8GikSAiU9o2Ug94J8hqrh7Mgf",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": ["management"]
+    },
+    {
+      "name": "workflow-service",
+      "password_hash": "RMAt62FubsSHR7KHwHM+r9NkAeZi3ZjHO9yQnikhwI4aAaO2",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": ["management"]
+    }
+  ],
+  "vhosts": [{ "name": "/" }],
+  "permissions": [
+    { "user": "admin", "vhost": "/", "configure": ".*", "write": ".*", "read": ".*" },
+    {
+      "user": "notification-service", "vhost": "/",
+      "configure": "^notification(\\..*)?$", "write": "^notification(\\..*)?$", "read": "^notification(\\..*)?$"
+    },
+    { "user": "pif-service", "vhost": "/", "configure": "^$", "write": "^notification$", "read": "^$" },
+    { "user": "workflow-service", "vhost": "/", "configure": "^$", "write": "^notification$", "read": "^$" }
+  ]
+}

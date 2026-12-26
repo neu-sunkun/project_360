@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared inbox notification command v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "kind", "body"],
+  "properties": {
+    "version": {"const": 1},
+    "kind": {"enum": ["notification", "client", "cases", "delegation", "workflows"]},
+    "body": {"type": "object"}
+  },
+  "description": "Per-kind field, ownership, source, recipient and link constraints are enforced by the service; see the matching Markdown contract."
+}

@@ -1,0 +1,16 @@
+[
+  "accountId",
+  "clientId",
+  "clientName",
+  "idNumber",
+  "accountNumber",
+  "accountName",
+  "accountStatus",
+  "accountGroupCode",
+  "accountTypeCode",
+  "accountCategory",
+  "baseCurrency",
+  "accountOpenDate",
+  "dealerCode",
+  "dealerName"
+]

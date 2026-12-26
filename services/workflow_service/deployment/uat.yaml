@@ -1,0 +1,42 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `image.tag` and `database.host`.
+# Replace every <placeholder> with the value agreed for UAT before the first UAT release.
+rolePrefix: uat_
+serviceAuth:
+  # Must match the gateway's serviceAuth.issuer in this environment.
+  issuer: workbench-eks-uat
+  gatewayUrl: "https://<uat-gateway-internal-host>"
+  peerUrl: "https://<uat-case-api-internal-host>"
+  transport: tls
+workflowCases:
+  rbacUrl: "https://<uat-gateway-internal-host>"
+  # Amazon MQ (RabbitMQ) private AMQPS endpoint; the same broker serves email and live workflow changes.
+  brokerHost: "<uat-amazon-mq-host>"
+  brokerPort: 5671
+  brokerTls: true
+rabbitmq:
+  host: "<uat-amazon-mq-host>"
+  port: 5671
+  tls: true
+  credentialsSecret: notification-credentials
+env:
+  CORS_ORIGIN: "https://<uat-workbench-host>"
+  CASE_API_URL: "https://<uat-case-api-internal-host>"
+  NOTIFICATION_SERVICE_URL: "https://<uat-notification-internal-host>"
+  # The uat Workbench Entra registration (public identifiers, not secrets).
+  DELEGATION_ENTRA_TENANT_ID: "7eadc1e1-1a4d-4f70-9305-931a048687ff"
+  DELEGATION_ENTRA_AUDIENCE: "2049b968-1864-4ad1-a385-38eb417098d5"
+  DELEGATION_ENTRA_V1_AUDIENCE: "api://2049b968-1864-4ad1-a385-38eb417098d5"
+  DELEGATION_ENTRA_SCOPE: "api://2049b968-1864-4ad1-a385-38eb417098d5/UOBKH_SG_PROJECT360_Access"
+  DELEGATION_ENTRA_ALLOWED_CLIENT_IDS: "2049b968-1864-4ad1-a385-38eb417098d5"
+  # 2.0 once the registration's accessTokenAcceptedVersion is 2; otherwise "1.0,2.0".
+  DELEGATION_ENTRA_TOKEN_VERSIONS: "2.0"
+  USER_DIRECTORY_ENTRA_TENANT_ID: "7eadc1e1-1a4d-4f70-9305-931a048687ff"
+  USER_DIRECTORY_ENTRA_CLIENT_ID: "2049b968-1864-4ad1-a385-38eb417098d5"
+replicas: 2
+resources:
+  requests: { cpu: 750m, memory: 2Gi }
+  limits: { memory: 2Gi }
+# EKS Pod Identity: the platform-owned account below is associated with the uobkh-sg-uat-360portal-workflow-eks-app role.
+serviceAccount:
+  name: uobkh-sg-uat-360portal-workflow-app
+  podIdentity: true

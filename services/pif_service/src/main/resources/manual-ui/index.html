@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIF · Test workbench</title>
+  <link rel="stylesheet" href="/manual.css"><script src="/manual.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="brand">360 <span>/</span> PIF</div><span class="badge">LOCAL TEST · CAPTURE ONLY</span></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">ORDER EMAIL → PIF</p><h1>Test workbench</h1><p class="sub">Paste an order, review the extraction and inspect the generated emails.</p></div><button id="new-test" class="secondary">New test</button></div>
+    <nav class="steps" aria-label="Test progress"><span data-step="1">01 <b>Paste email</b></span><span data-step="2">02 <b>Review order</b></span><span data-step="3">03 <b>Preview emails</b></span><span data-step="4">04 <b>Capture</b></span></nav>
+    <p class="notice">No emails are sent. This runner tests extraction, review, validation and local templates. It does not create live cases or run workflow tasks, client acceptance or reminders. Drafts clear when this tab is refreshed.</p>
+    <div id="status" role="status" aria-live="polite" hidden></div>
+    <section id="paste" class="card">
+      <div class="section-heading"><h2>Start with an order email</h2><button id="sample" class="secondary">Load synthetic example</button></div>
+      <div class="two"><label>Sending TR<select id="sender"></select></label><label>Extraction provider<select id="provider"><option value="RULE_BASED">Offline · rule-based parser</option><option value="BEDROCK">AWS Bedrock · AI extraction</option></select></label></div>
+      <p id="provider-note" class="help"></p>
+      <label>Subject<input id="subject" maxlength="1000" placeholder="Order placement · FCN"></label>
+      <label>Email content<textarea id="body" rows="14" maxlength="100000" placeholder="Paste the order email, including the quote and client allocation…"></textarea></label>
+      <div class="actions"><span class="help">Plain text · up to 100,000 characters · one trade per test</span><button id="extract">Extract order</button></div>
+    </section>
+    <section id="review" hidden>
+      <div class="review-layout"><div class="review-main">
+        <section class="card"><div class="section-heading"><div><p class="eyebrow" id="order-meta"></p><h2>Review extracted terms</h2></div><span id="stage" class="badge"></span></div><div id="fields" class="field-grid"></div>
+          <details><summary>Internal terms · Products Desk only</summary><div id="internal-fields" class="field-grid"></div><label>Fee remarks<textarea id="fees" rows="2" maxlength="2000"></textarea></label></details>
+        </section>
+        <section class="card"><div class="section-heading"><h2>Underlyings</h2><button id="add-underlying" class="secondary small">Add underlying</button></div><div id="underlyings"></div></section>
+        <section class="card"><div class="section-heading"><div><h2>Client allocations</h2><p class="help">Names, addresses and TR ownership come from the test register. Map real references to synthetic accounts to complete a local test.</p></div><button id="add-client" class="secondary small">Add client</button></div><div id="clients"></div></section>
+        <div class="actions"><button id="save" class="secondary">Save &amp; validate</button><button id="preview">Preview emails</button></div>
+      </div><aside>
+        <section class="card"><h2>Review checks</h2><div id="checks"></div><div id="warnings"></div><label id="ack-row" class="checkbox" hidden><input id="ack" type="checkbox">I reviewed the extraction warnings against the source.</label></section>
+        <section class="card"><h2>Source email</h2><p id="source-subject" class="source-title"></p><pre id="source-body" class="source"></pre></section>
+        <section class="card"><h2>Test history</h2><ol id="history" class="history"></ol></section>
+        <section id="return-panel" class="card"><h2>Return for correction</h2><label>Note to the TR<textarea id="return-note" rows="3" maxlength="2000" placeholder="Explain what needs correcting"></textarea></label><button id="return" class="secondary">Capture return email</button></section>
+      </aside></div>
+    </section>
+    <section id="preview-panel" class="card" hidden><div class="section-heading"><div><p class="eyebrow">LOCAL TEMPLATE SNAPSHOT · VERSION 1</p><h2 id="preview-title">Email preview</h2></div><button id="download" class="secondary">Download test result</button></div><div id="email-tabs" class="tabs" role="tablist" aria-label="Generated emails"></div><div id="email-detail"></div><div class="actions"><p id="capture-note" class="help">Inspect every email before capturing. Editing the order requires a new preview.</p><button id="capture">Capture emails</button></div></section>
+    <footer>Project 360 / PIF pilot <span>Loopback only · synthetic register · no delivery</span></footer>
+  </main>
+</body>
+</html>

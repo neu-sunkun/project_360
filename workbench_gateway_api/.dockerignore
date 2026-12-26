@@ -1,0 +1,6 @@
+*
+!pom.xml
+!src/
+!src/**
+!deployment/docker/deployed-registry.mjs
+# No .env, private mounts, snapshots or generated output enters this image.

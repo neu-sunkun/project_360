@@ -1,0 +1,65 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `image.tag` and `database.host`.
+# Provision the database and IAM login before the first deployment.
+rolePrefix: dev_
+
+# Extend IRSA trust to pif-service-migrate and grant rds-db:connect before rollout.
+serviceAccount:
+  roleArn: arn:aws:iam::542795122026:role/eks-bedrock
+
+serviceAuth:
+  gatewayUrl: "http://workbench-api:4000"
+  transport: insecure-http-test
+
+# The notification release's in-cluster broker. Its Secret holds a password per RabbitMQ user, generated from
+# services/notification_email_service/rabbitmq/definitions.json, so notification must be deployed first. The dev broker
+# loaded its definitions once, so a permission change there is applied by hand (see README).
+rabbitmq:
+  host: notification-rabbitmq
+  port: 5672
+  tls: false
+
+replicas: 1
+env:
+  CASE_API_URL: http://case-api:8081
+  WORKFLOW_SERVICE_URL: http://workflow-service:8080
+  # Templates and recipient groups, read to preview an order's emails and pin template versions at Submit.
+  NOTIFICATION_SERVICE_URL: http://notification:8082
+  MASTERSEARCH_SERVICE_URL: http://mastersearch-service:8080
+  ENTRA_SERVICE_URL: http://shared-entra:8095
+  PIF_ENTRA_INSECURE_HTTP: "true"
+  PIF_ENTRA_TENANT_ID: "7eadc1e1-1a4d-4f70-9305-931a048687ff"
+  # The local Mailpit test path uses these when selected.
+  MAILPIT_URL: http://notification-mailpit:8025
+  PIF_MAILBOX_ADDRESS: pif-orders@example.com
+  # Permit sample senders and both corporate domains; the directory resolves their shared TR/EAM identity.
+  PIF_ALLOWED_SENDER_DOMAINS: example.com,uobkh.com,uobkayhian.com
+  # Sample TRs and clients with example.com addresses; emails to them are delivered only if the notification
+  # release's DELIVERY_ALLOWLIST lets them through (otherwise SUPPRESSED). Replace with the real register once its
+  # source is decided.
+  PIF_REGISTER_FILE: classpath:register/local-register.json
+  # Dev testing: whoever uploads a sample .eml/.msg in the PIF Review (test) module may act as that order's TR
+  # (only for orders they uploaded). Refused at startup under the uat and prod profiles.
+  PIF_TEST_UPLOADER_ACTS_AS_TR: "true"
+  # Dev testing: open the workflow case of a mailbox order even when Mastersearch found no dealer code for its sender
+  # (trCode stays empty, so the order remains read-only). Refused at startup under the uat and prod profiles.
+  PIF_TEST_ALLOW_UNRESOLVED_OWNER_CASE: "true"
+  # Dev testing: sender TR mapping and client register/ownership flags are warnings, not blocks, while test senders
+  # and accounts are missing from dev data. Refused at startup under the uat and prod profiles.
+  PIF_TEST_OWNERSHIP_CHECKS_WARN_ONLY: "true"
+  # Dev testing: every new PIF case is assigned to this approver instead of the sender (who still has to pass the
+  # sender and Entra checks). Must be the identity Workbench signs the tester in as. Refused under uat and prod.
+  PIF_TEST_VERIFIER_OVERRIDE: aaronsohyh@uobkayhian.com
+  # All PIF email plans in this dev test deployment use this sole To; original CC/groups are removed.
+  PIF_TEST_RECIPIENT_OVERRIDE: aaronsohyh@uobkh.com
+  # Dev testing: superadmin approval test API (/api/pif-test/approvals) completes the EAM / client approval task of a
+  # sent order as the tester (the overridden verifier). Sends no email. Refused at startup under the uat and prod profiles.
+  PIF_TEST_APPROVALS_ENABLED: "true"
+  # Temporary Bedrock and manual email intake through the Workbench's pif-test module (superadmin only). Manual
+  # uploads use the normal sender/directory gates and POST /api/pif-test/intake/emails.
+  PIF_BEDROCK_TEST_ENABLED: "true"
+  # Temporary batch test through the Workbench's pif-batch-test module (/api/pif-batch-test, superadmin only): a .zip
+  # of sample order emails is stored and each email run through Bedrock in the background, 3 at a time per replica.
+  PIF_BATCH_TEST_ENABLED: "true"
+resources:
+  requests: { cpu: 250m, memory: 1Gi }
+  limits: { memory: 1Gi }

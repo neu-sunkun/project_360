@@ -1,0 +1,84 @@
+services:
+  api:
+    image: workbench-backend:local
+    build: .
+    env_file:
+      - path: ./.env.local
+        required: true
+      - path: ./.env.graph.local
+        required: false
+      - path: ./.env.rbac.local
+        required: false
+    environment:
+      SERVICE_AUTH_MODE: shared-key
+      PORT: 4000
+      # Gateway uses owning-service APIs; blank values override historical env files.
+      MASTER_SEARCH_STORE_URL: ""
+      NOTIFICATION_STORE_URL: ""
+      EXPORT_STORE_URL: ""
+      WORKBENCH_DB_PASSWORD: ""
+      REDIS_URL: redis://redis:6379
+      KEYCLOAK_BASE_URL: http://keycloak:8080
+      KEYCLOAK_ISSUER: http://localhost:8180/realms/workbench
+      KEYCLOAK_JWKS_URI: http://keycloak:8080/realms/workbench/protocol/openid-connect/certs
+      M2M_TOKEN_ENDPOINT: http://keycloak:8080/realms/workbench/protocol/openid-connect/token
+      UI_CASES_BASE_URL: http://mfe-cases:8080
+      UI_ADMIN_BASE_URL: http://mfe-admin:80
+      MS_WORKFLOW_PLATFORM_BASE_URL: ${MS_WORKFLOW_PLATFORM_BASE_URL:-http://host.docker.internal:8080}
+      MS_WORKFLOW_PLATFORM_CASES_BASE_URL: ${MS_WORKFLOW_PLATFORM_CASES_BASE_URL:-http://host.docker.internal:8081}
+      MS_WORKFLOW_PLATFORM_NOTIFICATIONS_BASE_URL: ${MS_WORKFLOW_PLATFORM_NOTIFICATIONS_BASE_URL:-http://host.docker.internal:8082}
+      EXPORT_OUTPUT_DIR: /app/export-data
+      EXPORT_WORKER_DISABLED: ${EXPORT_WORKER_DISABLED:-false}
+      # Feature APIs have independent builds and deployments; browser routes stay on this gateway.
+      CLIENT360_SERVICE_URL: ${CLIENT360_SERVICE_URL:-http://client360-service:8080}
+      MASTERSEARCH_SERVICE_URL: ${MASTERSEARCH_SERVICE_URL:-http://mastersearch-service:8080}
+      INHOUSESYSTEMS_SERVICE_URL: ${INHOUSESYSTEMS_SERVICE_URL:-http://inhousesystems-service:8080}
+      CDB_SERVICE_URL: ${CDB_SERVICE_URL:-http://cdb-service:8080}
+      UI_CDB_BASE_URL: http://mfe-cdb:80
+      PIF_SERVICE_URL: ${PIF_SERVICE_URL:-http://host.docker.internal:8083}
+      EXPORT_SERVICE_URL: ${EXPORT_SERVICE_URL:-http://export-service:8080}
+      PIF_SERVICE_KEY_FILE: /run/secrets/pif-service-key
+      FEATURE_SERVICE_ID: gateway
+      FEATURE_SIGNING_KEY_FILE: /run/secrets/feature-signing.jwk
+      FEATURE_TRUST_FILE: /etc/workbench/feature-trust.json
+      PIF_DATA_FILE: ${WORKBENCH_PIF_FILE:-/app/pif-data/submissions.json}
+      PIF_VERIFICATION_TTL_HOURS: ${PIF_VERIFICATION_TTL_HOURS:-24}
+      PIF_REMINDER_THRESHOLD_MIN: ${PIF_REMINDER_THRESHOLD_MIN:-60}
+      # Sharedservices owns the inbox API/store/consumer; this API is only a client and producer.
+      INBOX_SERVICE_URL: ${INBOX_SERVICE_URL:-http://inbox:8083}
+      INBOX_SERVICE_KEY_FILE: /run/secrets/inbox-service-key
+      INBOX_RABBITMQ_ENABLED: ${INBOX_RABBITMQ_ENABLED:-true}
+      INBOX_RABBITMQ_HOST: ${INBOX_RABBITMQ_HOST:-inbox-rabbitmq}
+      INBOX_RABBITMQ_PORT: ${INBOX_RABBITMQ_PORT:-5672}
+      INBOX_RABBITMQ_USERNAME: workbench-inbox-service
+      INBOX_RABBITMQ_PASSWORD_FILE: /run/secrets/inbox-rabbitmq-password
+    ports:
+      - "${WORKBENCH_BACKEND_PORT:-4000}:4000"
+    volumes:
+      - ./.local/feature-auth/signing.jwk:/run/secrets/feature-signing.jwk:ro
+      - ./.local/feature-auth/trust.json:/etc/workbench/feature-trust.json:ro
+      - exportdata:/app/export-data
+      - pifdata:/app/pif-data
+      - ./.local/inbox-rabbitmq/gateway.password:/run/secrets/inbox-rabbitmq-password:ro
+      - ./.local/inbox-rabbitmq/service.key:/run/secrets/inbox-service-key:ro
+      - ./.local/feature-services/channel.key:/run/secrets/pif-service-key:ro
+    networks:
+      workbench:
+        aliases: ["${WORKBENCH_API_ALIAS:-backend}"]
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:4000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+networks:
+  workbench:
+    external: true
+    name: ${WORKBENCH_NETWORK:-workbench_appshell_default}
+volumes:
+  exportdata:
+    external: true
+    name: ${WORKBENCH_EXPORT_VOLUME:-workbench_appshell_exportdata}
+  pifdata:
+    external: true
+    name: ${WORKBENCH_PIF_VOLUME:-workbench_appshell_pifdata}

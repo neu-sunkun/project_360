@@ -1,0 +1,24 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CheckExactRwsKeys",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::360-clients",
+      "Condition": { "StringLike": { "s3:prefix": ["inbound/RWS/UTRADE_EIP.csv.*", "outbound/RWS/_runs/*/prepared.json", "outbound/RWS/_runs/*/published.json"] } }
+    },
+    {
+      "Sid": "ReadUtrade",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::360-clients/inbound/RWS/UTRADE_EIP.csv.*"
+    },
+    {
+      "Sid": "PublishRwsExports",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": ["arn:aws:s3:::360-clients/outbound/RWS/_runs/*", "arn:aws:s3:::360-clients/outbound/RWS/EIP_clients.csv", "arn:aws:s3:::360-clients/outbound/RWS/USG_ERPT_FEIPFLG_*"]
+    }
+  ]
+}

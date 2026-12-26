@@ -1,0 +1,19 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+rolePrefix: dev_
+serviceAuth:
+  # Agreed dev service-token issuer; must match the gateway's serviceAuth.issuer.
+  issuer: workbench-eks-dev
+  # Explicit EKS dev HTTP testing; restore an https:// gateway URL and tls after testing.
+  gatewayUrl: "http://workbench-api:4000"
+  transport: insecure-http-test
+  httpTest:
+    allowedOrigins:
+      - http://workbench-api:4000
+  pifDirectory:
+    callerWorkload: system:serviceaccount:dev:pif-service
+replicas: 1
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: "1", memory: 768Mi}
+serviceAccount:
+  roleArn: "<dev-mastersearch-service-role-arn>"

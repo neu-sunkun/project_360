@@ -1,0 +1,29 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `image.tag` and `database.host`.
+# Provision the database and IAM login before the first deployment.
+rolePrefix: dev_
+serviceAuth:
+  # Agreed dev service-token issuer; separate from the Entra/Kubernetes issuers.
+  issuer: workbench-eks-dev
+  # Explicit EKS dev HTTP testing; restore protected URLs and tls after testing.
+  gatewayUrl: "http://workbench-api:4000"
+  peerUrl: "http://workflow-service:8080"
+  transport: insecure-http-test
+  httpTest:
+    allowedOrigins:
+      - http://workbench-api:4000
+      - http://workflow-service:8080
+      - http://case-api:8081
+workflowCases:
+  rbacUrl: http://workbench-api:4000
+  # Required: the same EKS in-app broker endpoint configured for Workflow Service.
+  brokerHost: "notification-rabbitmq.dev.svc.cluster.local"
+  brokerPort: 5671
+  brokerTls: true
+env:
+  WORKFLOW_SERVICE_URL: http://workflow-service:8080
+replicas: 1
+resources:
+  requests: { cpu: 500m, memory: 1Gi }
+  limits: { memory: 1Gi }
+serviceAccount:
+  roleArn: "<dev-case-api-role-arn>"

@@ -1,0 +1,308 @@
+{{- if not (regexMatch "^((dev|uat|prod)_)?$" (toString .Values.rolePrefix)) }}{{ fail "rolePrefix must be empty, dev_, uat_ or prod_" }}{{ end }}
+{{- $serviceAuth := .Values.serviceAuth | default dict }}
+{{- $daily := .Values.dailyProcessing | default dict }}
+{{- $legacyDaily := and $daily.enabled (eq ($daily.mode | default "service") "eks") }}
+{{- if and $daily.enabled (not (has $daily.mode (list "service" "eks"))) }}
+{{- fail "dailyProcessing.mode must be service or eks" }}
+{{- end }}
+{{- if and $daily.enabled $daily.schedulerNamespace (or $legacyDaily (not $serviceAuth.enabled)) }}
+{{- fail "dailyProcessing.schedulerNamespace requires service mode and workload JWT authentication" }}
+{{- end }}
+{{- if and $daily.enabled .Values.bypassAuth }}
+{{- fail "Daily Processing requires Entra authentication" }}
+{{- end }}
+{{- include "serviceAuth.validateHttpTest" . }}
+{{- if $serviceAuth.enabled }}
+{{- if .Values.bypassAuth }}
+{{- fail "serviceAuth cannot be enabled with bypassAuth" }}
+{{- end }}
+{{- $transport := $serviceAuth.transport | default "tls" }}
+{{- if not (has $transport (list "tls" "mesh" "insecure-http-test")) }}
+{{- fail "serviceAuth.transport must be tls, mesh or explicitly enabled insecure-http-test" }}
+{{- end }}
+{{- range $name := list "MS_WORKFLOW_PLATFORM_BASE_URL" "MS_WORKFLOW_PLATFORM_CASES_BASE_URL" "MS_WORKFLOW_PLATFORM_NOTIFICATIONS_BASE_URL" }}
+{{- $url := get $.Values.api.env $name | default "" }}
+{{- if and $url (not (or (hasPrefix "https://" $url) (and (has $transport (list "mesh" "insecure-http-test")) (hasPrefix "http://" $url)))) }}
+{{- fail (printf "api.env.%s requires HTTPS or explicitly configured alternate transport" $name) }}
+{{- end }}
+{{- if and (eq $transport "insecure-http-test") (hasPrefix "http://" $url) (not (has $url $serviceAuth.httpTest.allowedOrigins)) }}
+{{- fail (printf "api.env.%s is outside the HTTP test origin allowlist" $name) }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- /*
+The Workbench Java API, run as on ROSA: an arbitrary non-root UID with group 0 (api.rosaPodSecurity) and a read-only
+root filesystem. Browsers reach it through the shell: workbench-frontend's nginx proxies /api to this Service.
+*/ -}}
+{{- $db := .Values.database }}
+{{- $revisionInterval := 15000 }}
+{{- if hasKey .Values.sharedInbox "revisionCheckIntervalMs" }}
+{{- $revisionInterval = .Values.sharedInbox.revisionCheckIntervalMs }}
+{{- end }}
+{{- if or (not (regexMatch "^[0-9]+$" (toString $revisionInterval))) (lt (int $revisionInterval) 1000) (gt (int $revisionInterval) 300000) }}
+{{- fail "sharedInbox.revisionCheckIntervalMs must be between 1000 and 300000" }}
+{{- end }}
+{{- with .Values.api }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workbench-api
+  labels:
+    {{- include "api.labels" $ | nindent 4 }}
+    app.kubernetes.io/name: workbench-api
+spec:
+  replicas: {{ .replicas }}
+  selector:
+    matchLabels: { app.kubernetes.io/name: workbench-api }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: workbench-api }
+    spec:
+      automountServiceAccountToken: true
+      serviceAccountName: {{ ternary "workbench-api-daily-processing" $serviceAuth.serviceAccountName (and (not $.Values.serviceAccount.podIdentity) (not $serviceAuth.enabled) $legacyDaily) | quote }}
+      securityContext: {{- include "api.rosaPodSecurity" $ | nindent 8 }}
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: api
+          image: {{ include "api.image" (dict "root" $ "image" .image) }}
+          ports: [{ name: http, containerPort: 4000 }]
+          env:
+            {{- if $daily.enabled }}
+            - { name: DAILY_PROCESSING_MODE, value: {{ $daily.mode | quote }} }
+            - { name: DAILY_PROCESSING_EKS_ALLOW_RUNS, value: {{ $daily.allowRuns | default false | quote }} }
+            {{- if $legacyDaily }}
+            - { name: DAILY_PROCESSING_EKS_NAMESPACE, value: {{ required "dailyProcessing.jobsNamespace is required in legacy mode" $daily.jobsNamespace | quote }} }
+            {{- else }}
+            - { name: DAILY_PROCESSING_SCHEDULER_NAMESPACE, value: {{ $daily.schedulerNamespace | quote }} }
+            - { name: DAILY_PROCESSING_SCHEDULE_LABEL, value: {{ $daily.scheduleLabel | quote }} }
+            {{- end }}
+            {{- end }}
+            - { name: SERVICE_AUTH_MODE, value: {{ ternary "jwt" "shared-key" ($serviceAuth.enabled | default false) | quote }} }
+            {{- if $serviceAuth.enabled }}
+            - { name: SERVICE_JWT_ISSUER, value: {{ required "serviceAuth.issuer is required" $serviceAuth.issuer | quote }} }
+            - { name: SERVICE_JWT_TRANSPORT, value: {{ $serviceAuth.transport | default "tls" | quote }} }
+            {{- include "serviceAuth.httpTestEnv" $ | nindent 12 }}
+            - { name: SERVICE_JWT_SIGNING_KEY_FILE, value: /run/secrets/service-jwt/signing.jwk }
+            - { name: SERVICE_JWT_CLIENTS_FILE, value: /run/config/service-jwt/clients.json }
+            - { name: SERVICE_WORKLOAD_AUDIENCE, value: {{ required "serviceAuth.workloadAudience is required" $serviceAuth.workloadAudience | quote }} }
+            - { name: SERVICE_KUBERNETES_API, value: {{ required "serviceAuth.kubernetesApi is required" $serviceAuth.kubernetesApi | quote }} }
+            - { name: SERVICE_KUBERNETES_CA_FILE, value: /run/secrets/kubernetes-review/ca.crt }
+            - { name: SERVICE_KUBERNETES_TOKEN_FILE, value: /run/secrets/kubernetes-review/token }
+            {{- if $serviceAuth.previousKeysConfigMap }}
+            - { name: SERVICE_JWT_PREVIOUS_KEYS_FILE, value: /run/config/service-jwt-previous/jwks.json }
+            {{- end }}
+            {{- end }}
+            - { name: PORT, value: "4000" }
+            {{- $identity := $.Values.entraService | default dict }}
+            {{- if $identity.enabled }}
+            {{- if and $identity.allowPrivateHttp (ne $.Release.Namespace "dev") }}
+            {{- fail "Entra private HTTP exception is restricted to namespace dev" }}
+            {{- end }}
+            {{- $entraMesh := and $serviceAuth.enabled (eq ($serviceAuth.transport | default "tls") "mesh") }}
+            {{- $entraHttp := or $identity.allowPrivateHttp $entraMesh | default false }}
+            {{- if and (hasPrefix "http://" $identity.url) (not $entraHttp) }}
+            {{- fail "entraService requires HTTPS, serviceAuth.transport mesh, or explicit allowPrivateHttp in namespace dev" }}
+            {{- end }}
+            - { name: ENTRA_AUTH_MODE, value: service }
+            - { name: ENTRA_SERVICE_URL, value: {{ required "entraService.url is required" $identity.url | quote }} }
+            - { name: ENTRA_SERVICE_APP_ID, value: {{ $identity.applicationId | default "workbench" | quote }} }
+            - { name: ENTRA_SERVICE_KEY_FILE, value: /run/secrets/entra-service/gateway.key }
+            - { name: ENTRA_SERVICE_ALLOW_HTTP, value: {{ $entraHttp | quote }} }
+            {{- end }}
+            # Browsers send Origin on same-origin POST/PUT/DELETE, and the API refuses any origin not listed here
+            # (the default is the local Vite server), so every write from the shell would fail with 403.
+            - { name: CORS_ORIGIN, value: {{ required "publicUrl is required" $.Values.publicUrl | trimSuffix "/" | quote }} }
+            {{- with $.Values.bypassAuth }}
+            - { name: BYPASS_AUTH, value: "true" }
+            - { name: BYPASS_USER_NAME, value: {{ .userName | quote }} }
+            - { name: BYPASS_USER_UPN, value: {{ .userUpn | quote }} }
+            - { name: BYPASS_USER_ROLES, value: {{ .roles | quote }} }
+            {{- else }}
+            {{- with required "entra (or bypassAuth) is required" $.Values.entra }}
+            # One registration is both the SPA and the API: v2 tokens carry its client ID as the audience, and it
+            # is the only client allowed to call the API.
+            - { name: AUTH_PROVIDERS, value: entra }
+            - { name: ENTRA_TENANT_ID, value: {{ required "entra.tenantId is required" .tenantId | quote }} }
+            - { name: ENTRA_CLIENT_ID, value: {{ required "entra.clientId is required" .clientId | quote }} }
+            - { name: ENTRA_API_AUDIENCE, value: {{ .clientId | quote }} }
+            - { name: ENTRA_ALLOWED_CLIENT_IDS, value: {{ .clientId | quote }} }
+            - { name: ENTRA_API_SCOPE, value: {{ required "entra.apiScope is required" .apiScope | quote }} }
+            - { name: ENTRA_API_TOKEN_VERSIONS, value: {{ .tokenVersions | default "2.0" | quote }} }
+            {{- if contains "1.0" (.tokenVersions | default "") }}
+            # v1 tokens carry the Application ID URI (the scope without its name) as the audience.
+            - { name: ENTRA_API_V1_AUDIENCE, value: {{ .apiScope | trimSuffix (printf "/%s" (.apiScope | splitList "/" | last)) | quote }} }
+            {{- end }}
+            {{- end }}
+            {{- end }}
+            # Baked into the image by api.Dockerfile: federated modules load from the shell's origin.
+            - { name: MODULES_CONFIG_PATH, value: /app/config/modules.json }
+            {{- range $name, $url := $.Values.featureServices.urls }}
+            - { name: {{ $name }}, value: {{ $url | quote }} }
+            {{- end }}
+            - { name: PIF_SERVICE_KEY_FILE, value: /run/secrets/features/channel.key }
+            - { name: FEATURE_SERVICE_ID, value: gateway }
+            - { name: FEATURE_SIGNING_KEY_FILE, value: /run/secrets/feature-signing/signing.jwk }
+            - { name: FEATURE_TRUST_FILE, value: /etc/workbench/feature-trust/trust.json }
+            - name: INBOX_SERVICE_URL
+              value: {{ required "sharedInbox.url must identify the deployed shared inbox service" $.Values.sharedInbox.url | quote }}
+            - { name: INBOX_SERVICE_KEY_FILE, value: /run/secrets/shared-inbox/gateway.key }
+            - name: INBOX_REVISION_CHECK_INTERVAL_MS
+              value: {{ $revisionInterval | quote }}
+            {{- $host := required "database.host is required (set by dev-deploy-script)" $db.host | toString }}
+            {{- if not (regexMatch "^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$" $host) }}
+            {{- fail "database.host must be a bare host name, without scheme, credentials, path or query" }}
+            {{- end }}
+            {{- $tls := "sslmode=verify-full&sslrootcert=/app/rds-global-bundle.pem" }}
+            - { name: DATABASE_AUTH, value: "iam" }
+            - { name: AWS_REGION, value: {{ $.Values.awsRegion | quote }} }
+            - { name: DATABASE_ROLE_PREFIX, value: {{ $.Values.rolePrefix | quote }} }
+            - { name: DATABASE_SESSION_ROLE, value: "{{ $.Values.rolePrefix }}workbench_rbac_manager" }
+            # Workbench roles come only from rbac.resolve_user_access here (docs/rbac-role-cutover.md); without it
+            # every signed-in request is refused with 503.
+            - name: ENTRA_ACCESS_DATABASE_URL
+              value: "postgresql://{{ $.Values.rolePrefix }}entra_access_role@{{ $host }}:{{ $db.port }}/entra_access?{{ $tls }}"
+            {{- with $.Values.redis }}
+            # Login sessions in Redis instead of this pod's memory: the external redis.host (ElastiCache) when set,
+            # otherwise workbench-redis (redis.yaml). The password is base64url, so it needs no URL encoding.
+            - name: REDIS_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ .credentialsSecret }}, key: REDIS_PASSWORD } }
+            {{- if .host }}
+            - { name: REDIS_URL, value: {{ printf "%s://:$(REDIS_PASSWORD)@%s:%v" (ternary "rediss" "redis" (.tls | default false)) .host .port | quote }} }
+            {{- else }}
+            - { name: REDIS_URL, value: "redis://:$(REDIS_PASSWORD)@workbench-redis:6379" }
+            {{- end }}
+            {{- end }}
+            {{- with $.Values.uam }}
+            # UAM Customer Portal host tokens (src/main/java/com/workbench/uam).
+            - { name: UAM_HOST_ISSUER, value: {{ .issuer | quote }} }
+            - { name: UAM_API_BASE_URL, value: {{ .apiBaseUrl | default (printf "%s/uam/v1" ($.Values.publicUrl | trimSuffix "/")) | quote }} }
+            - { name: UAM_HOST_TOKEN_SCOPES, value: {{ .scopes | quote }} }
+            {{- with .signingKeySecret }}
+            - name: UAM_HOST_SIGNING_JWK
+              valueFrom: { secretKeyRef: { name: {{ . }}, key: UAM_HOST_SIGNING_JWK, optional: true } }
+            {{- end }}
+            {{- end }}
+            {{- range $name, $value := .env }}
+            {{- if not (and $serviceAuth.enabled (eq $name "EXECUTION_RECOVERY_GATEWAY_KEY_FILE")) }}
+            - { name: {{ $name }}, value: {{ $value | quote }} }
+            {{- end }}
+            {{- end }}
+          # Spring Boot takes a while to start with a small CPU request; liveness waits for the startup probe.
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+          resources: {{- toYaml .resources | nindent 12 }}
+          securityContext:
+            {{- include "api.containerSecurity" $ | nindent 12 }}
+            readOnlyRootFilesystem: true
+          # Tomcat's work directory, export CSVs and the PIF store (see api.env).
+          volumeMounts:
+            {{- if $legacyDaily }}
+            - { name: daily-processing-kubernetes, mountPath: /run/workbench-daily-eks, readOnly: true }
+            {{- end }}
+            {{- if $identity.enabled }}
+            - { name: entra-service, mountPath: /run/secrets/entra-service, readOnly: true }
+            {{- end }}
+            {{- if $serviceAuth.enabled }}
+            - { name: service-jwt-signing, mountPath: /run/secrets/service-jwt, readOnly: true }
+            - { name: service-jwt-clients, mountPath: /run/config/service-jwt, readOnly: true }
+            - { name: kubernetes-review, mountPath: /run/secrets/kubernetes-review, readOnly: true }
+            {{- if $serviceAuth.previousKeysConfigMap }}
+            - { name: service-jwt-previous, mountPath: /run/config/service-jwt-previous, readOnly: true }
+            {{- end }}
+            {{- end }}
+            - { name: tmp, mountPath: /tmp }
+            {{- if not $serviceAuth.enabled }}
+            - { name: execution-recovery, mountPath: /run/secrets/execution-recovery, readOnly: true }
+            {{- end }}
+            - { name: feature-signing, mountPath: /run/secrets/feature-signing, readOnly: true }
+            - { name: feature-trust, mountPath: /etc/workbench/feature-trust, readOnly: true }
+            - { name: feature-channel, mountPath: /run/secrets/features, readOnly: true }
+            - { name: shared-inbox, mountPath: /run/secrets/shared-inbox, readOnly: true }
+      volumes:
+        {{- if $legacyDaily }}
+        - name: daily-processing-kubernetes
+          projected:
+            defaultMode: 0440
+            sources:
+              - serviceAccountToken: { path: token, expirationSeconds: 600 }
+              - configMap:
+                  name: kube-root-ca.crt
+                  items: [{ key: ca.crt, path: ca.crt }]
+        {{- end }}
+        {{- if $identity.enabled }}
+        - name: entra-service
+          secret:
+            secretName: {{ required "entraService.credentialsSecret is required" $identity.credentialsSecret | quote }}
+            defaultMode: 0440
+            items: [{ key: {{ $identity.gatewaySecretKey | default "workbench-gateway.key" | quote }}, path: gateway.key }]
+        {{- end }}
+        - name: shared-inbox
+          secret:
+            secretName: {{ required "sharedInbox.secretName must contain the shared inbox private API key" $.Values.sharedInbox.secretName | quote }}
+            defaultMode: 0440
+            items: [{ key: {{ $.Values.sharedInbox.secretKey | quote }}, path: gateway.key }]
+        {{- if $serviceAuth.enabled }}
+        - name: service-jwt-signing
+          secret:
+            secretName: {{ required "serviceAuth.signingSecret is required" $serviceAuth.signingSecret | quote }}
+            defaultMode: 0440
+            items: [{ key: signing.jwk, path: signing.jwk }]
+        - name: service-jwt-clients
+          configMap: { name: workbench-service-jwt-clients }
+        - name: kubernetes-review
+          projected:
+            defaultMode: 0440
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  audience: {{ required "serviceAuth.kubernetesAudience must match the actual Kubernetes API audience" $serviceAuth.kubernetesAudience | quote }}
+                  expirationSeconds: 600
+              - configMap:
+                  name: kube-root-ca.crt
+                  items: [{ key: ca.crt, path: ca.crt }]
+        {{- if $serviceAuth.previousKeysConfigMap }}
+        - name: service-jwt-previous
+          configMap: { name: {{ $serviceAuth.previousKeysConfigMap | quote }} }
+        {{- end }}
+        {{- end }}
+        - { name: tmp, emptyDir: {} }
+        - name: feature-signing
+          secret:
+            secretName: {{ required "featureServices.signingSecretName is required" $.Values.featureServices.signingSecretName | quote }}
+            defaultMode: 0440
+            items: [{key: signing.jwk, path: signing.jwk}]
+        - name: feature-trust
+          configMap:
+            name: {{ required "featureServices.trustConfigMapName is required" $.Values.featureServices.trustConfigMapName | quote }}
+        - name: feature-channel
+          secret:
+            secretName: {{ required "featureServices.channelSecretName is required" $.Values.featureServices.channelSecretName | quote }}
+            defaultMode: 0440
+        {{- if not $serviceAuth.enabled }}
+        - name: execution-recovery
+          secret:
+            optional: {{ or ($serviceAuth.enabled | default false) (not ($.Values.executionRecovery.required | default false)) }}
+            secretName: {{ required "executionRecovery.gatewaySecretName is required" $.Values.executionRecovery.gatewaySecretName | quote }}
+            defaultMode: 0440
+            items:
+              - key: {{ required "executionRecovery.gatewaySecretKey is required" $.Values.executionRecovery.gatewaySecretKey | quote }}
+                path: gateway.key
+        {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: workbench-api
+  labels: {{- include "api.labels" $ | nindent 4 }}
+spec:
+  selector: { app.kubernetes.io/name: workbench-api }
+  ports: [{ name: http, port: 4000, targetPort: http }]
+{{- end }}

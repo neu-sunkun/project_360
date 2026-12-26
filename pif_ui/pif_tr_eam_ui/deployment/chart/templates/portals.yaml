@@ -1,0 +1,93 @@
+{{- /*
+The TR and EAM portals, one Deployment and Service each (pif-tr-ui, pif-eam-ui): nginx (UID/GID 101, port 8080)
+serving the portal's prebuilt bundle. nginx/start.sh validates PORTAL_BACKEND_URL and renders /tmp/nginx.conf at
+start, so the root filesystem stays read-only with an emptyDir on /tmp.
+*/ -}}
+{{- $backend := required "backendUrl is required: the Workbench gateway origin the portals proxy /api/ to" .Values.backendUrl }}
+{{- $registry := required "registry is required (set by the pipeline)" .Values.registry }}
+{{- range $key, $portal := .Values.portals }}
+{{- $name := printf "pif-%s-ui" $key }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "pifPortals.labels" $ | nindent 4 }}
+    app.kubernetes.io/name: {{ $name }}
+spec:
+  replicas: {{ $portal.replicas }}
+  selector:
+    matchLabels: { app.kubernetes.io/name: {{ $name }} }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: {{ $name }} }
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        fsGroup: 101
+        seccompProfile: { type: RuntimeDefault }
+      # Best effort, so one replica or a one-zone node group still schedules: replicas go to different zones, then
+      # different nodes.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app.kubernetes.io/name: {{ $name }} } }
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app.kubernetes.io/name: {{ $name }} } }
+      # nginx exits gracefully on SIGQUIT (the image's STOPSIGNAL) within this grace period.
+      terminationGracePeriodSeconds: 15
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: web
+          image: {{ $registry }}/{{ $portal.image.repository }}:{{ required (printf "portals.%s.image.tag is required (set by the pipeline)" $key) $portal.image.tag }}
+          ports: [{ name: http, containerPort: 8080 }]
+          env:
+            - { name: PORTAL_BACKEND_URL, value: {{ $backend | quote }} }
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 10
+          resources: {{- toYaml $portal.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+            seccompProfile: { type: RuntimeDefault }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: { sizeLimit: 16Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- include "pifPortals.labels" $ | nindent 4 }}
+spec:
+  selector: { app.kubernetes.io/name: {{ $name }} }
+  ports: [{ name: http, port: 8080, targetPort: http }]
+---
+{{- if gt (int $portal.replicas) 1 }}
+# Keeps one pod serving while nodes are drained; only with more than one replica, since a budget on a single replica
+# would block the drain.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $name }}
+  labels: {{- include "pifPortals.labels" $ | nindent 4 }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: {{ $name }} }
+---
+{{- end }}
+{{- end }}

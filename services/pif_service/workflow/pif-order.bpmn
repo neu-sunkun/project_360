@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PIF order workflow (MAIN, key pif_order). Published to Workflow Service by scripts/seed-local.mjs.
+  Verify is a human task completed by pif-service on Submit/Return; the two EXTERNAL_TASK steps are done by
+  pif-service over RabbitMQ (topics pif.send-order / pif.return-order) and need Workflow Service's EXTERNAL_TASK
+  support. If pif-service did not record the submission (task completed elsewhere), the send step answers
+  NOT_SUBMITTED and the case goes back to Verify.
+  A Return waits for the TR's correction (correctOrder, completed by pif-service with the new order version), then
+  the case is PENDING_APPROVAL at Verify again. Either external step unanswered for an hour goes to a PIF ops task
+  (resolveSendTimeout / resolveReturnTimeout): RETRY, MARK_HANDLED or CANCEL. Workflow Service authorizes
+  commands using Gateway user proof and PIF's case origin. Run by flowable-engine's PifOrderWorkflowAcceptanceTest.
+-->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:app="https://uobkh.example/workflow-platform/bpmn"
+                  id="Definitions_pif_order" targetNamespace="https://uobkh.example/workflow-platform/pif">
+  <bpmn:process id="pif_order" name="PIF order" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_received" name="Order received">
+      <bpmn:outgoing>Flow_toVerify</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="verifyOrder" name="Verify order" app:userTaskAction="REVIEW" app:assignee="${verifier}"
+                   app:delegatedService="pif-service"
+                   app:delegatedOutputVariables="pifDecision,pifOrderVersion,pifReturnNote,pifDecidedBy">
+      <bpmn:incoming>Flow_toVerify</bpmn:incoming>
+      <bpmn:incoming>Flow_decisionUnknown</bpmn:incoming>
+      <bpmn:incoming>Flow_notSubmitted</bpmn:incoming>
+      <bpmn:incoming>Flow_backToVerify</bpmn:incoming>
+      <bpmn:outgoing>Flow_toDecision</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_decision" name="Verifier decision" default="Flow_decisionUnknown">
+      <bpmn:incoming>Flow_toDecision</bpmn:incoming>
+      <bpmn:outgoing>Flow_submit</bpmn:outgoing>
+      <bpmn:outgoing>Flow_return</bpmn:outgoing>
+      <bpmn:outgoing>Flow_decisionUnknown</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="sendOrder" name="Send PIF and order emails"
+                      app:activityType="INTERNAL" app:action="EXTERNAL_TASK" app:externalTopic="pif.send-order"
+                      app:externalInputVariables="pifOrderId,pifOrderVersion" app:externalOutputVariables="pifSendOutcome">
+      <bpmn:incoming>Flow_submit</bpmn:incoming>
+      <bpmn:incoming>Flow_sendRetry</bpmn:incoming>
+      <bpmn:outgoing>Flow_toSent</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <!-- No answer from pif-service within an hour: PIF ops decide, in PIF's review screen. Retry sends a new request;
+         pif-service sends an order version at most once, so a late first request cannot send it twice. -->
+    <bpmn:boundaryEvent id="Timer_sendTimeout" name="1 hour" attachedToRef="sendOrder" cancelActivity="true">
+      <bpmn:outgoing>Flow_sendTimedOut</bpmn:outgoing>
+      <bpmn:timerEventDefinition><bpmn:timeDuration>PT1H</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:userTask id="resolveSendTimeout" name="Send timed out: ops decide" app:userTaskAction="REVIEW"
+                   app:delegatedService="pif-service" app:delegatedOutputVariables="pifOpsOutcome,pifOpsNote">
+      <bpmn:incoming>Flow_sendTimedOut</bpmn:incoming>
+      <bpmn:incoming>Flow_sendOpsUnknown</bpmn:incoming>
+      <bpmn:outgoing>Flow_toSendOpsDecision</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_sendOps" name="Ops decision" default="Flow_sendOpsUnknown">
+      <bpmn:incoming>Flow_toSendOpsDecision</bpmn:incoming>
+      <bpmn:outgoing>Flow_sendRetry</bpmn:outgoing>
+      <bpmn:outgoing>Flow_sendHandled</bpmn:outgoing>
+      <bpmn:outgoing>Flow_sendCancelled</bpmn:outgoing>
+      <bpmn:outgoing>Flow_sendOpsUnknown</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <!-- pif-service records the cancellation on the order before completing the ops task. -->
+    <bpmn:serviceTask id="markCancelled" name="Mark case cancelled"
+                      app:activityType="INTERNAL" app:action="UPDATE_CASE_STATUS" app:caseStatus="CANCELLED"
+                      app:currentStep="Cancelled by PIF ops">
+      <bpmn:incoming>Flow_sendCancelled</bpmn:incoming>
+      <bpmn:incoming>Flow_returnCancelled</bpmn:incoming>
+      <bpmn:outgoing>Flow_toEndCancelled</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_cancelled" name="Cancelled">
+      <bpmn:incoming>Flow_toEndCancelled</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_sent" name="Sent?" default="Flow_notSubmitted">
+      <bpmn:incoming>Flow_toSent</bpmn:incoming>
+      <bpmn:outgoing>Flow_sent</bpmn:outgoing>
+      <bpmn:outgoing>Flow_notSubmitted</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="markSent" name="Mark case completed"
+                      app:activityType="INTERNAL" app:action="UPDATE_CASE_STATUS" app:caseStatus="COMPLETED"
+                      app:currentStep="PIF and order emails sent">
+      <bpmn:incoming>Flow_sent</bpmn:incoming>
+      <bpmn:incoming>Flow_sendHandled</bpmn:incoming>
+      <bpmn:outgoing>Flow_toEndSent</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_sent" name="Sent">
+      <bpmn:incoming>Flow_toEndSent</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="returnOrder" name="Notify TR of return"
+                      app:activityType="INTERNAL" app:action="EXTERNAL_TASK" app:externalTopic="pif.return-order"
+                      app:externalInputVariables="pifOrderId" app:externalOutputVariables="pifReturnOutcome">
+      <bpmn:incoming>Flow_return</bpmn:incoming>
+      <bpmn:incoming>Flow_returnRetry</bpmn:incoming>
+      <bpmn:outgoing>Flow_toMarkReturned</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="Timer_returnTimeout" name="1 hour" attachedToRef="returnOrder" cancelActivity="true">
+      <bpmn:outgoing>Flow_returnTimedOut</bpmn:outgoing>
+      <bpmn:timerEventDefinition><bpmn:timeDuration>PT1H</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:userTask id="resolveReturnTimeout" name="Return notice timed out: ops decide" app:userTaskAction="REVIEW"
+                   app:delegatedService="pif-service" app:delegatedOutputVariables="pifOpsOutcome,pifOpsNote">
+      <bpmn:incoming>Flow_returnTimedOut</bpmn:incoming>
+      <bpmn:incoming>Flow_returnOpsUnknown</bpmn:incoming>
+      <bpmn:outgoing>Flow_toReturnOpsDecision</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_returnOps" name="Ops decision" default="Flow_returnOpsUnknown">
+      <bpmn:incoming>Flow_toReturnOpsDecision</bpmn:incoming>
+      <bpmn:outgoing>Flow_returnRetry</bpmn:outgoing>
+      <bpmn:outgoing>Flow_returnHandled</bpmn:outgoing>
+      <bpmn:outgoing>Flow_returnCancelled</bpmn:outgoing>
+      <bpmn:outgoing>Flow_returnOpsUnknown</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="markReturned" name="Mark case returned"
+                      app:activityType="INTERNAL" app:action="UPDATE_CASE_STATUS" app:caseStatus="RETURNED"
+                      app:currentStep="Returned to TR">
+      <bpmn:incoming>Flow_toMarkReturned</bpmn:incoming>
+      <bpmn:incoming>Flow_returnHandled</bpmn:incoming>
+      <bpmn:outgoing>Flow_toCorrect</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <!-- The TR corrects the order in the PIF UI; pif-service completes this with the new order version. -->
+    <bpmn:userTask id="correctOrder" name="TR corrects order" app:userTaskAction="COMPLETE"
+                   app:delegatedService="pif-service" app:delegatedOutputVariables="pifOrderVersion">
+      <bpmn:incoming>Flow_toCorrect</bpmn:incoming>
+      <bpmn:outgoing>Flow_toResubmitted</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="markResubmitted" name="Mark case awaiting verification"
+                      app:activityType="INTERNAL" app:action="UPDATE_CASE_STATUS" app:caseStatus="PENDING_APPROVAL"
+                      app:currentStep="Corrected by TR">
+      <bpmn:incoming>Flow_toResubmitted</bpmn:incoming>
+      <bpmn:outgoing>Flow_backToVerify</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:sequenceFlow id="Flow_toVerify" sourceRef="StartEvent_received" targetRef="verifyOrder"/>
+    <bpmn:sequenceFlow id="Flow_toDecision" sourceRef="verifyOrder" targetRef="Gateway_decision"/>
+    <bpmn:sequenceFlow id="Flow_submit" name="Submit" sourceRef="Gateway_decision" targetRef="sendOrder">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${pifDecision == 'SUBMIT'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_return" name="Return" sourceRef="Gateway_decision" targetRef="returnOrder">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${pifDecision == 'RETURN'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_decisionUnknown" name="No decision" sourceRef="Gateway_decision" targetRef="verifyOrder"/>
+    <bpmn:sequenceFlow id="Flow_toSent" sourceRef="sendOrder" targetRef="Gateway_sent"/>
+    <bpmn:sequenceFlow id="Flow_sendTimedOut" sourceRef="Timer_sendTimeout" targetRef="resolveSendTimeout"/>
+    <bpmn:sequenceFlow id="Flow_toSendOpsDecision" sourceRef="resolveSendTimeout" targetRef="Gateway_sendOps"/>
+    <bpmn:sequenceFlow id="Flow_sendRetry" name="Retry" sourceRef="Gateway_sendOps" targetRef="sendOrder">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${pifOpsOutcome == 'RETRY'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_sendHandled" name="Handled manually" sourceRef="Gateway_sendOps" targetRef="markSent">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${pifOpsOutcome == 'MARK_HANDLED'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_sendCancelled" name="Cancel" sourceRef="Gateway_sendOps" targetRef="markCancelled">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${pifOpsOutcome == 'CANCEL'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_sendOpsUnknown" name="No decision" sourceRef="Gateway_sendOps" targetRef="resolveSendTimeout"/>
+    <bpmn:sequenceFlow id="Flow_toEndCancelled" sourceRef="markCancelled" targetRef="EndEvent_cancelled"/>
+    <bpmn:sequenceFlow id="Flow_sent" name="Sent" sourceRef="Gateway_sent" targetRef="markSent">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${pifSendOutcome == 'SENT'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_notSubmitted" name="Not submitted" sourceRef="Gateway_sent" targetRef="verifyOrder"/>
+    <bpmn:sequenceFlow id="Flow_toEndSent" sourceRef="markSent" targetRef="EndEvent_sent"/>
+    <bpmn:sequenceFlow id="Flow_toMarkReturned" sourceRef="returnOrder" targetRef="markReturned"/>
+    <bpmn:sequenceFlow id="Flow_returnTimedOut" sourceRef="Timer_returnTimeout" targetRef="resolveReturnTimeout"/>
+    <bpmn:sequenceFlow id="Flow_toReturnOpsDecision" sourceRef="resolveReturnTimeout" targetRef="Gateway_returnOps"/>
+    <bpmn:sequenceFlow id="Flow_returnRetry" name="Retry" sourceRef="Gateway_returnOps" targetRef="returnOrder">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${pifOpsOutcome == 'RETRY'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_returnHandled" name="Handled manually" sourceRef="Gateway_returnOps" targetRef="markReturned">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${pifOpsOutcome == 'MARK_HANDLED'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_returnCancelled" name="Cancel" sourceRef="Gateway_returnOps" targetRef="markCancelled">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${pifOpsOutcome == 'CANCEL'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_returnOpsUnknown" name="No decision" sourceRef="Gateway_returnOps" targetRef="resolveReturnTimeout"/>
+    <bpmn:sequenceFlow id="Flow_toCorrect" sourceRef="markReturned" targetRef="correctOrder"/>
+    <bpmn:sequenceFlow id="Flow_toResubmitted" sourceRef="correctOrder" targetRef="markResubmitted"/>
+    <bpmn:sequenceFlow id="Flow_backToVerify" sourceRef="markResubmitted" targetRef="verifyOrder"/>
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="Diagram_pif_order">
+    <bpmndi:BPMNPlane id="Plane_pif_order" bpmnElement="pif_order">
+      <bpmndi:BPMNShape id="StartEvent_received_di" bpmnElement="StartEvent_received">
+        <dc:Bounds x="100" y="202" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="verifyOrder_di" bpmnElement="verifyOrder">
+        <dc:Bounds x="200" y="180" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_decision_di" bpmnElement="Gateway_decision" isMarkerVisible="true">
+        <dc:Bounds x="360" y="195" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sendOrder_di" bpmnElement="sendOrder">
+        <dc:Bounds x="470" y="100" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_sent_di" bpmnElement="Gateway_sent" isMarkerVisible="true">
+        <dc:Bounds x="630" y="115" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="markSent_di" bpmnElement="markSent">
+        <dc:Bounds x="740" y="100" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_sent_di" bpmnElement="EndEvent_sent">
+        <dc:Bounds x="900" y="122" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="returnOrder_di" bpmnElement="returnOrder">
+        <dc:Bounds x="470" y="300" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="markReturned_di" bpmnElement="markReturned">
+        <dc:Bounds x="630" y="300" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Timer_sendTimeout_di" bpmnElement="Timer_sendTimeout">
+        <dc:Bounds x="532" y="162" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="resolveSendTimeout_di" bpmnElement="resolveSendTimeout">
+        <dc:Bounds x="600" y="200" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_sendOps_di" bpmnElement="Gateway_sendOps" isMarkerVisible="true">
+        <dc:Bounds x="740" y="215" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="markCancelled_di" bpmnElement="markCancelled">
+        <dc:Bounds x="860" y="300" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_cancelled_di" bpmnElement="EndEvent_cancelled">
+        <dc:Bounds x="1010" y="322" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="correctOrder_di" bpmnElement="correctOrder">
+        <dc:Bounds x="630" y="440" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="markResubmitted_di" bpmnElement="markResubmitted">
+        <dc:Bounds x="470" y="440" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Timer_returnTimeout_di" bpmnElement="Timer_returnTimeout">
+        <dc:Bounds x="477" y="362" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="resolveReturnTimeout_di" bpmnElement="resolveReturnTimeout">
+        <dc:Bounds x="470" y="580" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_returnOps_di" bpmnElement="Gateway_returnOps" isMarkerVisible="true">
+        <dc:Bounds x="640" y="595" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_returnTimedOut_di" bpmnElement="Flow_returnTimedOut">
+        <di:waypoint x="495" y="398"/><di:waypoint x="495" y="425"/><di:waypoint x="450" y="425"/>
+        <di:waypoint x="450" y="620"/><di:waypoint x="470" y="620"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_toReturnOpsDecision_di" bpmnElement="Flow_toReturnOpsDecision">
+        <di:waypoint x="570" y="620"/><di:waypoint x="640" y="620"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_returnRetry_di" bpmnElement="Flow_returnRetry">
+        <di:waypoint x="665" y="645"/><di:waypoint x="665" y="680"/><di:waypoint x="420" y="680"/>
+        <di:waypoint x="420" y="360"/><di:waypoint x="470" y="360"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_returnHandled_di" bpmnElement="Flow_returnHandled">
+        <di:waypoint x="690" y="620"/><di:waypoint x="750" y="620"/><di:waypoint x="750" y="340"/>
+        <di:waypoint x="730" y="340"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_returnCancelled_di" bpmnElement="Flow_returnCancelled">
+        <di:waypoint x="690" y="620"/><di:waypoint x="910" y="620"/><di:waypoint x="910" y="380"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_returnOpsUnknown_di" bpmnElement="Flow_returnOpsUnknown">
+        <di:waypoint x="665" y="595"/><di:waypoint x="665" y="560"/><di:waypoint x="520" y="560"/>
+        <di:waypoint x="520" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_toCorrect_di" bpmnElement="Flow_toCorrect">
+        <di:waypoint x="680" y="380"/><di:waypoint x="680" y="440"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_toResubmitted_di" bpmnElement="Flow_toResubmitted">
+        <di:waypoint x="630" y="480"/><di:waypoint x="570" y="480"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_backToVerify_di" bpmnElement="Flow_backToVerify">
+        <di:waypoint x="470" y="480"/><di:waypoint x="230" y="480"/><di:waypoint x="230" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_sendHandled_di" bpmnElement="Flow_sendHandled">
+        <di:waypoint x="790" y="240"/><di:waypoint x="810" y="240"/><di:waypoint x="810" y="180"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_sendCancelled_di" bpmnElement="Flow_sendCancelled">
+        <di:waypoint x="790" y="240"/><di:waypoint x="910" y="240"/><di:waypoint x="910" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_toEndCancelled_di" bpmnElement="Flow_toEndCancelled">
+        <di:waypoint x="960" y="340"/><di:waypoint x="1010" y="340"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_sendTimedOut_di" bpmnElement="Flow_sendTimedOut">
+        <di:waypoint x="550" y="198"/><di:waypoint x="550" y="240"/><di:waypoint x="600" y="240"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_toSendOpsDecision_di" bpmnElement="Flow_toSendOpsDecision">
+        <di:waypoint x="700" y="240"/><di:waypoint x="740" y="240"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_sendRetry_di" bpmnElement="Flow_sendRetry">
+        <di:waypoint x="765" y="215"/><di:waypoint x="765" y="195"/><di:waypoint x="500" y="195"/>
+        <di:waypoint x="500" y="180"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_sendOpsUnknown_di" bpmnElement="Flow_sendOpsUnknown">
+        <di:waypoint x="765" y="265"/><di:waypoint x="765" y="290"/><di:waypoint x="650" y="290"/>
+        <di:waypoint x="650" y="280"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_toVerify_di" bpmnElement="Flow_toVerify">
+        <di:waypoint x="136" y="220"/><di:waypoint x="200" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_toDecision_di" bpmnElement="Flow_toDecision">
+        <di:waypoint x="300" y="220"/><di:waypoint x="360" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_submit_di" bpmnElement="Flow_submit">
+        <di:waypoint x="385" y="195"/><di:waypoint x="385" y="140"/><di:waypoint x="470" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_return_di" bpmnElement="Flow_return">
+        <di:waypoint x="385" y="245"/><di:waypoint x="385" y="340"/><di:waypoint x="470" y="340"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_decisionUnknown_di" bpmnElement="Flow_decisionUnknown">
+        <di:waypoint x="410" y="220"/><di:waypoint x="440" y="220"/><di:waypoint x="440" y="420"/>
+        <di:waypoint x="250" y="420"/><di:waypoint x="250" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_toSent_di" bpmnElement="Flow_toSent">
+        <di:waypoint x="570" y="140"/><di:waypoint x="630" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_sent_di" bpmnElement="Flow_sent">
+        <di:waypoint x="680" y="140"/><di:waypoint x="740" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_notSubmitted_di" bpmnElement="Flow_notSubmitted">
+        <di:waypoint x="655" y="115"/><di:waypoint x="655" y="60"/><di:waypoint x="250" y="60"/>
+        <di:waypoint x="250" y="180"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_toEndSent_di" bpmnElement="Flow_toEndSent">
+        <di:waypoint x="840" y="140"/><di:waypoint x="900" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_toMarkReturned_di" bpmnElement="Flow_toMarkReturned">
+        <di:waypoint x="570" y="340"/><di:waypoint x="630" y="340"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

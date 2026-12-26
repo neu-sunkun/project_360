@@ -1,0 +1,6 @@
+# Do not copy Windows-installed dependencies into a Linux build image.
+# Vite 8 contains platform-specific native packages which must be installed
+# by npm inside the container.
+node_modules
+dist
+.npm-cache

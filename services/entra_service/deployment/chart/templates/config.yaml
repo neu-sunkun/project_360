@@ -1,0 +1,29 @@
+{{- if not (regexMatch "^((dev|uat|prod)_)?$" (toString .Values.rolePrefix)) }}{{ fail "rolePrefix must be empty, dev_, uat_ or prod_" }}{{ end }}
+{{- $app := .Values.application }}
+{{- $origin := required "application.publicBaseUrl is derived from the existing Workbench Deployment" $app.publicBaseUrl }}
+{{- if or (not (hasPrefix "https://" $origin)) (hasSuffix "/" $origin) }}
+{{- fail "EKS application.publicBaseUrl must be an HTTPS origin without a trailing slash" }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.configMapName }}
+data:
+  TZ: Asia/Singapore
+  ENTRA_GRAPH_TENANT_ID: {{ required "application.tenantId is required" $app.tenantId | quote }}
+  ENTRA_GRAPH_CLIENT_ID: {{ required "application.clientId is required" $app.clientId | quote }}
+  ENTRA_SYNC_JDBC_URL: {{ printf "jdbc:aws-wrapper:postgresql://%s:%v/%s?sslmode=verify-full&sslrootcert=/app/rds-global-bundle.pem" (required "database.host is required" .Values.database.host) .Values.database.port .Values.database.name | quote }}
+  ENTRA_SYNC_DB_USERNAME: {{ printf "%s%s" .Values.rolePrefix .Values.database.user | quote }}
+  ENTRA_SYNC_ENABLED: {{ .Values.sync.enabled | quote }}
+  ENTRA_SYNC_INTERVAL_SECONDS: {{ .Values.sync.intervalSeconds | quote }}
+  ENTRA_WEBHOOK_ENABLED: {{ .Values.webhooks.enabled | quote }}
+  ENTRA_WEBHOOK_URL: {{ .Values.webhooks.url | quote }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.configMapName }}-applications
+data:
+  applications.json: |
+    {{- $registration := dict "id" $app.id "tenantId" $app.tenantId "clientId" $app.clientId "clientSecretFile" "/run/secrets/entra-oauth/client.secret" "gatewayKeyFile" "/run/secrets/entra/workbench-gateway.key" "publicBaseUrl" $origin "scope" (required "application.scope is required" $app.scope) "secureCookie" true "idleMinutes" $app.idleMinutes "absoluteHours" $app.absoluteHours "directoryRead" true }}
+    {{ list $registration | toJson }}

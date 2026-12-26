@@ -1,0 +1,12 @@
+# Add to the current API overlays; do not omit existing domain/JWT/inbox configuration.
+services:
+  api:
+    env_file:
+      - path: ./.env.entra.local
+        required: true
+    volumes:
+      - type: bind
+        source: ${ENTRA_SERVICE_KEY_FILE_HOST:?Set the generated private identity channel file}
+        target: /run/secrets/entra-service.key
+        read_only: true
+        bind: { create_host_path: false }

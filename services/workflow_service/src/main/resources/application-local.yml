@@ -1,0 +1,16 @@
+spring:
+  jpa:
+    show-sql: false
+
+workflow:
+  cors:
+    allowed-origins: "${CORS_ORIGIN:http://localhost:5173}"
+
+logging:
+  level:
+    com.uobkh.workflowplatform: INFO
+    org.flowable: INFO
+
+
+user-directory:
+  provider: ${USER_DIRECTORY_PROVIDER:local}

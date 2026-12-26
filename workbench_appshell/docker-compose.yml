@@ -1,0 +1,95 @@
+name: workbench_appshell
+services:
+  # Client modules are independently built, integrity-checked remotes. The
+  # browser shell never needs a rebuild when one of these modules changes.
+  mfe-client360:
+    build: ./mfe-client360
+    ports:
+      - "5175:80"
+
+  mfe-inhousesystems:
+    build: ./mfe-inhousesystems
+    ports:
+      - "5176:80"
+
+  mfe-cdb:
+    build: ./mfe-cdb
+    ports:
+      - "127.0.0.1:5183:80"
+
+  mfe-mastersearch:
+    build: ./mfe-mastersearch
+    ports:
+      - "5177:80"
+
+  mfe-reporting:
+    build: ./mfe-reporting
+    ports:
+      - "5178:80"
+
+  # Temporary PIF order review (registry key pif-review); needs pif-service review endpoints.
+  mfe-pif-review:
+    build: ./mfe-pif-review
+    ports:
+      - "5183:80"
+
+  # One independent Cases artifact; dependencies/shared source are in frontend/. Build context is the repository root.
+  mfe-cases:
+    build:
+      context: .
+      dockerfile: mfe-cases/Dockerfile
+    ports:
+      - "5189:8080"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/manifest.json"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Read-only Entra directory / Access Rights, independently deployed in the shell.
+  mfe-admin:
+    build: ./mfe-admin
+    ports:
+      - "5180:80"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1/manifest.json"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Personal availability/cover is a separately built and released module.
+  mfe-delegation:
+    build:
+      context: .
+      dockerfile: mfe-delegation/Dockerfile
+    expose:
+      - "8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/manifest.json"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      target: local
+    environment:
+      # Docker service-to-service traffic must use the service DNS name;
+      # localhost would point back at the frontend container.
+      API_PROXY_TARGET: http://backend:4000
+    ports:
+      - "5173:5173"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:5173/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+networks:
+  default:
+    external: true
+    name: ${WORKBENCH_NETWORK:-workbench_appshell_default}

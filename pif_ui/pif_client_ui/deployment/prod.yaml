@@ -1,0 +1,32 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# Replace every <placeholder> before the first PROD release. Sizing starts from UAT; revisit it after the UAT load test.
+#
+# Internet-facing: clients open this page from an emailed link without logging in. Put a WAF web ACL with rate
+# limiting in front of it (the annotations below attach one to the ALB), keep both this page and the gateway on HTTPS,
+# and add https://<prod-pif-client-host> to the gateway's CORS origins for /api/public/pif/acceptance/*.
+replicas: 2
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { memory: 128Mi }
+
+env:
+  # The gateway's public HTTPS origin for the acceptance API, as the client's browser reaches it.
+  PIF_GATEWAY_ORIGIN: https://<prod-pif-gateway-public-host>
+
+# The intended exposure is a public (internet-facing) HTTPS load balancer. The annotations assume the AWS Load Balancer
+# Controller (ALB); replace them if another ingress controller is chosen.
+ingress:
+  enabled: true
+  className: <prod-ingress-class>
+  host: <prod-pif-client-host>
+  annotations:
+    alb.ingress.kubernetes.io/scheme: <prod-ingress-scheme>
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/certificate-arn: <prod-acm-certificate-arn>
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06
+    alb.ingress.kubernetes.io/wafv2-acl-arn: <prod-waf-web-acl-arn>
+    alb.ingress.kubernetes.io/healthcheck-path: /healthz
+  tls:
+    enabled: true
+    secretName: ""

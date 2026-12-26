@@ -1,0 +1,39 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `image.tag` and `database.host`.
+# Replace every <placeholder> before the first production release. Sizing starts from UAT; revisit it after the UAT load test.
+rolePrefix: prod_
+serviceAuth:
+  # Must match the gateway's serviceAuth.issuer in this environment.
+  issuer: workbench-eks-prod
+  gatewayUrl: "https://<prod-gateway-internal-host>"
+  peerUrl: "https://<prod-case-api-internal-host>"
+  transport: tls
+workflowCases:
+  rbacUrl: "https://<prod-gateway-internal-host>"
+  # Amazon MQ (RabbitMQ) private AMQPS endpoint; the same broker serves email and live workflow changes.
+  brokerHost: "<prod-amazon-mq-host>"
+  brokerPort: 5671
+  brokerTls: true
+rabbitmq:
+  host: "<prod-amazon-mq-host>"
+  port: 5671
+  tls: true
+env:
+  CORS_ORIGIN: "https://<prod-workbench-host>"
+  CASE_API_URL: "https://<prod-case-api-internal-host>"
+  NOTIFICATION_SERVICE_URL: "https://<prod-notification-internal-host>"
+  # The prod Workbench Entra registration (public identifiers, not secrets).
+  DELEGATION_ENTRA_TENANT_ID: "<prod-entra-tenant-id>"
+  DELEGATION_ENTRA_AUDIENCE: "<prod-workbench-client-id>"
+  DELEGATION_ENTRA_V1_AUDIENCE: "api://<prod-workbench-client-id>"
+  DELEGATION_ENTRA_SCOPE: "api://<prod-workbench-client-id>/UOBKH_SG_PROJECT360_Access"
+  DELEGATION_ENTRA_ALLOWED_CLIENT_IDS: "<prod-workbench-client-id>"
+  # 2.0 once the registration's accessTokenAcceptedVersion is 2; otherwise "1.0,2.0".
+  DELEGATION_ENTRA_TOKEN_VERSIONS: "2.0"
+  USER_DIRECTORY_ENTRA_TENANT_ID: "<prod-entra-tenant-id>"
+  USER_DIRECTORY_ENTRA_CLIENT_ID: "<prod-workbench-client-id>"
+replicas: 2
+resources:
+  requests: { cpu: 750m, memory: 2Gi }
+  limits: { memory: 2Gi }
+serviceAccount:
+  roleArn: "<prod-workflow-service-role-arn>"

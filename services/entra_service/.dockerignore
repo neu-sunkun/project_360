@@ -1,0 +1,6 @@
+*
+!target/
+!target/entra-service-1.0.0.jar
+!database/
+!database/*.sql
+!Dockerfile

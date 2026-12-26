@@ -1,0 +1,39 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for centralised_address as <prefix>centralised_address_role.",
+  "release": "client360-service",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "database": {
+    "endpointOnly": true
+  },
+  "images": [
+    {
+      "repository": "client360-service",
+      "context": ".",
+      "dockerfile": "deployment/docker/client360.Dockerfile",
+      "inputs": [
+        "pom.xml",
+        "src/main",
+        "deployment/docker/client360.Dockerfile",
+        "deployment/dev-deploy.json"
+      ],
+      "tagValue": "image.tag"
+    }
+  ],
+  "smoke": {
+    "service": "client360-service",
+    "port": 8080,
+    "path": "/ready"
+  },
+  "secrets": [
+    {
+      "name": "client360-service-feature-signing",
+      "requiredKeys": [
+        "signing.jwk"
+      ]
+    }
+  ],
+  "featureTrust": {
+    "configMapName": "workbench-feature-trust"
+  }
+}

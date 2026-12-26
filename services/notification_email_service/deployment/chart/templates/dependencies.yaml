@@ -1,0 +1,259 @@
+{{- /*
+Dev-only dependencies. Postgres is not here: the service uses a database on the shared dev RDS instance, which
+dev-deploy-script creates on first deploy. With persistence enabled, RabbitMQ and Mailpit keep their data on a
+PersistentVolumeClaim (kept when the release is uninstalled); with it disabled they use an emptyDir and lose data
+on every restart. Images come from ECR, where the deploy script mirrors them.
+
+Broker users come from two places, both reloaded on every broker start: the base definitions.json in
+credentialsSecret (admin and the email producers, written by dev-deploy-script), and rabbitmq.extraUsers, whose
+passwords stay in the Secret the consuming service already reads. An init container hashes each extra password
+and writes one definitions file per user next to the base file; RabbitMQ loads every .json file in that directory.
+*/ -}}
+{{- $secret := .Values.credentialsSecret }}
+{{- range .Values.rabbitmq.extraUsers }}
+{{- if not (regexMatch "^[a-z0-9][a-z0-9-]{0,62}$" (.name | default "")) }}
+{{- fail "rabbitmq.extraUsers[].name must be a lowercase broker user name" }}
+{{- end }}
+{{- if not (regexMatch "^[a-z0-9][a-z0-9.-]{0,252}$" (.secretName | default "")) }}
+{{- fail (printf "rabbitmq.extraUsers %s: secretName must name an existing Secret" .name) }}
+{{- end }}
+{{- if not (regexMatch "^[-._a-zA-Z0-9]+$" (.passwordKey | default "")) }}
+{{- fail (printf "rabbitmq.extraUsers %s: passwordKey must be a Secret key" .name) }}
+{{- end }}
+{{- if or (not .configure) (not .write) (not .read) }}
+{{- fail (printf "rabbitmq.extraUsers %s: configure, write and read patterns are required (\"^$\" grants nothing)" .name) }}
+{{- end }}
+{{- end }}
+{{- with .Values.rabbitmq }}
+{{- if .persistence.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: notification-rabbitmq
+  labels: {{- include "dev.labels" $ | nindent 4 }}
+  annotations: { helm.sh/resource-policy: keep }
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- with .persistence.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources: { requests: { storage: {{ .persistence.size }} } }
+---
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notification-rabbitmq-config
+  labels: {{- include "dev.labels" $ | nindent 4 }}
+data:
+  # Loading definitions at boot creates the per-service users and stops RabbitMQ creating "guest". The path is a
+  # directory: the base file plus one file per extra user, assembled by the init container below.
+  20-definitions.conf: |
+    load_definitions = /etc/rabbitmq/definitions
+  # Never prints or stores a password: only its salted hash (rabbit_password_hashing_sha256) reaches the
+  # definitions directory. A missing or malformed extra password skips that user, so the broker still starts for
+  # every other service; the warning names the user only.
+  assemble-definitions.sh: |
+    set -eu
+    out=/etc/rabbitmq/definitions
+    base=/etc/rabbitmq/base-definitions/definitions.json
+    cp "$base" "$out/00-base.json"
+    add_user() {  # $1 user, $2 password file, $3 definitions template
+      if grep -Eq "\"name\"[[:space:]]*:[[:space:]]*\"$1\"" "$base"; then
+        echo "broker user $1: defined by the base definitions, left as is"; return 0
+      fi
+      if [ ! -s "$2" ]; then
+        echo "WARNING: broker user $1 not created: its password Secret key is missing" >&2; return 0
+      fi
+      # Same trimming as the services' file readers (Java String.trim).
+      pw=$(sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' "$2")
+      if [ -z "$pw" ] || [ "$(printf '%s' "$pw" | wc -l)" -ne 0 ]; then
+        echo "WARNING: broker user $1 not created: its password must be one non-blank line" >&2; return 0
+      fi
+      salt=$(head -c 4 /dev/urandom | xxd -p)
+      digest=$({ printf '%s' "$salt" | xxd -r -p; printf '%s' "$pw"; } | sha256sum | cut -c1-64)
+      hash=$(printf '%s%s' "$salt" "$digest" | xxd -r -p | base64 | tr -d '\n')
+      sed "s|@PASSWORD_HASH@|$hash|" "$3" >"$out/10-$1.json"
+      echo "broker user $1: added from Secret"
+    }
+    {{- range .extraUsers }}
+    add_user {{ .name }} /etc/rabbitmq/extra-users/{{ .name }}/password /etc/rabbitmq/config/user-{{ .name }}.json
+    {{- end }}
+  {{- range .extraUsers }}
+  {{- $user := dict "name" .name "password_hash" "@PASSWORD_HASH@" "hashing_algorithm" "rabbit_password_hashing_sha256" "tags" (.tags | default list) }}
+  {{- $grant := dict "user" .name "vhost" (.vhost | default "/") "configure" .configure "write" .write "read" .read }}
+  user-{{ .name }}.json: |
+    {{- dict "vhosts" (list (dict "name" (.vhost | default "/"))) "users" (list $user) "permissions" (list $grant) | toJson | nindent 4 }}
+  {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-rabbitmq
+  labels:
+    {{- include "dev.labels" $ | nindent 4 }}
+    app.kubernetes.io/name: notification-rabbitmq
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app.kubernetes.io/name: notification-rabbitmq }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: notification-rabbitmq }
+      annotations:
+        # Definitions load only at boot, so a changed user list restarts the broker.
+        checksum/extra-users: {{ toJson .extraUsers | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      # A fixed hostname keeps RabbitMQ's node name, and so its data directory, stable across restarts.
+      hostname: notification-rabbitmq
+      securityContext: { runAsNonRoot: true, runAsUser: 100, runAsGroup: 101, fsGroup: 101 }
+      initContainers:
+        - name: definitions
+          image: {{ include "dev.image" (dict "root" $ "image" .image) }}
+          command: ["sh", "/etc/rabbitmq/config/assemble-definitions.sh"]
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { memory: 64Mi }
+          securityContext:
+            {{- include "dev.containerSecurity" $ | nindent 12 }}
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - { name: config, mountPath: /etc/rabbitmq/config, readOnly: true }
+            - { name: base-definitions, mountPath: /etc/rabbitmq/base-definitions, readOnly: true }
+            - { name: definitions, mountPath: /etc/rabbitmq/definitions }
+            {{- range .extraUsers }}
+            - { name: user-{{ .name }}, mountPath: /etc/rabbitmq/extra-users/{{ .name }}, readOnly: true }
+            {{- end }}
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: rabbitmq
+          image: {{ include "dev.image" (dict "root" $ "image" .image) }}
+          ports:
+            - { name: amqp, containerPort: 5672 }
+            - { name: management, containerPort: 15672 }
+          readinessProbe:
+            exec: { command: ["rabbitmq-diagnostics", "-q", "check_port_connectivity"] }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 10
+          resources: {{- toYaml .resources | nindent 12 }}
+          securityContext: {{- include "dev.containerSecurity" $ | nindent 12 }}
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/rabbitmq }
+            - { name: config, mountPath: /etc/rabbitmq/conf.d/20-definitions.conf, subPath: 20-definitions.conf }
+            - { name: definitions, mountPath: /etc/rabbitmq/definitions, readOnly: true }
+      volumes:
+        - name: data
+          {{- if .persistence.enabled }}
+          persistentVolumeClaim: { claimName: notification-rabbitmq }
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        - { name: config, configMap: { name: notification-rabbitmq-config } }
+        # Holds salted password hashes only, like the base Secret; rebuilt on every start.
+        - name: definitions
+          emptyDir: { sizeLimit: 1Mi }
+        - name: base-definitions
+          secret:
+            secretName: {{ $secret }}
+            items: [{ key: definitions.json, path: definitions.json }]
+            defaultMode: 0440
+        {{- range .extraUsers }}
+        # Optional: if this Secret or key is absent the user is skipped and the broker still starts.
+        - name: user-{{ .name }}
+          secret:
+            secretName: {{ .secretName }}
+            items: [{ key: {{ .passwordKey | quote }}, path: password }]
+            defaultMode: 0440
+            optional: true
+        {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-rabbitmq
+  labels: {{- include "dev.labels" $ | nindent 4 }}
+spec:
+  selector: { app.kubernetes.io/name: notification-rabbitmq }
+  ports:
+    - { name: amqp, port: 5672, targetPort: amqp }
+    - { name: management, port: 15672, targetPort: management }
+{{- end }}
+---
+{{- with .Values.mailpit }}
+{{- if .persistence.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: notification-mailpit
+  labels: {{- include "dev.labels" $ | nindent 4 }}
+  annotations: { helm.sh/resource-policy: keep }
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- with .persistence.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources: { requests: { storage: {{ .persistence.size }} } }
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-mailpit
+  labels:
+    {{- include "dev.labels" $ | nindent 4 }}
+    app.kubernetes.io/name: notification-mailpit
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app.kubernetes.io/name: notification-mailpit }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: notification-mailpit }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000 }
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: mailpit
+          image: {{ include "dev.image" (dict "root" $ "image" .image) }}
+          # Every email the service sends in dev lands here; nothing leaves the cluster.
+          {{- if .persistence.enabled }}
+          env:
+            - { name: MP_DATABASE, value: /data/mailpit.db }
+          {{- end }}
+          ports:
+            - { name: smtp, containerPort: 1025 }
+            - { name: ui, containerPort: 8025 }
+          readinessProbe:
+            tcpSocket: { port: smtp }
+            periodSeconds: 5
+          resources: {{- toYaml .resources | nindent 12 }}
+          securityContext:
+            {{- include "dev.containerSecurity" $ | nindent 12 }}
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            {{- if .persistence.enabled }}
+            - { name: data, mountPath: /data }
+            {{- end }}
+      volumes:
+        - { name: tmp, emptyDir: {} }
+        {{- if .persistence.enabled }}
+        - { name: data, persistentVolumeClaim: { claimName: notification-mailpit } }
+        {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-mailpit
+  labels: {{- include "dev.labels" $ | nindent 4 }}
+spec:
+  selector: { app.kubernetes.io/name: notification-mailpit }
+  ports:
+    - { name: smtp, port: 1025, targetPort: smtp }
+    - { name: ui, port: 8025, targetPort: ui }
+{{- end }}

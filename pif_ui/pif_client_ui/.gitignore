@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.npm-cache/
+*.local
+
+# Local agent tooling and personal runtime material (never commit)
+.codex/
+.claude/
+
+playwright-report/
+test-results/
+.local/

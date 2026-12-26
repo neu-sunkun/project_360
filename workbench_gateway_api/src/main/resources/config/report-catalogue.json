@@ -1,0 +1,161 @@
+[
+  {
+    "key": "trade-activity",
+    "label": "Trade Activity",
+    "description": "Executed trades across all desks, filterable by client, instrument, side, and date.",
+    "roles": [
+      "*"
+    ],
+    "defaultSort": {
+      "field": "tradeDate",
+      "dir": "desc"
+    },
+    "columns": [
+      {
+        "key": "tradeId",
+        "label": "Trade ID",
+        "type": "string",
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "clientName",
+        "label": "Client Name",
+        "type": "string",
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "instrument",
+        "label": "Instrument",
+        "type": "string",
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "side",
+        "label": "Side",
+        "type": "enum",
+        "options": [
+          "BUY",
+          "SELL"
+        ],
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "quantity",
+        "label": "Quantity",
+        "type": "number",
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "price",
+        "label": "Price",
+        "type": "number",
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "tradeDate",
+        "label": "Trade Date",
+        "type": "date",
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "type": "enum",
+        "options": [
+          "SETTLED",
+          "PENDING",
+          "FAILED"
+        ],
+        "filterable": true,
+        "sortable": true
+      }
+    ]
+  },
+  {
+    "key": "client-accounts-summary",
+    "label": "Client Accounts Summary",
+    "description": "Account balances and risk ratings across the book.",
+    "roles": [
+      "*"
+    ],
+    "defaultSort": {
+      "field": "clientName",
+      "dir": "asc"
+    },
+    "columns": [
+      {
+        "key": "accountId",
+        "label": "Account ID",
+        "type": "string",
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "clientName",
+        "label": "Client Name",
+        "type": "string",
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "accountType",
+        "label": "Account Type",
+        "type": "enum",
+        "options": [
+          "Individual",
+          "Joint",
+          "Corporate",
+          "Trust"
+        ],
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "balance",
+        "label": "Balance",
+        "type": "number",
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "currency",
+        "label": "Currency",
+        "type": "enum",
+        "options": [
+          "USD",
+          "SGD",
+          "HKD",
+          "EUR"
+        ],
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "openedDate",
+        "label": "Opened Date",
+        "type": "date",
+        "filterable": true,
+        "sortable": true
+      },
+      {
+        "key": "riskRating",
+        "label": "Risk Rating",
+        "type": "enum",
+        "options": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "filterable": true,
+        "sortable": true
+      }
+    ]
+  }
+]

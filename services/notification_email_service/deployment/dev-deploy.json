@@ -1,0 +1,46 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for notification_email as <prefix>notification_email_role.",
+  "release": "notification",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "images": [
+    {
+      "repository": "notification",
+      "context": ".",
+      "tagValue": "notification.image.tag",
+      "requires": [
+        "java21",
+        "maven"
+      ],
+      "build": "mvn -B -ntp verify"
+    }
+  ],
+  "mirrors": [
+    {
+      "source": "docker.io/library/rabbitmq:4.1-management-alpine",
+      "repository": "mirror/rabbitmq",
+      "tag": "4.1-management-alpine"
+    },
+    {
+      "source": "docker.io/axllent/mailpit:v1.27",
+      "repository": "mirror/mailpit",
+      "tag": "v1.27"
+    }
+  ],
+  "secrets": [
+    {
+      "name": "notification-dev-credentials",
+      "requiredKeys": [
+        "RABBITMQ_NOTIFICATION_PASSWORD"
+      ]
+    }
+  ],
+  "database": {
+    "endpointOnly": true
+  },
+  "smoke": {
+    "service": "notification",
+    "port": 8082,
+    "path": "/actuator/health/readiness"
+  }
+}

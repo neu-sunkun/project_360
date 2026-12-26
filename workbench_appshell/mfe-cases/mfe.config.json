@@ -1,0 +1,11 @@
+{
+  "name": "mfe-cases",
+  "moduleKey": "cases",
+  "basePath": "/workflow/cases",
+  "contractVersion": 1,
+  "apiPrefixes": [
+    "/services/workflow-platform/api/v1",
+    "/services/workflow-platform-cases/api/v1",
+    "/services/workflow-platform-notifications/api/v1"
+  ]
+}

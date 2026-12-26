@@ -1,0 +1,83 @@
+{{- $values := .Values }}
+{{- if $values.scheduler.enabled }}
+{{- $origin := required "scheduler.gatewayOrigin is required" $values.scheduler.gatewayOrigin }}
+{{- if not (regexMatch "^https://[a-zA-Z0-9.-]+(:[0-9]+)?/?$" $origin) }}
+{{- fail "scheduler.gatewayOrigin must be a configured HTTPS origin" }}
+{{- end }}
+{{- range $job, $settings := $values.schedules }}
+{{- if not (has $job (list "gold" "rws" "cdb" "pdpa")) }}
+{{- fail (printf "Unknown processing schedule %s" $job) }}
+{{- end }}
+{{- if $settings.schedule }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: workbench-schedule-{{ $job }}
+automountServiceAccountToken: false
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ index (dict "gold" "gold-daily-refresh" "rws" "inhousesystems-daily-processing" "cdb" "cdb-daily-processing" "pdpa" "pdpa-daily-processing") $job }}
+spec:
+  schedule: {{ $settings.schedule | quote }}
+  timeZone: Asia/Singapore
+  suspend: {{ ne (toString $settings.suspend) "false" }}
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 900
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 3
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: Never
+          serviceAccountName: workbench-schedule-{{ $job }}
+          automountServiceAccountToken: false
+          securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000}
+          {{- include "pod.scheduling" $values | trim | nindent 10 }}
+          {{- with $values.imagePullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          containers:
+            - name: schedule
+              image: {{ printf "%s/%s:%s" (required "registry is required" $values.registry) $values.image.repository (required "image.tag is required" $values.image.tag) | quote }}
+              securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+              resources:
+                requests: {cpu: 25m, memory: 32Mi}
+                limits: {cpu: 200m, memory: 96Mi}
+              env:
+                - {name: PROCESSING_JOB, value: {{ $job | quote }}}
+                - {name: GATEWAY_ORIGIN, value: {{ $origin | quote }}}
+                - name: SCHEDULE_EXECUTION_ID
+                  valueFrom: {fieldRef: {fieldPath: "metadata.labels['batch.kubernetes.io/job-name']"}}
+                {{- if $values.scheduler.gatewayCaConfigMap }}
+                - {name: NODE_EXTRA_CA_CERTS, value: /etc/scheduler-ca/ca.crt}
+                {{- end }}
+              volumeMounts:
+                - {name: scheduler-identity, mountPath: /run/secrets/scheduler, readOnly: true}
+                {{- if $values.scheduler.gatewayCaConfigMap }}
+                - {name: scheduler-ca, mountPath: /etc/scheduler-ca, readOnly: true}
+                {{- end }}
+          volumes:
+            - name: scheduler-identity
+              projected:
+                defaultMode: 0440
+                sources:
+                  - serviceAccountToken:
+                      path: token
+                      audience: {{ $values.scheduler.workloadAudience | quote }}
+                      expirationSeconds: 600
+            {{- if $values.scheduler.gatewayCaConfigMap }}
+            - name: scheduler-ca
+              configMap:
+                name: {{ $values.scheduler.gatewayCaConfigMap | quote }}
+                items: [{key: ca.crt, path: ca.crt}]
+            {{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

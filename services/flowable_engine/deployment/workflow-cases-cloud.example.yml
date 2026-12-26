@@ -1,0 +1,17 @@
+# Merge into EACH owned chart only after provisioning the private gateway lookup,
+# broker users/topology and shared Case service key. Contains no live values.
+workflowCases:
+  enabled: true
+  rbacUrl: ""
+  brokerHost: ""
+  brokerPort: 5671
+  brokerTls: true
+  brokerVirtualHost: /
+  credentialsSecret: workflow-cases-credentials
+  # Workflow Service uses WORKFLOW_RABBIT_PASSWORD; Case API uses CASE_EVENTS_RABBIT_PASSWORD.
+  passwordKey: WORKFLOW_RABBIT_PASSWORD
+  # Same Secret in both services. Empty/omitted preserves the older combined Secret.
+  caseSecretName: workflow-cases-credentials
+  caseKey: case-api.key
+  # Case API only; existing gateway/workflow trusted lookup key Secret.
+  gatewaySecretName: ""

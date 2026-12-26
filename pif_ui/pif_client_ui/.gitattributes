@@ -1,0 +1,2 @@
+nginx/start.sh text eol=lf
+deployment/build.sh text eol=lf

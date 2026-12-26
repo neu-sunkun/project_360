@@ -1,0 +1,80 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `api.image.tag` and
+# `database.host`.
+# Replace every <placeholder> before the first UAT release.
+# Open: the chart still runs its own Redis; using ElastiCache needs a chart change.
+rolePrefix: uat_
+
+# The shell's HTTPS origin: also the Entra redirect origin.
+# TEMPORARY: not a confirmed address, and must equal shared-entra's application.publicBaseUrl. Sign-in needs the real UAT
+# portal origin in both, in the shell's publicUrl, and as a redirect URI in the Entra registration.
+publicUrl: https://360portal-uat.aws002nonprod.uobkh.com
+
+# The portal modules in this environment's workbench-api image (Helm ignores this block). The pipeline passes no build
+# arguments, so workbench_gateway_api/Dockerfile defaults to this list: change it there too, and rebuild.
+# The list must equal the modules workbench_appshell deploys here (its chart's mfes).
+imageBuild:
+  MFE_KEYS: access,cases,cdb,client-360,delegation,inhouse-systems,master-search,pif-review
+
+# One RDS instance per database: the pipeline sets database.host to the Shared Entra (entra_access) instance.
+
+# The Services below serve plain HTTP inside the cluster; Istio must encrypt it (strict mTLS), hence serviceAuth.transport: mesh.
+entraService:
+  url: http://shared-entra:8095
+  credentialsSecret: uobkh-uat-shared-entra-credentials
+
+featureServices:
+  signingSecretName: uobkh-uat-workbench-api-feature-signing
+  trustConfigMapName: uobkh-uat-workbench-feature-trust
+
+serviceAuth:
+  # Every service's serviceAuth.issuer in this environment must match.
+  issuer: workbench-eks-uat
+  transport: mesh
+  # Verify against the uat cluster's Kubernetes API token audience.
+  kubernetesAudience: "https://kubernetes.default.svc"
+  # The accounts these pods run as in UAT: the gateway's own (shared with shared-entra, whose IAM role it uses), and the
+  # Kubernetes identities that Workflow and Case API present to the token exchange.
+  serviceAccountName: uobkh-sg-uat-360portal-entra-access-app
+  workflowServiceAccount: uobkh-sg-uat-360portal-workflow-app
+  caseApiServiceAccount: uobkh-sg-uat-360portal-case-api-app
+  clients:
+    # pif-service: creates its configured external case type and delegates only its configured review task.
+    system:serviceaccount:uobkh-sg-uat-360portal:uobkh-sg-uat-360portal-pif-app:
+      service: pif-service
+      grants:
+        case-api: [case.create.service]
+        entra: [directory.lookup.service]
+        mastersearch: [pif.directory.service]
+        notification: [notification.templates.read, notification.recipient-groups.read]
+        workflow-service: [workflow.task.complete.service]
+
+# The uat Workbench Entra registration (public identifiers, not secrets).
+entra:
+  tenantId: 7eadc1e1-1a4d-4f70-9305-931a048687ff
+  clientId: 2049b968-1864-4ad1-a385-38eb417098d5
+  apiScope: api://2049b968-1864-4ad1-a385-38eb417098d5/UOBKH_SG_PROJECT360_Access
+  # The same registration as dev, which issues v1 access tokens. "2.0" once its accessTokenAcceptedVersion is 2.
+  tokenVersions: "1.0,2.0"
+
+uam:
+  issuer: workbench-eks-uat
+
+api:
+  # One active replica until the pod-local PIF store and export files move to shared storage.
+  replicas: 1
+  env:
+    MS_WORKFLOW_PLATFORM_BASE_URL: http://workflow-service:8080
+    MS_WORKFLOW_PLATFORM_CASES_BASE_URL: http://case-api:8081
+    MS_WORKFLOW_PLATFORM_NOTIFICATIONS_BASE_URL: http://notification:8082
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits: { memory: 1Gi }
+# EKS Pod Identity: serviceAuth.serviceAccountName above is associated with the uobkh-sg-uat-360portal-entra-access-eks-app role.
+serviceAccount:
+  podIdentity: true
+
+# Login sessions in the UAT ElastiCache (encrypts in transit) instead of an in-cluster Redis pod. shared-entra uses
+# database 2 of the same cache; the gateway uses database 0. workbench-api-redis REDIS_PASSWORD is its auth token.
+redis:
+  host: master.uobkh-sg-uat-360portal-elasticache.l7pvbp.apse1.cache.amazonaws.com
+  tls: true

@@ -1,0 +1,4684 @@
+{
+  "individual": [
+    {
+      "key": "account_profile",
+      "table": "individual.account_profile",
+      "label": "Account profile",
+      "primaryKey": "account_id",
+      "parent": "account_id",
+      "root": true,
+      "person": false,
+      "identity": true,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "is_high_aml_risk",
+          "label": "AML/CFT high-risk flag",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_high_tax_aml_risk",
+          "label": "Tax high-risk flag",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_delinquent",
+          "label": "Delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_bankrupt",
+          "label": "Bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_delinquent",
+          "label": "Ex delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_bankrupt",
+          "label": "Ex bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_young_investor",
+          "label": "Young investor",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "account_number",
+        "id_number"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "risk_assessment",
+      "table": "individual.risk_assessment",
+      "label": "Risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "tax_risk_assessment",
+      "table": "individual.tax_risk_assessment",
+      "label": "Tax risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    }
+  ],
+  "joint": [
+    {
+      "key": "account_profile",
+      "table": "joint.account_profile",
+      "label": "Account profile",
+      "primaryKey": "account_id",
+      "parent": "account_id",
+      "root": true,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "is_high_aml_risk",
+          "label": "AML/CFT high-risk flag",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_high_tax_aml_risk",
+          "label": "Tax high-risk flag",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_young_investor",
+          "label": "Young investor",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "account_number"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "holder",
+      "table": "joint.holder",
+      "label": "Holder",
+      "primaryKey": "holder_id",
+      "parent": "account_id",
+      "root": false,
+      "person": true,
+      "identity": true,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "holder_sequence",
+          "label": "Holder sequence",
+          "type": "int4",
+          "required": true,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_delinquent",
+          "label": "Delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_bankrupt",
+          "label": "Bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_delinquent",
+          "label": "Ex delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_bankrupt",
+          "label": "Ex bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "gold_customer_id",
+        "account_number",
+        "id_number",
+        "holder_sequence"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "access_grant",
+      "table": "joint.access_grant",
+      "label": "Access grant",
+      "primaryKey": "access_grant_id",
+      "parent": "holder_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "holder_id",
+          "label": "Holder",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "joint",
+            "table": "holder",
+            "key": "holder_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "access_type_id",
+          "label": "Access type id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "access_type",
+            "key": "access_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "gold_contact_field",
+          "label": "Gold contact field",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "source_access_text",
+          "label": "Source access text",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_login_enabled",
+          "label": "Login enabled",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_primary",
+          "label": "Primary",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_from",
+          "label": "Valid from",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_to",
+          "label": "Valid to",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "holder_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "account_risk_assessment",
+      "table": "joint.account_risk_assessment",
+      "label": "Account risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "account_tax_risk_assessment",
+      "table": "joint.account_tax_risk_assessment",
+      "label": "Account tax risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "holder_risk_assessment",
+      "table": "joint.holder_risk_assessment",
+      "label": "Holder risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "holder_id",
+          "label": "Holder",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "joint",
+            "table": "holder",
+            "key": "holder_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "holder_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "holder_tax_risk_assessment",
+      "table": "joint.holder_tax_risk_assessment",
+      "label": "Holder tax risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "holder_id",
+          "label": "Holder",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "joint",
+            "table": "holder",
+            "key": "holder_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "holder_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    }
+  ],
+  "corporate": [
+    {
+      "key": "account_profile",
+      "table": "corporate.account_profile",
+      "label": "Account profile",
+      "primaryKey": "account_id",
+      "parent": "account_id",
+      "root": true,
+      "person": false,
+      "identity": true,
+      "static": true,
+      "staticGroups": [
+        "incorporation_country_code",
+        "registered_address"
+      ],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "is_high_aml_risk",
+          "label": "AML/CFT high-risk flag",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_high_tax_aml_risk",
+          "label": "Tax high-risk flag",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_delinquent",
+          "label": "Delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_bankrupt",
+          "label": "Bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_delinquent",
+          "label": "Ex delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_bankrupt",
+          "label": "Ex bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_beneficial_owner_not_declared",
+          "label": "Beneficial owner not declared",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "poa_expiry_date",
+          "label": "Poa expiry date",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "incorporation_country_code",
+          "label": "Incorporation country code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "incorporation_country_code",
+          "choices": []
+        },
+        {
+          "name": "registered_address_line_1",
+          "label": "Registered address line 1",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "registered_address",
+          "choices": []
+        },
+        {
+          "name": "registered_address_line_2",
+          "label": "Registered address line 2",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "registered_address",
+          "choices": []
+        },
+        {
+          "name": "registered_address_line_3",
+          "label": "Registered address line 3",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "registered_address",
+          "choices": []
+        },
+        {
+          "name": "registered_address_line_4",
+          "label": "Registered address line 4",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "registered_address",
+          "choices": []
+        },
+        {
+          "name": "registered_postal_code",
+          "label": "Registered postal code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "registered_address",
+          "choices": []
+        },
+        {
+          "name": "registered_state",
+          "label": "Registered state",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "registered_address",
+          "choices": []
+        },
+        {
+          "name": "registered_country",
+          "label": "Registered country",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "registered_address",
+          "choices": []
+        },
+        {
+          "name": "registered_address_type_code",
+          "label": "Registered address type code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "registered_address",
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "account_number",
+        "id_number"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "corporate_person",
+      "table": "corporate.corporate_person",
+      "label": "Corporate person",
+      "primaryKey": "corporate_person_id",
+      "parent": "account_id",
+      "root": false,
+      "person": true,
+      "identity": true,
+      "static": true,
+      "staticGroups": [
+        "address",
+        "contact_number",
+        "country_of_birth_code",
+        "country_of_residence_code",
+        "date_of_birth",
+        "date_of_incorporation",
+        "email_address",
+        "full_name",
+        "gender_code",
+        "id_expiry_date",
+        "id_number",
+        "incorporation_country_code",
+        "nationality",
+        "telephone_country_code"
+      ],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "full_name",
+          "label": "Full name",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "full_name",
+          "choices": []
+        },
+        {
+          "name": "contact_number",
+          "label": "Contact number",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "contact_number",
+          "choices": []
+        },
+        {
+          "name": "date_of_birth",
+          "label": "Date of birth",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "date_of_birth",
+          "choices": []
+        },
+        {
+          "name": "email_address",
+          "label": "Email address",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "email_address",
+          "choices": []
+        },
+        {
+          "name": "nationality",
+          "label": "Nationality",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "nationality",
+          "choices": []
+        },
+        {
+          "name": "is_delinquent",
+          "label": "Delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_bankrupt",
+          "label": "Bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_delinquent",
+          "label": "Ex delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_bankrupt",
+          "label": "Ex bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "address_line_1",
+          "label": "Address line 1",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_2",
+          "label": "Address line 2",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_3",
+          "label": "Address line 3",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_4",
+          "label": "Address line 4",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_postal_code",
+          "label": "Address postal code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_state",
+          "label": "Address state",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_country",
+          "label": "Address country",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "gender_code",
+          "label": "Gender code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "gender_code",
+          "choices": []
+        },
+        {
+          "name": "country_of_birth_code",
+          "label": "Country of birth code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "country_of_birth_code",
+          "choices": []
+        },
+        {
+          "name": "country_of_residence_code",
+          "label": "Country of residence code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "country_of_residence_code",
+          "choices": []
+        },
+        {
+          "name": "telephone_country_code",
+          "label": "Telephone country code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "telephone_country_code",
+          "choices": []
+        },
+        {
+          "name": "id_expiry_date",
+          "label": "Id expiry date",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "id_expiry_date",
+          "choices": []
+        },
+        {
+          "name": "id_expiry_status_code",
+          "label": "Id expiry status code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "id_expiry_date",
+          "choices": []
+        },
+        {
+          "name": "address_type_code",
+          "label": "Address type code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "subject_kind_code",
+          "label": "Subject kind code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "date_of_incorporation",
+          "label": "Date of incorporation",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "date_of_incorporation",
+          "choices": []
+        },
+        {
+          "name": "incorporation_country_code",
+          "label": "Incorporation country code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "incorporation_country_code",
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "account_number",
+        "id_number",
+        "id_number_source"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "access_grant",
+      "table": "corporate.access_grant",
+      "label": "Access grant",
+      "primaryKey": "access_grant_id",
+      "parent": "corporate_person_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "corporate_person_id",
+          "label": "Corporate person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "corporate",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "access_type_id",
+          "label": "Access type id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "access_type",
+            "key": "access_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "contact_field",
+          "label": "Contact field",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "source_access_text",
+          "label": "Source access text",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_login_enabled",
+          "label": "Login enabled",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_primary",
+          "label": "Primary",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_from",
+          "label": "Valid from",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_to",
+          "label": "Valid to",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "corporate_person_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "account_former_name",
+      "table": "corporate.account_former_name",
+      "label": "Account former name",
+      "primaryKey": "former_name_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": true,
+      "sourcePublication": true,
+      "fields": [
+        {
+          "name": "former_name",
+          "label": "Former name",
+          "type": "text",
+          "required": true,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "name_sequence",
+          "label": "Name sequence",
+          "type": "int4",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "former_name",
+        "source"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "account_risk_assessment",
+      "table": "corporate.account_risk_assessment",
+      "label": "Account risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "account_tax_risk_assessment",
+      "table": "corporate.account_tax_risk_assessment",
+      "label": "Account tax risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "appointment",
+      "table": "corporate.appointment",
+      "label": "Appointment",
+      "primaryKey": "appointment_id",
+      "parent": "corporate_person_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "corporate_person_id",
+          "label": "Corporate person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "corporate",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "appointment_type_id",
+          "label": "Appointment type id",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "appointment_type",
+            "key": "appointment_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_from",
+          "label": "Valid from",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_to",
+          "label": "Valid to",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "corporate_person_id",
+        "appointment_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "business_country",
+      "table": "corporate.business_country",
+      "label": "Business country",
+      "primaryKey": "business_country_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": true,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "country_code",
+          "label": "Country code",
+          "type": "text",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "country_code",
+        "source"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "fund_source",
+      "table": "corporate.fund_source",
+      "label": "Fund source",
+      "primaryKey": "fund_source_id",
+      "parent": "corporate_person_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "corporate_person_id",
+          "label": "Corporate person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "corporate",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "fund_source_type_id",
+          "label": "Fund source type id",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "fund_source_type",
+            "key": "fund_source_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "corporate_person_id",
+        "fund_source_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "person_former_name",
+      "table": "corporate.person_former_name",
+      "label": "Person former name",
+      "primaryKey": "former_name_id",
+      "parent": "corporate_person_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": true,
+      "sourcePublication": true,
+      "fields": [
+        {
+          "name": "corporate_person_id",
+          "label": "Corporate person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "corporate",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "former_name",
+          "label": "Former name",
+          "type": "text",
+          "required": true,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "name_sequence",
+          "label": "Name sequence",
+          "type": "int4",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "corporate_person_id",
+        "former_name",
+        "source"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "person_risk_assessment",
+      "table": "corporate.person_risk_assessment",
+      "label": "Person risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "corporate_person_id",
+          "label": "Corporate person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "corporate",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "corporate_person_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "person_tax_risk_assessment",
+      "table": "corporate.person_tax_risk_assessment",
+      "label": "Person tax risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "corporate_person_id",
+          "label": "Corporate person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "corporate",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "corporate_person_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "shareholding",
+      "table": "corporate.shareholding",
+      "label": "Shareholding",
+      "primaryKey": "shareholding_id",
+      "parent": "source_account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "owner_gold_customer_id",
+          "label": "Owner gold customer id",
+          "type": "int4",
+          "required": false,
+          "reference": {
+            "gold": "customers"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "owned_gold_customer_id",
+          "label": "Owned gold customer id",
+          "type": "int4",
+          "required": false,
+          "reference": {
+            "gold": "customers"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "source_corporate_person_id",
+          "label": "Source corporate person id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "corporate",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "shareholding_type_id",
+          "label": "Shareholding type id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "shareholding_type",
+            "key": "shareholding_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "numeric_value",
+          "label": "Numeric value",
+          "type": "numeric",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "value_unit",
+          "label": "Value unit",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": [
+            "PERCENT",
+            "SHARES"
+          ]
+        },
+        {
+          "name": "source_value_text",
+          "label": "Source value text",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_from",
+          "label": "Valid from",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_to",
+          "label": "Valid to",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "owner_corporate_person_id",
+          "label": "Owner corporate person id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "corporate",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "owned_corporate_account_id",
+          "label": "Owned corporate account id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "corporate",
+            "table": "account_profile",
+            "key": "account_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [],
+      "deletable": true
+    },
+    {
+      "key": "vulnerable_business",
+      "table": "corporate.vulnerable_business",
+      "label": "Vulnerable business",
+      "primaryKey": "vulnerable_business_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "vulnerable_business_type_id",
+          "label": "Vulnerable business type id",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "vulnerable_business_type",
+            "key": "vulnerable_business_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "vulnerable_business_type_id"
+      ],
+      "deletable": true
+    }
+  ],
+  "third-party": [
+    {
+      "key": "authorisation",
+      "table": "third_party.authorisation",
+      "label": "Authorisation",
+      "primaryKey": "authorisation_id",
+      "parent": "account_id",
+      "root": false,
+      "person": true,
+      "identity": true,
+      "static": true,
+      "staticGroups": [
+        "address",
+        "contact_number",
+        "country_of_birth_code",
+        "country_of_residence_code",
+        "date_of_birth",
+        "email_address",
+        "full_name",
+        "gender_code",
+        "id_expiry_date",
+        "id_number",
+        "nationality",
+        "telephone_country_code"
+      ],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "full_name",
+          "label": "Full name",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "full_name",
+          "choices": []
+        },
+        {
+          "name": "contact_number",
+          "label": "Contact number",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "contact_number",
+          "choices": []
+        },
+        {
+          "name": "date_of_birth",
+          "label": "Date of birth",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "date_of_birth",
+          "choices": []
+        },
+        {
+          "name": "email_address",
+          "label": "Email address",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "email_address",
+          "choices": []
+        },
+        {
+          "name": "nationality",
+          "label": "Nationality",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "nationality",
+          "choices": []
+        },
+        {
+          "name": "authorisation_status",
+          "label": "Authorisation status",
+          "type": "text",
+          "required": true,
+          "reference": null,
+          "staticGroup": null,
+          "choices": [
+            "ACTIVE",
+            "REVOKED",
+            "EXPIRED",
+            "UNRESOLVED"
+          ]
+        },
+        {
+          "name": "is_power_of_attorney",
+          "label": "Power of attorney",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_existing_staff",
+          "label": "Existing staff",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_existing_trading_representative",
+          "label": "Existing trading representative",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_delinquent",
+          "label": "Delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_bankrupt",
+          "label": "Bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_delinquent",
+          "label": "Ex delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_bankrupt",
+          "label": "Ex bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_from",
+          "label": "Valid from",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_to",
+          "label": "Valid to",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "address_line_1",
+          "label": "Address line 1",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_2",
+          "label": "Address line 2",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_3",
+          "label": "Address line 3",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_4",
+          "label": "Address line 4",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_postal_code",
+          "label": "Address postal code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_state",
+          "label": "Address state",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_country",
+          "label": "Address country",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "gender_code",
+          "label": "Gender code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "gender_code",
+          "choices": []
+        },
+        {
+          "name": "country_of_birth_code",
+          "label": "Country of birth code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "country_of_birth_code",
+          "choices": []
+        },
+        {
+          "name": "country_of_residence_code",
+          "label": "Country of residence code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "country_of_residence_code",
+          "choices": []
+        },
+        {
+          "name": "telephone_country_code",
+          "label": "Telephone country code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "telephone_country_code",
+          "choices": []
+        },
+        {
+          "name": "id_expiry_date",
+          "label": "Id expiry date",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "id_expiry_date",
+          "choices": []
+        },
+        {
+          "name": "id_expiry_status_code",
+          "label": "Id expiry status code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "id_expiry_date",
+          "choices": []
+        },
+        {
+          "name": "address_type_code",
+          "label": "Address type code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "pershing_account_number",
+          "label": "Pershing account number",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "account_number",
+        "id_number",
+        "id_number_source",
+        "authorisation_status"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "email_address",
+      "table": "third_party.email_address",
+      "label": "Email address",
+      "primaryKey": "email_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": true,
+      "sourcePublication": true,
+      "fields": [
+        {
+          "name": "authorisation_id",
+          "label": "Authorised person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "third_party",
+            "table": "authorisation",
+            "key": "authorisation_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "email_address",
+          "label": "Email address",
+          "type": "text",
+          "required": true,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_primary",
+          "label": "Primary",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "authorisation_id",
+        "email_address",
+        "record_status",
+        "source"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "access_grant",
+      "table": "third_party.access_grant",
+      "label": "Access grant",
+      "primaryKey": "access_grant_id",
+      "parent": "authorisation_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "authorisation_id",
+          "label": "Authorised person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "third_party",
+            "table": "authorisation",
+            "key": "authorisation_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "access_type_id",
+          "label": "Access type id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "access_type",
+            "key": "access_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "contact_field",
+          "label": "Contact field",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "source_access_text",
+          "label": "Source access text",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_login_enabled",
+          "label": "Login enabled",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_primary",
+          "label": "Primary",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_from",
+          "label": "Valid from",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_to",
+          "label": "Valid to",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "email_id",
+          "label": "Email id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "third_party",
+            "table": "email_address",
+            "key": "email_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "authorisation_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "linked_account",
+      "table": "third_party.linked_account",
+      "label": "Linked account",
+      "primaryKey": "linked_account_id",
+      "parent": "authorisation_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "authorisation_id",
+          "label": "Authorised person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "third_party",
+            "table": "authorisation",
+            "key": "authorisation_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "linked_account_id_ref",
+          "label": "Linked account id ref",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "shared",
+            "table": "account",
+            "key": "account_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "linked_gold_account_id",
+          "label": "Linked gold account id",
+          "type": "int4",
+          "required": false,
+          "reference": {
+            "gold": "accounts"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "link_kind",
+          "label": "Link kind",
+          "type": "text",
+          "required": true,
+          "reference": null,
+          "staticGroup": null,
+          "choices": [
+            "PERSONAL",
+            "OTHER",
+            "PERSHING",
+            "PRODUCT"
+          ]
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "authorisation_id",
+        "link_kind"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "relationship",
+      "table": "third_party.relationship",
+      "label": "Relationship",
+      "primaryKey": "relationship_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "authorisation_id",
+          "label": "Authorised person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "third_party",
+            "table": "authorisation",
+            "key": "authorisation_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "related_gold_customer_id",
+          "label": "Related gold customer id",
+          "type": "int4",
+          "required": false,
+          "reference": {
+            "gold": "customers"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "related_gold_dealer_id",
+          "label": "Related gold dealer id",
+          "type": "int4",
+          "required": false,
+          "reference": {
+            "gold": "dealers"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "relationship_type_id",
+          "label": "Relationship type id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "relationship_type",
+            "key": "relationship_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "relationship_text",
+          "label": "Relationship text",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "endpoint_resolution_status",
+          "label": "Endpoint resolution status",
+          "type": "text",
+          "required": true,
+          "reference": null,
+          "staticGroup": null,
+          "choices": [
+            "VERIFIED",
+            "UNRESOLVED"
+          ]
+        },
+        {
+          "name": "relationship_context_code",
+          "label": "Relationship context code",
+          "type": "text",
+          "required": true,
+          "reference": null,
+          "staticGroup": null,
+          "choices": [
+            "HOLDER_TO_AUTHORISED_PERSON",
+            "HOLDER_TO_TR",
+            "AUTHORISED_PERSON_TO_TR"
+          ]
+        },
+        {
+          "name": "related_holder_sequence",
+          "label": "Related holder sequence",
+          "type": "int4",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "related_holder_id",
+          "label": "Related holder id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "joint",
+            "table": "holder",
+            "key": "holder_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "authorisation_id",
+        "endpoint_resolution_status",
+        "account_id",
+        "relationship_context_code"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "risk_assessment",
+      "table": "third_party.risk_assessment",
+      "label": "Risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "authorisation_id",
+          "label": "Authorised person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "third_party",
+            "table": "authorisation",
+            "key": "authorisation_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "authorisation_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "tax_risk_assessment",
+      "table": "third_party.tax_risk_assessment",
+      "label": "Tax risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "authorisation_id",
+          "label": "Authorised person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "third_party",
+            "table": "authorisation",
+            "key": "authorisation_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "authorisation_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "type_assignment",
+      "table": "third_party.type_assignment",
+      "label": "Type assignment",
+      "primaryKey": "type_assignment_id",
+      "parent": "authorisation_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "authorisation_id",
+          "label": "Authorised person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "third_party",
+            "table": "authorisation",
+            "key": "authorisation_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "third_party_type_id",
+          "label": "Third party type id",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "third_party_type",
+            "key": "third_party_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "authorisation_id",
+        "third_party_type_id"
+      ],
+      "deletable": true
+    }
+  ],
+  "estate-trustee": [
+    {
+      "key": "estate_profile",
+      "table": "estate_trustee.estate_profile",
+      "label": "Estate profile",
+      "primaryKey": "account_id",
+      "parent": "account_id",
+      "root": true,
+      "person": false,
+      "identity": true,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "is_high_aml_risk",
+          "label": "AML/CFT high-risk flag",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_high_tax_aml_risk",
+          "label": "Tax high-risk flag",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "account_number",
+        "id_number"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "trustee_assignment",
+      "table": "estate_trustee.trustee_assignment",
+      "label": "Trustee assignment",
+      "primaryKey": "trustee_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": true,
+      "identity": true,
+      "static": true,
+      "staticGroups": [
+        "address",
+        "contact_number",
+        "country_of_birth_code",
+        "country_of_residence_code",
+        "date_of_birth",
+        "email_address",
+        "employer_address",
+        "employer_name",
+        "full_name",
+        "gender_code",
+        "id_expiry_date",
+        "id_number",
+        "nationality",
+        "occupation",
+        "pr_status",
+        "telephone_country_code"
+      ],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "full_name",
+          "label": "Full name",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "full_name",
+          "choices": []
+        },
+        {
+          "name": "contact_number",
+          "label": "Contact number",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "contact_number",
+          "choices": []
+        },
+        {
+          "name": "date_of_birth",
+          "label": "Date of birth",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "date_of_birth",
+          "choices": []
+        },
+        {
+          "name": "email_address",
+          "label": "Email address",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "email_address",
+          "choices": []
+        },
+        {
+          "name": "nationality",
+          "label": "Nationality",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "nationality",
+          "choices": []
+        },
+        {
+          "name": "is_delinquent",
+          "label": "Delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_bankrupt",
+          "label": "Bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_delinquent",
+          "label": "Ex delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_bankrupt",
+          "label": "Ex bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_from",
+          "label": "Valid from",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_to",
+          "label": "Valid to",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "address_line_1",
+          "label": "Address line 1",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_2",
+          "label": "Address line 2",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_3",
+          "label": "Address line 3",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_4",
+          "label": "Address line 4",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_postal_code",
+          "label": "Address postal code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_state",
+          "label": "Address state",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_country",
+          "label": "Address country",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "gender_code",
+          "label": "Gender code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "gender_code",
+          "choices": []
+        },
+        {
+          "name": "country_of_birth_code",
+          "label": "Country of birth code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "country_of_birth_code",
+          "choices": []
+        },
+        {
+          "name": "country_of_residence_code",
+          "label": "Country of residence code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "country_of_residence_code",
+          "choices": []
+        },
+        {
+          "name": "telephone_country_code",
+          "label": "Telephone country code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "telephone_country_code",
+          "choices": []
+        },
+        {
+          "name": "id_expiry_date",
+          "label": "Id expiry date",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "id_expiry_date",
+          "choices": []
+        },
+        {
+          "name": "id_expiry_status_code",
+          "label": "Id expiry status code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "id_expiry_date",
+          "choices": []
+        },
+        {
+          "name": "address_type_code",
+          "label": "Address type code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "pr_status",
+          "label": "Pr status",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": "pr_status",
+          "choices": []
+        },
+        {
+          "name": "occupation",
+          "label": "Occupation",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "occupation",
+          "choices": []
+        },
+        {
+          "name": "employer_name",
+          "label": "Employer name",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "employer_name",
+          "choices": []
+        },
+        {
+          "name": "employer_address_line_1",
+          "label": "Employer address line 1",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "employer_address",
+          "choices": []
+        },
+        {
+          "name": "employer_address_line_2",
+          "label": "Employer address line 2",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "employer_address",
+          "choices": []
+        },
+        {
+          "name": "employer_address_line_3",
+          "label": "Employer address line 3",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "employer_address",
+          "choices": []
+        },
+        {
+          "name": "employer_address_line_4",
+          "label": "Employer address line 4",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "employer_address",
+          "choices": []
+        },
+        {
+          "name": "employer_postal_code",
+          "label": "Employer postal code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "employer_address",
+          "choices": []
+        },
+        {
+          "name": "employer_state",
+          "label": "Employer state",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "employer_address",
+          "choices": []
+        },
+        {
+          "name": "employer_address_country",
+          "label": "Employer address country",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "employer_address",
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "account_number",
+        "id_number",
+        "id_number_source"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "email_address",
+      "table": "estate_trustee.email_address",
+      "label": "Email address",
+      "primaryKey": "email_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": true,
+      "sourcePublication": true,
+      "fields": [
+        {
+          "name": "trustee_assignment_id",
+          "label": "Trustee",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "estate_trustee",
+            "table": "trustee_assignment",
+            "key": "trustee_assignment_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "email_address",
+          "label": "Email address",
+          "type": "text",
+          "required": true,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_primary",
+          "label": "Primary",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "trustee_assignment_id",
+        "email_address",
+        "record_status",
+        "source"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "access_grant",
+      "table": "estate_trustee.access_grant",
+      "label": "Access grant",
+      "primaryKey": "access_grant_id",
+      "parent": "trustee_assignment_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "trustee_assignment_id",
+          "label": "Trustee",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "estate_trustee",
+            "table": "trustee_assignment",
+            "key": "trustee_assignment_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "access_type_id",
+          "label": "Access type id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "access_type",
+            "key": "access_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "contact_field",
+          "label": "Contact field",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "source_access_text",
+          "label": "Source access text",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_login_enabled",
+          "label": "Login enabled",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_primary",
+          "label": "Primary",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_from",
+          "label": "Valid from",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "valid_to",
+          "label": "Valid to",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "email_id",
+          "label": "Email id",
+          "type": "uuid",
+          "required": false,
+          "reference": {
+            "schema": "estate_trustee",
+            "table": "email_address",
+            "key": "email_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "trustee_assignment_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "trustee_risk_assessment",
+      "table": "estate_trustee.trustee_risk_assessment",
+      "label": "Trustee risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "trustee_assignment_id",
+          "label": "Trustee",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "estate_trustee",
+            "table": "trustee_assignment",
+            "key": "trustee_assignment_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "trustee_assignment_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "trustee_tax_risk_assessment",
+      "table": "estate_trustee.trustee_tax_risk_assessment",
+      "label": "Trustee tax risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "account_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "trustee_assignment_id",
+          "label": "Trustee",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "estate_trustee",
+            "table": "trustee_assignment",
+            "key": "trustee_assignment_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_id",
+        "trustee_assignment_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "type_assignment",
+      "table": "estate_trustee.type_assignment",
+      "label": "Type assignment",
+      "primaryKey": "type_assignment_id",
+      "parent": "trustee_assignment_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "trustee_assignment_id",
+          "label": "Trustee",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "estate_trustee",
+            "table": "trustee_assignment",
+            "key": "trustee_assignment_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "trustee_type_id",
+          "label": "Trustee type id",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "trustee_type",
+            "key": "trustee_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "trustee_assignment_id",
+        "trustee_type_id"
+      ],
+      "deletable": true
+    }
+  ],
+  "da-sub": [
+    {
+      "key": "account",
+      "table": "da_sub.account",
+      "label": "Account",
+      "primaryKey": "da_id",
+      "parent": "da_id",
+      "root": true,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "is_high_aml_risk",
+          "label": "AML/CFT high-risk flag",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_high_tax_aml_risk",
+          "label": "Tax high-risk flag",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "account_number",
+        "da_kind_code",
+        "record_status"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "corporate_profile",
+      "table": "da_sub.corporate_profile",
+      "label": "Corporate profile",
+      "primaryKey": "da_id",
+      "parent": "da_id",
+      "root": false,
+      "person": true,
+      "identity": true,
+      "static": true,
+      "staticGroups": [
+        "address",
+        "contact_number",
+        "date_of_incorporation",
+        "full_name",
+        "id_number",
+        "incorporation_country_code",
+        "telephone_country_code"
+      ],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "full_name",
+          "label": "Full name",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "full_name",
+          "choices": []
+        },
+        {
+          "name": "date_of_incorporation",
+          "label": "Date of incorporation",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "date_of_incorporation",
+          "choices": []
+        },
+        {
+          "name": "incorporation_country_code",
+          "label": "Incorporation country code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "incorporation_country_code",
+          "choices": []
+        },
+        {
+          "name": "contact_number",
+          "label": "Contact number",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "contact_number",
+          "choices": []
+        },
+        {
+          "name": "telephone_country_code",
+          "label": "Telephone country code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "telephone_country_code",
+          "choices": []
+        },
+        {
+          "name": "address_line_1",
+          "label": "Address line 1",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_2",
+          "label": "Address line 2",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_3",
+          "label": "Address line 3",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_4",
+          "label": "Address line 4",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_postal_code",
+          "label": "Address postal code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_state",
+          "label": "Address state",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_country",
+          "label": "Address country",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_type_code",
+          "label": "Address type code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "is_delinquent",
+          "label": "Delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_bankrupt",
+          "label": "Bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_delinquent",
+          "label": "Ex delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_bankrupt",
+          "label": "Ex bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "da_kind_code",
+        "account_number",
+        "id_number",
+        "id_number_source"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "individual_applicant",
+      "table": "da_sub.individual_applicant",
+      "label": "Individual applicant",
+      "primaryKey": "applicant_id",
+      "parent": "da_id",
+      "root": false,
+      "person": true,
+      "identity": true,
+      "static": true,
+      "staticGroups": [
+        "address",
+        "contact_number",
+        "date_of_birth",
+        "full_name",
+        "gender_code",
+        "id_expiry_date",
+        "id_number",
+        "nationality",
+        "telephone_country_code"
+      ],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "applicant_sequence",
+          "label": "Applicant sequence",
+          "type": "int4",
+          "required": true,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "full_name",
+          "label": "Full name",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "full_name",
+          "choices": []
+        },
+        {
+          "name": "contact_number",
+          "label": "Contact number",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "contact_number",
+          "choices": []
+        },
+        {
+          "name": "date_of_birth",
+          "label": "Date of birth",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "date_of_birth",
+          "choices": []
+        },
+        {
+          "name": "nationality",
+          "label": "Nationality",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "nationality",
+          "choices": []
+        },
+        {
+          "name": "gender_code",
+          "label": "Gender code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "gender_code",
+          "choices": []
+        },
+        {
+          "name": "telephone_country_code",
+          "label": "Telephone country code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "telephone_country_code",
+          "choices": []
+        },
+        {
+          "name": "id_expiry_date",
+          "label": "Id expiry date",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "id_expiry_date",
+          "choices": []
+        },
+        {
+          "name": "id_expiry_status_code",
+          "label": "Id expiry status code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "id_expiry_date",
+          "choices": []
+        },
+        {
+          "name": "address_line_1",
+          "label": "Address line 1",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_2",
+          "label": "Address line 2",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_3",
+          "label": "Address line 3",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_line_4",
+          "label": "Address line 4",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_postal_code",
+          "label": "Address postal code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_state",
+          "label": "Address state",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_country",
+          "label": "Address country",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "address_type_code",
+          "label": "Address type code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "address",
+          "choices": []
+        },
+        {
+          "name": "is_delinquent",
+          "label": "Delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_bankrupt",
+          "label": "Bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_delinquent",
+          "label": "Ex delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_bankrupt",
+          "label": "Ex bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "da_kind_code",
+        "account_number",
+        "id_number",
+        "id_number_source",
+        "applicant_sequence"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "corporate_person",
+      "table": "da_sub.corporate_person",
+      "label": "Corporate person",
+      "primaryKey": "corporate_person_id",
+      "parent": "da_id",
+      "root": false,
+      "person": true,
+      "identity": true,
+      "static": true,
+      "staticGroups": [
+        "country_of_birth_code",
+        "date_of_birth",
+        "date_of_incorporation",
+        "full_name",
+        "gender_code",
+        "id_expiry_date",
+        "id_number",
+        "incorporation_country_code",
+        "nationality"
+      ],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "subject_kind_code",
+          "label": "Subject kind code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "full_name",
+          "label": "Full name",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "full_name",
+          "choices": []
+        },
+        {
+          "name": "date_of_birth",
+          "label": "Date of birth",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "date_of_birth",
+          "choices": []
+        },
+        {
+          "name": "nationality",
+          "label": "Nationality",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "nationality",
+          "choices": []
+        },
+        {
+          "name": "gender_code",
+          "label": "Gender code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "gender_code",
+          "choices": []
+        },
+        {
+          "name": "country_of_birth_code",
+          "label": "Country of birth code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "country_of_birth_code",
+          "choices": []
+        },
+        {
+          "name": "id_expiry_date",
+          "label": "Id expiry date",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "id_expiry_date",
+          "choices": []
+        },
+        {
+          "name": "id_expiry_status_code",
+          "label": "Id expiry status code",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": "id_expiry_date",
+          "choices": []
+        },
+        {
+          "name": "is_delinquent",
+          "label": "Delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_bankrupt",
+          "label": "Bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_delinquent",
+          "label": "Ex delinquent",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "is_ex_bankrupt",
+          "label": "Ex bankrupt",
+          "type": "bool",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "date_of_incorporation",
+          "label": "Date of incorporation",
+          "type": "date",
+          "required": false,
+          "reference": null,
+          "staticGroup": "date_of_incorporation",
+          "choices": []
+        },
+        {
+          "name": "incorporation_country_code",
+          "label": "Incorporation country code",
+          "type": "text",
+          "required": false,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": "incorporation_country_code",
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "account_number",
+        "id_number",
+        "id_number_source"
+      ],
+      "deletable": false
+    },
+    {
+      "key": "appointment",
+      "table": "da_sub.appointment",
+      "label": "Appointment",
+      "primaryKey": "appointment_id",
+      "parent": "da_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "corporate_person_id",
+          "label": "Corporate person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "da_sub",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "appointment_type_id",
+          "label": "Appointment type id",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "appointment_type",
+            "key": "appointment_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "corporate_person_id",
+        "appointment_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "business_country",
+      "table": "da_sub.business_country",
+      "label": "Business country",
+      "primaryKey": "business_country_id",
+      "parent": "da_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "country_code",
+          "label": "Country code",
+          "type": "text",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "country",
+            "key": "country_code"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "country_code"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "corporate_risk_assessment",
+      "table": "da_sub.corporate_risk_assessment",
+      "label": "Corporate risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "da_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "corporate_tax_risk_assessment",
+      "table": "da_sub.corporate_tax_risk_assessment",
+      "label": "Corporate tax risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "da_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "individual_risk_assessment",
+      "table": "da_sub.individual_risk_assessment",
+      "label": "Individual risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "da_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "applicant_id",
+          "label": "Applicant",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "da_sub",
+            "table": "individual_applicant",
+            "key": "applicant_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "applicant_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "individual_tax_risk_assessment",
+      "table": "da_sub.individual_tax_risk_assessment",
+      "label": "Individual tax risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "da_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "applicant_id",
+          "label": "Applicant",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "da_sub",
+            "table": "individual_applicant",
+            "key": "applicant_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "applicant_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "person_risk_assessment",
+      "table": "da_sub.person_risk_assessment",
+      "label": "Person risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "da_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "corporate_person_id",
+          "label": "Corporate person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "da_sub",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "corporate_person_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "person_tax_risk_assessment",
+      "table": "da_sub.person_tax_risk_assessment",
+      "label": "Person tax risk assessment",
+      "primaryKey": "risk_assignment_id",
+      "parent": "da_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "corporate_person_id",
+          "label": "Corporate person",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "da_sub",
+            "table": "corporate_person",
+            "key": "corporate_person_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "risk_type_id",
+          "label": "Risk type",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "risk_type",
+            "key": "risk_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "corporate_person_id",
+        "risk_type_id"
+      ],
+      "deletable": true
+    },
+    {
+      "key": "vulnerable_business",
+      "table": "da_sub.vulnerable_business",
+      "label": "Vulnerable business",
+      "primaryKey": "vulnerable_business_id",
+      "parent": "da_id",
+      "root": false,
+      "person": false,
+      "identity": false,
+      "static": false,
+      "staticGroups": [],
+      "manualSource": false,
+      "sourcePublication": false,
+      "fields": [
+        {
+          "name": "vulnerable_business_type_id",
+          "label": "Vulnerable business type id",
+          "type": "uuid",
+          "required": true,
+          "reference": {
+            "schema": "ref",
+            "table": "vulnerable_business_type",
+            "key": "vulnerable_business_type_id"
+          },
+          "staticGroup": null,
+          "choices": []
+        },
+        {
+          "name": "remarks",
+          "label": "Remarks",
+          "type": "text",
+          "required": false,
+          "reference": null,
+          "staticGroup": null,
+          "choices": []
+        }
+      ],
+      "required": [
+        "da_id",
+        "vulnerable_business_type_id"
+      ],
+      "deletable": true
+    }
+  ]
+}

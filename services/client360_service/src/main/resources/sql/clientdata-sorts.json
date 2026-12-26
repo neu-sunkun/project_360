@@ -1,0 +1,10 @@
+{
+  "lastUpdated": "latest.observed_at",
+  "clientName": "coalesce(c.name, a.account_name)",
+  "idNumber": "coalesce(c.id_number, a.id_number)",
+  "accountName": "a.account_name",
+  "accountNumber": "a.account_number",
+  "accountCategory": "{{gold_category}}",
+  "accountOpenDate": "a.date_account_open",
+  "accountStatus": "a.account_status"
+}

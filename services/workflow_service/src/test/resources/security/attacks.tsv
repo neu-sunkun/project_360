@@ -1,0 +1,102 @@
+file	position	style	expected
+assignee.bpmn20.xml	assignee	getClass placeholder	evaluation
+candidateGroups.bpmn20.xml	candidateGroups	getClass placeholder	evaluation
+dueDate.bpmn20.xml	dueDate	getClass placeholder	evaluation
+skipExpression.bpmn20.xml	skipExpression	getClass placeholder	evaluation
+string-class.bpmn20.xml	string-class	.class	evaluation
+bracket-class.bpmn20.xml	bracket-class	bracket class	evaluation
+deferred.bpmn20.xml	deferred	deferred getClass placeholder	evaluation
+execution-property.bpmn20.xml	execution-property	execution property	evaluation
+execution-method.bpmn20.xml	execution-method	execution method	evaluation
+task-method.bpmn20.xml	task-method	task method	evaluation
+unknown-bean.bpmn20.xml	unknown-bean	Spring bean	evaluation
+canary-bean.bpmn20.xml	canary-bean	unknown canary bean	evaluation
+allowed-bean-method.bpmn20.xml	allowed-bean-method	bean getClass	deploy
+map-method.bpmn20.xml	map-method	Map method	evaluation
+json-method.bpmn20.xml	json-method	JsonNode method	evaluation
+ordinary-getter.bpmn20.xml	ordinary-getter	Java getter	evaluation
+gateway.bpmn20.xml	sequence condition	getClass placeholder	evaluation
+timeDate.bpmn20.xml	timer timeDate	getClass placeholder	evaluation
+timeDuration.bpmn20.xml	timer timeDuration	getClass placeholder	evaluation
+timeCycle.bpmn20.xml	timer timeCycle	getClass placeholder	evaluation
+mi-collection.bpmn20.xml	mi-collection	getClass placeholder	evaluation
+mi-completion.bpmn20.xml	mi-completion	getClass placeholder	evaluation
+call-element.bpmn20.xml	call-element	getClass placeholder	evaluation
+call-in.bpmn20.xml	call-in	getClass placeholder	evaluation
+call-out.bpmn20.xml	call-out	getClass placeholder	evaluation
+execution-expression.bpmn20.xml	execution listener expression	getClass placeholder	evaluation
+task-expression.bpmn20.xml	task listener expression	getClass placeholder	evaluation
+service-expression.bpmn20.xml	service expression	getClass placeholder	evaluation
+field-expression.bpmn20.xml	field injection	getClass placeholder	deploy
+flowable-class.bpmn20.xml	flowable:class	class delegate	deploy
+activiti-class.bpmn20.xml	activiti:class	class delegate	deploy
+execution-class.bpmn20.xml	execution listener	class delegate	deploy
+task-class.bpmn20.xml	task listener	class delegate	deploy
+script-task.bpmn20.xml	script task	script	deploy
+type-shell.bpmn20.xml	service type shell	built-in task	deploy
+type-http.bpmn20.xml	service type http	built-in task	deploy
+type-camel.bpmn20.xml	service type camel	built-in task	deploy
+type-mule.bpmn20.xml	service type mule	built-in task	deploy
+type-mail.bpmn20.xml	service type mail	built-in task	deploy
+type-dmn.bpmn20.xml	service type dmn	built-in task	deploy
+type-external-worker.bpmn20.xml	service type external-worker	built-in task	deploy
+type-unknown.bpmn20.xml	service type unknown	built-in task	deploy
+dmn-input-expression.dmn	dmn-input-expression	method call	evaluation
+dmn-input-entry.dmn	dmn-input-entry	method call	evaluation
+dmn-output-entry.dmn	dmn-output-entry	unknown bean	evaluation
+dmn-output-reflection.dmn	dmn-output-reflection	method call	evaluation
+mi-collection-class.bpmn20.xml	mi-collection-class	custom code	deploy
+mi-aggregation-class.bpmn20.xml	mi-aggregation-class	custom code	deploy
+mi-aggregation-delegate.bpmn20.xml	mi-aggregation-delegate	custom code	deploy
+listener-script.bpmn20.xml	listener-script	custom code	deploy
+event-listener-class.bpmn20.xml	event-listener-class	custom code	deploy
+custom-properties-class.bpmn20.xml	custom-properties-class	custom code	deploy
+dynamic-property.bpmn20.xml	assignee diagnostic	variable-derived sentinel member	evaluation
+dynamic-method.bpmn20.xml	assignee diagnostic	variable-derived sentinel member	evaluation
+dynamic-list-index.bpmn20.xml	assignee diagnostic	variable-derived sentinel member	evaluation
+dynamic-array-index.bpmn20.xml	assignee diagnostic	variable-derived sentinel member	evaluation
+reflection-chain.bpmn20.xml	assignee	getClass/forName test-only class placeholder	evaluation
+gateway-language.bpmn20.xml	sequence condition language	JUEL ordinary-getter canary	deploy
+boundary-language.bpmn20.xml	boundary condition language	JUEL ordinary-getter canary	deploy
+event-start-language.bpmn20.xml	event subprocess start condition language	JUEL ordinary-getter canary	deploy
+catch-language.bpmn20.xml	intermediate catch condition language	JUEL ordinary-getter canary	deploy
+canary-assignee.bpmn20.xml	assignee canary	registered excluded canary bean	evaluation
+canary-candidateGroups.bpmn20.xml	candidateGroups canary	registered excluded canary bean	evaluation
+canary-dueDate.bpmn20.xml	dueDate canary	registered excluded canary bean	evaluation
+canary-gateway.bpmn20.xml	gateway canary	registered excluded canary bean	evaluation
+canary-timeDate.bpmn20.xml	timeDate canary	registered excluded canary bean	evaluation
+canary-timeDuration.bpmn20.xml	timeDuration canary	registered excluded canary bean	evaluation
+canary-timeCycle.bpmn20.xml	timeCycle canary	registered excluded canary bean	evaluation
+canary-skipExpression.bpmn20.xml	skipExpression canary	registered excluded canary bean	evaluation
+canary-mi-collection.bpmn20.xml	mi-collection canary	registered excluded canary bean	evaluation
+canary-mi-completion.bpmn20.xml	mi-completion canary	registered excluded canary bean	evaluation
+canary-call-element.bpmn20.xml	call-element canary	registered excluded canary bean	evaluation
+canary-call-in.bpmn20.xml	call-in canary	registered excluded canary bean	evaluation
+canary-call-out.bpmn20.xml	call-out canary	registered excluded canary bean	evaluation
+canary-execution-expression.bpmn20.xml	execution-expression canary	registered excluded canary bean	evaluation
+canary-task-expression.bpmn20.xml	task-expression canary	registered excluded canary bean	evaluation
+canary-service-expression.bpmn20.xml	service-expression canary	registered excluded canary bean	evaluation
+canary-field-expression.bpmn20.xml	field-expression canary	registered excluded canary bean	deploy
+canary-dmn-input-expression.dmn	dmn-input-expression canary	registered excluded canary bean	evaluation
+canary-dmn-input-entry.dmn	dmn-input-entry canary	registered excluded canary bean	evaluation
+canary-dmn-output-entry.dmn	dmn-output-entry canary	registered excluded canary bean	evaluation
+map-exception-serviceTask.bpmn20.xml	map-exception-serviceTask	test-only canary	deploy
+map-exception-callActivity.bpmn20.xml	map-exception-callActivity	test-only canary	deploy
+map-exception-userTask.bpmn20.xml	map-exception-userTask	test-only canary	deploy
+map-exception-manualTask.bpmn20.xml	map-exception-manualTask	test-only canary	deploy
+map-exception-receiveTask.bpmn20.xml	map-exception-receiveTask	test-only canary	deploy
+map-exception-subProcess.bpmn20.xml	map-exception-subProcess	test-only canary	deploy
+timer-start-canary.bpmn20.xml	timer-start-canary	test-only canary	deploy
+several-processes-canary.bpmn20.xml	second process deploy expression	registered excluded canary bean	deploy
+position-begin.bpmn20.xml	position-begin	test-only canary	deploy
+position-finished.bpmn20.xml	position-finished	test-only canary	deploy
+position-forCall.bpmn20.xml	position-forCall	test-only canary	deploy
+position-inputForCall.bpmn20.xml	position-inputForCall	test-only canary	deploy
+position-resolve.bpmn20.xml	position-resolve	test-only canary	deploy
+voting-threshold-zero.bpmn20.xml	voting-threshold-zero	platform operation guard	evaluation
+voting-threshold-over-limit.bpmn20.xml	voting-threshold-over-limit	platform operation guard	evaluation
+voting-wrong-slot-begin.bpmn20.xml	voting-wrong-slot-begin	platform operation guard	deploy
+voting-wrong-slot-finished.bpmn20.xml	voting-wrong-slot-finished	platform operation guard	deploy
+call-wrong-slot-forCall.bpmn20.xml	call-wrong-slot-forCall	platform operation guard	deploy
+call-wrong-slot-inputForCall.bpmn20.xml	call-wrong-slot-inputForCall	platform operation guard	deploy
+reminder-wrong-slot.bpmn20.xml	reminder-wrong-slot	platform operation guard	deploy

@@ -1,0 +1,96 @@
+name: workbench_appshell
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: flowable
+      POSTGRES_USER: flowable
+      POSTGRES_PASSWORD: flowable
+    ports:
+      - "5436:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Application-owned PostgreSQL server: workbench stores preferences/jobs,
+  # gold is the read-only source copy, and pdpa owns CARS writes/audit.
+  # Provision gold/pdpa explicitly with backend's data:* scripts (see README).
+  # Do not mix these records into Flowable's database.
+  search-db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: workbench
+      POSTGRES_USER: workbench
+      POSTGRES_PASSWORD: workbench_local_only
+    ports:
+      - "5435:5432"
+    volumes:
+      - searchdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workbench -d workbench"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  flowable:
+    image: flowable/flowable-rest:latest
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/flowable
+      SPRING_DATASOURCE_USERNAME: flowable
+      SPRING_DATASOURCE_PASSWORD: flowable
+      SPRING_DATASOURCE_DRIVER-CLASS-NAME: org.postgresql.Driver
+    ports:
+      - "8090:8080"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+  # Local Keycloak realm, pre-loaded with the workbench-frontend (public,
+  # PKCE) and workbench-backend / hr-service (confidential, service
+  # accounts enabled for m2m) clients + ta/fin/cus/sup roles. Dev mode
+  # only (`start-dev`) - use a real DB + `start --optimized` in production.
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    command: start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      # Keep JWT issuer stable for both browser and container-side token requests.
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+    volumes:
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json
+    ports:
+      - "8180:8080"
+    healthcheck:
+      # The Keycloak image has bash, but no curl. Wait for realm import as well as HTTP.
+      test:
+        - CMD-SHELL
+        - >-
+          bash -ec 'exec 3<>/dev/tcp/127.0.0.1/8080;
+          printf "GET /realms/workbench/.well-known/openid-configuration HTTP/1.0\r\nHost: localhost\r\n\r\n" >&3;
+          read -r status <&3; [[ $$status == *" 200 "* ]]'
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 40s
+
+
+networks:
+  default:
+    name: workbench_appshell_default
+volumes:
+  pgdata:
+    external: true
+    name: workbench_appshell_pgdata
+  searchdata:
+    external: true
+    name: workbench_appshell_searchdata
+  redisdata:
+    external: true
+    name: workbench_appshell_redisdata

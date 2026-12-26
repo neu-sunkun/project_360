@@ -1,0 +1,28 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for case_api as <prefix>case_api_role.",
+  "release": "case-api",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "images": [
+    {
+      "repository": "case-api",
+      "context": ".",
+      "dockerfile": "deployment/docker/case-api.Dockerfile",
+      "tagValue": "image.tag",
+      "requires": [
+        "java21",
+        "maven"
+      ],
+      "build": "mvn -B -ntp verify"
+    }
+  ],
+  "secrets": [],
+  "database": {
+    "endpointOnly": true
+  },
+  "smoke": {
+    "service": "case-api",
+    "port": 8081,
+    "path": "/actuator/health/readiness"
+  }
+}

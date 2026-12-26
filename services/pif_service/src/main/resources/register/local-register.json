@@ -1,0 +1,12 @@
+{
+  "trs": [
+    { "code": "TR101", "name": "Marcus Tan", "email": "marcus.tan@example.com" },
+    { "code": "TR102", "name": "Priya Nair", "email": "priya.nair@example.com" }
+  ],
+  "clients": [
+    { "accountNumber": "1000123", "name": "Lim Wei Jie", "email": "lim.weijie@example.com", "trCode": "TR101" },
+    { "accountNumber": "1000456", "name": "Rajesh Kumar", "email": "rajesh.kumar@example.com", "trCode": "TR101" },
+    { "accountNumber": "2000789", "name": "Ong Holdings Pte Ltd", "email": "finance@ong-holdings.example.com", "trCode": "TR102" },
+    { "accountNumber": "2000790", "name": "Sarah Koh", "email": "sarah.koh@example.com", "trCode": "TR102" }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for entra_access as <prefix>entra_access_role.",
+  "release": "workbench-api",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "images": [
+    {
+      "repository": "workbench-api",
+      "context": ".",
+      "dockerfile": "deployment/docker/api.Dockerfile",
+      "inputs": [
+        "pom.xml",
+        "src/main",
+        "deployment/docker/api.Dockerfile",
+        "deployment/docker/api.Dockerfile.dockerignore",
+        "deployment/docker/deployed-registry.mjs",
+        "deployment/dev-deploy.json"
+      ],
+      "tagValue": "api.image.tag",
+      "buildArgs": {
+        "MFE_KEYS": "cases,client-360,inhouse-systems,master-search,report,delegation,access,pif-review,cdb"
+      }
+    }
+  ],
+  "mirrors": [
+    {
+      "source": "docker.io/library/redis:8.2-alpine",
+      "repository": "mirror/redis",
+      "tag": "8.2-alpine"
+    }
+  ],
+  "secrets": [
+    {
+      "name": "workbench-api-redis",
+      "passwords": [
+        "REDIS_PASSWORD"
+      ]
+    },
+    {
+      "name": "workbench-api-feature-signing",
+      "requiredKeys": [
+        "signing.jwk"
+      ]
+    }
+  ],
+  "database": {
+    "endpointOnly": true
+  },
+  "smoke": {
+    "service": "workbench-api",
+    "port": 4000,
+    "path": "/health"
+  },
+  "featureTrust": {
+    "configMapName": "workbench-feature-trust"
+  }
+}

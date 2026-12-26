@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CheckCdbDeliveryReceipts",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::360-clients",
+      "Condition": { "StringLike": { "s3:prefix": ["outbound/CDB/_runs/*/prepared.json", "outbound/CDB/_runs/*/published.json"] } }
+    },
+    {
+      "Sid": "PublishCdbThirdPartyExport",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": ["arn:aws:s3:::360-clients/outbound/CDB/_runs/*", "arn:aws:s3:::360-clients/outbound/CDB/ThirdParty_AllClients_*.csv"]
+    }
+  ]
+}

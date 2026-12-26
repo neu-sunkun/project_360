@@ -1,0 +1,130 @@
+# Shared defaults for every environment. deployment/dev.yaml, uat.yaml and prod.yaml hold only what differs.
+# The pipeline sets `registry` (the ECR host), `image.tag` and `database.host`.
+#
+# No Ingress: reach the review API from a machine that can reach the cluster API, with
+#   kubectl -n <namespace> port-forward svc/pif-service 8083:8083
+# then browse to http://localhost:8083/swagger-ui.html.
+
+# ECR registry host; set by the pipeline from the AWS account, so no account ID lives in Git.
+registry: ""
+
+
+# Provision outside Helm with the environment's Microsoft 365 app and mailbox settings.
+graphMailboxCredentialsSecretName: pif-service-graph-mailbox
+
+# The gateway's feature-service channel (key channel.key), shared with client360, mastersearch, pdpa and rws. Only
+# callers holding it reach /api/**, so a port-forward to the review API needs it too (see README).
+channelSecretName: workbench-feature-services
+# pif-service's private feature-v2 signing key (key signing.jwk, a P-256 JWK) for its one outbound feature call, Client
+# 360's account contact. Mounted only when env.PIF_CLIENT_CONTACTS_PROVIDER is CLIENT360. Created by the operator
+# script outside this chart; the chart never creates it. Unrelated to the portal's incoming gateway trust.
+featureSigningSecretName: pif-service-feature-signing
+
+# The pod's AWS role is set per environment under serviceAccount (Pod Identity or IRSA). Its policy must allow
+# bedrock:InvokeModel* on PIF's application inference profile (PIF_BEDROCK_MODEL) and on the foundation model in every
+# Region that profile routes to. When email archiving is enabled, it also needs the scoped S3/KMS permissions in
+# deployment/iam/email-archive-policy.example.json. No access keys are passed to the pod.
+
+# Workbench service JWT exchange for Case API intake and mastersearch. The projected token is scoped to this audience
+# and is mounted only when enabled; it is separate from the default token, which the chart also mounts.
+# gatewayUrl and transport are set per environment.
+serviceAuth:
+  enabled: true
+  workloadAudience: workbench-service-exchange
+
+# Host and port are set by the pipeline. Flyway creates the pif schema.
+database:
+  host: ""
+  port: 5432
+  name: pif
+
+
+# UID the pods run as, with group 0.
+rosaLike:
+  uid: 1000680000
+
+# host, port and tls are set per environment. pif-service needs the broker permissions in
+# services/notification_email_service/rabbitmq/definitions.json (declare and read pif.*, read workflow.tasks, write
+# workflow.task-results).
+rabbitmq:
+  virtualHost: /
+  # Optional native Spring address list. Leave empty to use host/port; use amqps URIs for TLS.
+  # Never put credentials in addresses; the existing Secret supplies them separately.
+  addresses: ""
+  username: pif-service
+  credentialsSecret: notification-dev-credentials
+  passwordKey: RABBITMQ_PIF_PASSWORD
+
+# Stateless: orders, history and the outbox are in the database; every background job is safe on each replica.
+replicas: 1
+port: 8083
+image:
+  repository: pif-service
+  tag: ""
+env:
+  # Standalone portal origins/credentials and downstream JWT/session integration need a separate cloud release.
+  PIF_PORTAL_ENABLED: "false"
+  PIF_PORTAL_WORKFLOW_COMMANDS_ENABLED: "false"
+  TZ: Asia/Singapore
+  # The published designer PIF workflow already uses this request type and review task.
+  PIF_WORKFLOW_REQUEST_TYPE: "PIF"
+  PIF_WORKFLOW_VERIFY_TASK_KEY: "Activity_0iy81ie"
+  # The designer workflow's shared approval and the legacy separate approvals for existing cases.
+  PIF_WORKFLOW_EITHER_APPROVAL_TASK_KEY: "Activity_pifEitherApproval"
+  PIF_WORKFLOW_EAM_APPROVAL_TASK_KEY: "Activity_pifEamApproval"
+  PIF_WORKFLOW_CLIENT_APPROVAL_TASK_KEY: "Activity_pifClientApproval"
+  # Poll the Microsoft 365 inbox. With the callback URLs unset, PIF only makes outbound Graph calls.
+  PIF_MAILBOX_PROVIDER: GRAPH
+  PIF_REQUIRE_AUTHENTICATED_SENDER: "true"
+  # PIF ops (timed-out send / return notice decisions): the Workbench RBAC role, created and assigned in Access
+  # Rights. Edit and Submit need no setting: only the order's own TR may.
+  PIF_OPS_ROLES: pif-ops
+  # Graph and manual-upload intake ask mastersearch_service which dealer a sender is and who owns each account
+  # (gold.dim_dealer), with a service JWT (audience mastersearch, scope pif.directory.service).
+  PIF_DIRECTORY_PROVIDER: MASTERSEARCH
+  # Mailbox orders and client edits take each client's name and email from client360_service
+  # (GET /internal/accounts/{accountNumber}/contact), signed with pif-service's feature key: with CLIENT360 the chart
+  # mounts Secret featureSigningSecretName (key signing.jwk), created by deployment/provision-feature-signing.sh.
+  PIF_CLIENT_CONTACTS_PROVIDER: CLIENT360
+  CLIENT360_SERVICE_URL: http://client360-service:8080
+  # Check Entra identity/status first; Mastersearch supplies optional authoritative TR/EAM dealer codes.
+  PIF_ENTRA_SENDER_CHECK_ENABLED: "true"
+  # Live calls also need the pod's AWS role (serviceAccount) and the account's Bedrock access.
+  PIF_BEDROCK_ENABLED: "true"
+  # Enable only after the archive bucket, workload-role permissions and S3 egress are configured.
+  PIF_EMAIL_ARCHIVE_ENABLED: "false"
+  PIF_EMAIL_ARCHIVE_BUCKET: ""
+  PIF_EMAIL_ARCHIVE_REGION: ""
+  PIF_EMAIL_ARCHIVE_PREFIX: pif/inbound
+  PIF_EMAIL_ARCHIVE_EXPECTED_BUCKET_OWNER: ""
+  PIF_EMAIL_ARCHIVE_KMS_KEY_ID: ""
+  PIF_EMAIL_ARCHIVE_RETAIN_DATABASE_COPY: "false"
+resources:
+  requests: { cpu: 250m, memory: 1Gi }
+  limits: { memory: 1Gi }
+
+# Database roles carry the environment's prefix (dev_, uat_, prod_; database/roles.txt), prepended to every database
+# username this chart renders. Set per environment.
+rolePrefix: ""
+
+# The pod's IAM role requires rds-db:connect on arn:aws:rds-db:<region>:<account>:dbuser:<cluster-resource-id>/<prefix>pif_role.
+awsRegion: ap-southeast-1
+# How the pods get their IAM role:
+#   podIdentity: true   EKS Pod Identity. The platform creates the account `name` and its association with the role;
+#                       every pod of this chart that needs AWS uses it, and the chart creates no account. roleArn is unused.
+#   podIdentity: false  IRSA. This chart creates `name` and pif-service-migrate. roleArn is required, and the role's trust
+#                       policy must name both.
+serviceAccount:
+  name: pif-service
+  podIdentity: false
+  roleArn: ""
+
+# Every pod (Deployments, hook Jobs, CronJobs) runs on the EKS application node pool, which is labelled and tainted
+# workload-tier=application:NoSchedule. Rendered by templates/_scheduling.tpl.
+nodeSelector:
+  workload-tier: application
+tolerations:
+  - key: workload-tier
+    operator: Equal
+    value: application
+    effect: NoSchedule

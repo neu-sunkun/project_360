@@ -1,0 +1,7 @@
+apiVersion: v2
+name: workflow-service-dev
+description: >-
+  EKS dev only. Runs Workflow Service (Flowable) against a database on the shared dev RDS instance, publishing to
+  the notification release's RabbitMQ.
+type: application
+version: 0.1.0

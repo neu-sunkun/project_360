@@ -1,0 +1,13 @@
+# Disposable verification only. Never deploy this override for actual user access.
+# Requests still require a signed fixture JWT; no authentication bypass is enabled.
+services:
+  api:
+    environment:
+      AUTH_PROVIDERS: keycloak
+      BYPASS_AUTH: "false"
+      KEYCLOAK_ISSUER: http://fixture.workbench.invalid/realm
+      KEYCLOAK_JWKS_URI: ${TEST_JWKS_URI:?Fixture runner supplies its temporary JWKS URL}
+      KEYCLOAK_API_AUDIENCE: workbench-contract-fixture
+      ENTRA_DEV_DEFAULT_ROLE: ""
+      EXPORT_WORKER_DISABLED: "true"
+      PIF_DATA_FILE: /app/contract-fixture-pif/submissions.json

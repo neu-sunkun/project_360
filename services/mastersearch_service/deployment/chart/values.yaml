@@ -1,0 +1,64 @@
+# Shared defaults for every environment. deployment/dev.yaml, uat.yaml and prod.yaml hold only what differs.
+# The pipeline sets `registry` (the ECR host) and `image.tag`.
+registry: ""
+
+# Processing is an owner workload and can be installed before any CronJob.
+processing:
+  enabled: false
+  image: ""
+  goldHost: ""
+  caConfigMap: database-ca
+image: {repository: mastersearch-service, tag: ""}
+configMapName: mastersearch-service-config
+# Supply the Aurora cluster endpoint through database.host.
+database:
+  host: ""
+  port: 5432
+  sslRootCert: /app/rds-global-bundle.pem
+  schemas: {mastersearch: mastersearch}
+  connections:
+    - {env: MASTERSEARCH_DATABASE_URL, name: mastersearch}
+config:
+  CLIENT360_SERVICE_URL: http://client360-service:8080
+signingSecretName: mastersearch-service-feature-signing
+trustConfigMapName: workbench-feature-trust
+databaseCaSecretName: ""
+replicas: 1
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: "1", memory: 768Mi}
+# Private PIF directory lookups (/internal/pif/**) accept only the platform service JWT, verified against the
+# gateway JWKS. Disabled or incomplete settings make those routes fail closed (503); other routes are unaffected.
+# issuer, gatewayUrl, transport and pifDirectory.callerWorkload are set per environment.
+serviceAuth:
+  enabled: true
+  pifDirectory:
+    # The gateway's serviceAuth.clients entry for pif-service: its `service` name is the token subject and
+    # its Kubernetes service account is the token's `workload` claim. Both must match.
+    callerService: pif-service
+
+# Database roles carry the environment's prefix (dev_, uat_, prod_; database/roles.txt), prepended to every database
+# username this chart renders. Set per environment.
+rolePrefix: ""
+
+# The pod's IAM role requires rds-db:connect on arn:aws:rds-db:<region>:<account>:dbuser:<cluster-resource-id>/<prefix>mastersearch_role.
+awsRegion: ap-southeast-1
+# How the pods get their IAM role:
+#   podIdentity: true   EKS Pod Identity. The platform creates the account `name` and its association with the role;
+#                       every pod of this chart that needs AWS uses it, and the chart creates no account. roleArn is unused.
+#   podIdentity: false  IRSA. This chart creates `name`. roleArn is required, and the role's trust
+#                       policy must name it.
+serviceAccount:
+  name: mastersearch-service
+  podIdentity: false
+  roleArn: ""
+
+# Every pod (Deployments, hook Jobs, CronJobs) runs on the EKS application node pool, which is labelled and tainted
+# workload-tier=application:NoSchedule. Rendered by templates/_scheduling.tpl.
+nodeSelector:
+  workload-tier: application
+tolerations:
+  - key: workload-tier
+    operator: Equal
+    value: application
+    effect: NoSchedule

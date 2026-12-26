@@ -1,0 +1,6 @@
+apiVersion: v2
+name: cdb-service
+description: Independent TROP CDB service
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

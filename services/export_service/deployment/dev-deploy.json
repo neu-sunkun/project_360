@@ -1,0 +1,40 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for exports as <prefix>exports_role.",
+  "release": "export-service",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "database": {
+    "endpointOnly": true
+  },
+  "secrets": [
+    {
+      "name": "export-service-feature-signing",
+      "requiredKeys": [
+        "signing.jwk"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "repository": "export-service",
+      "context": ".",
+      "dockerfile": "deployment/docker/export.Dockerfile",
+      "inputs": [
+        "pom.xml",
+        "src/main",
+        "deployment/docker/export.Dockerfile",
+        ".dockerignore",
+        "deployment/dev-deploy.json"
+      ],
+      "tagValue": "image.tag"
+    }
+  ],
+  "smoke": {
+    "service": "export-service",
+    "port": 8080,
+    "path": "/ready"
+  },
+  "featureTrust": {
+    "configMapName": "workbench-feature-trust"
+  }
+}

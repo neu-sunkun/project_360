@@ -1,0 +1,11 @@
+services:
+  api:
+    environment:
+      GRAPH_MAIL_INTAKE_URL: ${GRAPH_MAIL_INTAKE_URL:-http://mailbox-intake:8096}
+      GRAPH_MAIL_INTAKE_KEY_FILE: /run/secrets/graph-mail-gateway.key
+    volumes:
+      - type: bind
+        source: ${GRAPH_MAIL_INTAKE_KEY_FILE_HOST:?Set GRAPH_MAIL_INTAKE_KEY_FILE_HOST to the mailbox intake gateway key file}
+        target: /run/secrets/graph-mail-gateway.key
+        read_only: true
+        bind: { create_host_path: false }

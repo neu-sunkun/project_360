@@ -1,0 +1,9 @@
+# Used by BuildKit only for mfe-cases.Dockerfile (context: the repo root). Everything is excluded except the prebuilt
+# Cases bundle and the nginx config.
+**
+!mfe-cases/dist/**
+!deployment/docker/mfe-nginx.conf
+!deployment/docker/non-root-nginx.conf
+**/node_modules
+**/.env
+**/.env.*

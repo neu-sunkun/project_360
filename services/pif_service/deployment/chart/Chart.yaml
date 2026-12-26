@@ -1,0 +1,7 @@
+apiVersion: v2
+name: pif-service-dev
+description: >-
+  EKS dev only. Runs pif-service against a database on the shared dev RDS instance, consuming PIF workflow tasks
+  from and publishing notifications through the notification release's RabbitMQ.
+type: application
+version: 0.1.0

@@ -1,0 +1,35 @@
+{{- /*
+Optional public entry point for the page. TLS ends at the ingress controller's load balancer; the page and the
+gateway must both be HTTPS in UAT and production. Health checks use /healthz.
+*/ -}}
+{{- with .Values.ingress }}
+{{- if .enabled }}
+{{- $host := required "ingress.host is required when the ingress is enabled" .host }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pif-client-ui
+  labels: {{- include "pifClient.labels" $ | nindent 4 }}
+  {{- with .annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with .className }}
+  ingressClassName: {{ . | quote }}
+  {{- end }}
+  {{- if .tls.enabled }}
+  tls:
+    - hosts: [{{ $host | quote }}]
+      {{- with .tls.secretName }}
+      secretName: {{ . | quote }}
+      {{- end }}
+  {{- end }}
+  rules:
+    - host: {{ $host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: pif-client-ui, port: { name: http } } }
+{{- end }}
+{{- end }}

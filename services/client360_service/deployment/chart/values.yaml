@@ -1,0 +1,54 @@
+# Shared defaults for every environment. deployment/dev.yaml, uat.yaml and prod.yaml hold only what differs.
+# The pipeline sets `registry` (the ECR host) and `image.tag`.
+registry: ""
+
+# Processing is an owner workload and can be installed before any CronJob.
+processing:
+  enabled: false
+  image: ""
+  goldHost: ""
+  caConfigMap: database-ca
+  redshiftSecret: gold-refresh-credentials
+  redshiftPort: 5439
+image: {repository: client360-service, tag: ""}
+# Supply the Aurora cluster endpoint through database.host.
+database:
+  host: ""
+  port: 5432
+  sslRootCert: /app/rds-global-bundle.pem
+  connections:
+    - {env: CENTRALISED_ADDRESS_DATABASE_URL, name: centralised_address}
+signingSecretName: client360-service-feature-signing
+trustConfigMapName: workbench-feature-trust
+databaseCaSecretName: ""
+# Databases /ready checks.
+serviceDatabases: centralised_address
+replicas: 1
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: "1", memory: 768Mi}
+
+# Database roles carry the environment's prefix (dev_, uat_, prod_; database/roles.txt), prepended to every database
+# username this chart renders. Set per environment.
+rolePrefix: ""
+
+# The pod's IAM role requires rds-db:connect on arn:aws:rds-db:<region>:<account>:dbuser:<cluster-resource-id>/<prefix>centralised_address_role.
+awsRegion: ap-southeast-1
+# How the pod gets its IAM role:
+#   podIdentity: true   EKS Pod Identity. The platform creates the account `name` and its association with the role;
+#                       this chart only uses it. roleArn is unused.
+#   podIdentity: false  IRSA. This chart creates the account. roleArn is required, and the role's trust policy must name this service account.
+serviceAccount:
+  name: client360-service
+  podIdentity: false
+  roleArn: ""
+
+# Every pod (Deployments, hook Jobs, CronJobs) runs on the EKS application node pool, which is labelled and tainted
+# workload-tier=application:NoSchedule. Rendered by templates/_scheduling.tpl.
+nodeSelector:
+  workload-tier: application
+tolerations:
+  - key: workload-tier
+    operator: Equal
+    value: application
+    effect: NoSchedule

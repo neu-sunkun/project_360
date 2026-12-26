@@ -1,0 +1,11 @@
+{
+  "name": "mfe-mastersearch",
+  "moduleKey": "master-search",
+  "basePath": "/clients/master-search",
+  "contractVersion": 1,
+  "apiPrefixes": [
+    "/master-search",
+    "/client-information/source-status",
+    "/exports"
+  ]
+}

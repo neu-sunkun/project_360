@@ -1,0 +1,22 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# Replace every <placeholder> with the value agreed for UAT before the first UAT release.
+rolePrefix: uat_
+serviceAuth:
+  # Must match the gateway's serviceAuth.issuer in this environment.
+  issuer: workbench-eks-uat
+  gatewayUrl: "https://<uat-gateway-internal-host>"
+  transport: tls
+  pifDirectory:
+    callerWorkload: system:serviceaccount:uobkh-sg-uat-360portal:uobkh-sg-uat-360portal-pif-app
+replicas: 1
+resources:
+  requests: {cpu: 250m, memory: 512Mi}
+  limits: {cpu: "1", memory: 768Mi}
+# Its tables in the mastersearch schema, as in the RDS accounts and schemas table.
+database:
+  schemas:
+    mastersearch: mastersearch
+# EKS Pod Identity: the platform-owned account below is associated with the uobkh-sg-uat-360portal-mastersearch-eks-app role.
+serviceAccount:
+  name: uobkh-sg-uat-360portal-mastersearch-app
+  podIdentity: true

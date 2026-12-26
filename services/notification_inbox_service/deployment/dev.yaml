@@ -1,0 +1,14 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+rolePrefix: dev_
+config:
+  # Existing dev Service. The notification release's broker creates inbox-service at every start from
+  # shared-inbox-credentials broker.password (email deployment/dev.yaml rabbitmq.extraUsers); never add it by hand.
+  INBOX_RABBITMQ_HOST: notification-rabbitmq
+  INBOX_RABBITMQ_PORT: "5672"
+  INBOX_RABBITMQ_TLS: "false"
+replicas: 1
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: "1", memory: 768Mi}
+serviceAccount:
+  roleArn: "<dev-shared-inbox-role-arn>"

@@ -1,0 +1,10 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+rolePrefix: uat_
+replicas: 1
+resources:
+  requests: {cpu: 250m, memory: 512Mi}
+  limits: {cpu: "1", memory: 512Mi}
+# EKS Pod Identity: the platform-owned account below is associated with the uobkh-sg-uat-360portal-cdb-eks-app role.
+serviceAccount:
+  name: uobkh-sg-uat-360portal-cdb-app
+  podIdentity: true

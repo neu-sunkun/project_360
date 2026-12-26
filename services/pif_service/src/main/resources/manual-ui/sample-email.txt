@@ -1,0 +1,23 @@
+Hi team,
+
+Please place the below for my client Lim Wei Jie, a/c 1000123, USD 150,000.
+Spot ref FUTU 142.30, GOOGL 178.55.
+Client price 100%, reoffer 99.5 so 50bps upfront to us.
+
+IB reoffer: 99.5000%
+Client Price: 100.00%
+Buy
+Tenor: 6 Months
+Product Name: Autocallable Fixed Coupon Note
+Underlying 1: FUTU US Futu Holdings Limited - ADR
+Underlying 2: GOOGL US Alphabet Inc (Class A)
+Size: USD 150,000
+Issuer: SocGen
+Strike: 80.00%
+Issue Price: 100.00%
+Coupon %: 16.57%
+Knock Out Barrier Type: Period End
+Knock Out Barrier Level: 100.00%
+Knock In Barrier Type: European
+Knock In Barrier Level: 60.00%
+Observation Frequency (m): 1M

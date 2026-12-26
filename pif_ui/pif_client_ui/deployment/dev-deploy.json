@@ -1,0 +1,32 @@
+{
+  "$comment": "Build and Helm inputs for the PIF client acceptance page to EKS dev. Paths are relative to pif_ui/pif_client_ui. The image's build step (deployment/build.sh) runs npm ci, npm run build and the Playwright e2e journey in a throwaway Playwright container, then the Dockerfile copies dist/ into nginx. No secrets: the page's only setting is the public gateway origin in deployment/dev.yaml.",
+  "release": "pif-client-ui",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "images": [
+    {
+      "repository": "pif-client-ui",
+      "context": ".",
+      "dockerfile": "Dockerfile",
+      "inputs": [
+        "src",
+        "index.html",
+        "fixtures.mjs",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "vite.config.mjs",
+        "e2e",
+        "playwright.config.mjs",
+        "nginx",
+        "Dockerfile",
+        ".dockerignore",
+        "deployment/build.sh"
+      ],
+      "tagValue": "image.tag",
+      "requires": ["docker"],
+      "build": "bash deployment/build.sh"
+    }
+  ],
+  "smoke": { "service": "pif-client-ui", "port": 8080, "path": "/healthz" }
+}

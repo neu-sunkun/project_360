@@ -1,0 +1,47 @@
+{
+  "description": "UI-only registry contract fixture. Runtime registration and authorization belong to the independent API. Supply a deployed registry file to verify-remotes.mjs for cross-repository acceptance.",
+  "modules": [
+    {
+      "key": "client-360",
+      "path": "/clients/360",
+      "type": "federated",
+      "manifestUrl": "http://localhost:5175/manifest.json"
+    },
+    {
+      "key": "inhouse-systems",
+      "path": "/clients/inhouse-systems",
+      "type": "federated",
+      "manifestUrl": "http://localhost:5176/manifest.json"
+    },
+    {
+      "key": "master-search",
+      "path": "/clients/master-search",
+      "type": "federated",
+      "manifestUrl": "http://localhost:5177/manifest.json"
+    },
+    {
+      "key": "report",
+      "path": "/reference/reporting",
+      "type": "federated",
+      "manifestUrl": "http://localhost:5178/manifest.json"
+    },
+    {
+      "key": "access",
+      "path": "/admin/access",
+      "type": "federated",
+      "manifestUrl": "/ui/admin/manifest.json"
+    },
+    {
+      "key": "cases",
+      "path": "/workflow/cases",
+      "type": "federated",
+      "manifestUrl": "/ui/cases/manifest.json"
+    },
+    {
+      "path": "/clients/inhouse-systems/cdb",
+      "key": "cdb",
+      "manifestUrl": "/ui/cdb/manifest.json",
+      "type": "federated"
+    }
+  ]
+}

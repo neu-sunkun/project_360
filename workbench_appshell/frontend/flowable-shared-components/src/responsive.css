@@ -1,0 +1,155 @@
+/* Mounted remote fits the available Workbench workspace. */
+.workflow-platform-embedded { --workspace-padding: clamp(12px, 2cqw, 24px); min-width: 0; min-height: var(--workspace-height, 100%); }
+.workflow-platform-embedded .page { padding: 20px var(--workspace-padding) 24px; }
+.workflow-platform-embedded :is(.page-heading, .section-heading, .panel-heading, .designer-header, .designer-title, .toolbar, .readonly-banner, .row-actions, .heading-actions, .filter-bar) { flex-wrap: wrap; }
+.workflow-platform-embedded :is(.page-heading, .designer-header) > div { min-width: 0; }
+.workflow-platform-embedded :is(h1, h2, h3, dd, .table-row strong, .table-row small, .child-links, .audit-event) { overflow-wrap: anywhere; }
+.workflow-platform-embedded :is(.form-grid, .form-card, .panel, .version-card, .runtime-summary, .properties-panel) { min-width: 0; }
+.workflow-platform-embedded :is(.runtime-summary, .runtime-navigation, .approval-buttons) { flex-wrap: wrap; }
+.workflow-platform-embedded :is(.form-grid, .test-run-panel, .compact-form) > * { min-width: 0; }
+.workflow-platform-embedded .definition-audit-details > div { min-width: 0; }
+.workflow-platform-embedded :is(.version-grid, .execution-incident-list, .approval-test-grid) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.workflow-platform-embedded .designer-page { height: var(--workspace-height, 100dvh); }
+.workflow-platform-embedded :is(.cases-page, .executions-page, .configuration-page, .configuration-detail-page, .business-calendar-detail) { height: var(--workspace-height, 100dvh); }
+.workflow-platform-embedded .business-calendar-page { min-height: var(--workspace-height, 100dvh); }
+.workflow-platform-embedded .runtime-view-tabs { top: 0; flex-wrap: wrap; }
+/* Put top spacing inside the opaque sticky heading, not above it. */
+.workflow-platform-embedded .business-calendar-detail { padding-top: 0; }
+.workflow-platform-embedded .calendar-detail-heading { top: 0; margin: 0 calc(-1 * var(--workspace-padding)) 18px; padding: 16px var(--workspace-padding); }
+.workflow-platform-embedded .configuration-notice { top: 12px; }
+.workflow-platform-embedded .case-pagination { flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 0 0; border-top: 1px solid var(--line-soft); }
+/* Override the generic label grid: keep label and select aligned on desktop. */
+.workflow-platform-embedded label.case-page-size { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-weight: 500; }
+.workflow-platform-embedded .case-page-size select { min-height: 40px; }
+.workflow-platform-embedded .case-pagination-buttons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.workflow-platform-embedded .case-pagination-buttons button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--navy); font-weight: 600; }
+.workflow-platform-embedded .case-pagination-buttons button:hover:not(:disabled) { border-color: var(--link); background: var(--navy-soft); }
+.workflow-platform-embedded .case-pagination-buttons button:disabled { color: var(--muted); background: var(--surface-muted); opacity: .6; }
+.workflow-platform-embedded .case-pagination-current { padding: 8px 10px; min-width: 110px; white-space: nowrap; }
+.workflow-platform-embedded .modal-backdrop { padding: 12px; }
+.workflow-platform-embedded .copy-workflow-dialog { max-height: calc(var(--workspace-height, 100dvh) - 24px); overflow-y: auto; }
+
+/* Keep workflow authoring controls visible while the records scroll. */
+.workflow-platform-embedded .workflows-page { height: var(--workspace-height, 100dvh); min-height: 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.workflow-platform-embedded .workflows-page > :is(.page-heading, .filter-bar, .alert) { flex: 0 0 auto; min-width: 0; }
+.workflow-platform-embedded .workflows-page .filter-bar { margin-inline: 0; padding: 8px 0; }
+.workflow-platform-embedded .workflows-page .definition-list-table { flex: 1 1 0; min-height: 0; min-width: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.workflow-platform-embedded .workflows-page .definition-list-table:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.workflow-platform-embedded .workflows-page .table-head { position: sticky; top: 0; z-index: 2; }
+
+@media (min-width: 901px) {
+  /* Wide operational grids may scroll internally, never widen Workbench. */
+  .workflow-platform-embedded :is(.execution-table, .configuration-table, .calendar-list-table, .holiday-table) { overflow-x: auto; }
+  .workflow-platform-embedded :is(.calendar-list-table, .holiday-table) .table-row { width: max-content; min-width: 100%; }
+  .workflow-platform-embedded .execution-table .table-row { width: 100%; min-width: 1137px; grid-template-columns: minmax(150px, 1fr) minmax(170px, 1.2fr) minmax(180px, 1.2fr) minmax(110px, .7fr) minmax(130px, .8fr) minmax(100px, .65fr) 157px; }
+  .workflow-platform-embedded .execution-table .table-head > span:last-child { right: 0; margin-right: -16px; }
+  /* Match header/body tracks even when a workflow key is unusually long. */
+  .workflow-platform-embedded .configuration-table .table-row { width: 100%; min-width: 983px; }
+  .workflow-platform-embedded .configuration-table .table-head > span:last-child { right: 0; margin-right: -16px; }
+}
+
+.workflow-platform-embedded .execution-table :is(strong, small) { overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+  .workflow-platform-embedded .test-run-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workflow-platform-embedded .designer-shell { grid-template-columns: 130px minmax(0, 1fr) 250px; }
+  .workflow-platform-embedded .case-pagination-summary { flex: 1 0 100%; }
+}
+
+@media (max-width: 900px) {
+  .workflow-platform-embedded :is(.cases-page, .executions-page, .configuration-page, .configuration-detail-page, .business-calendar-detail) { height: auto; min-height: var(--workspace-height, 100dvh); overflow: visible; }
+  .workflow-platform-embedded :is(.configuration-detail-content, .configuration-table) { overflow: visible; }
+  .workflow-platform-embedded :is(.page-heading, .configuration-sticky-heading) { align-items: flex-start; gap: 14px; }
+  .workflow-platform-embedded .row-actions { justify-content: flex-start; }
+  .workflow-platform-embedded :is(.form-grid, .case-summary, .configuration-summary-card, .calendar-detail-grid, .calendar-maintenance-grid) { grid-template-columns: minmax(0, 1fr); }
+  .workflow-platform-embedded .designer-page { height: auto; min-height: var(--workspace-height, 100dvh); overflow: visible; }
+  .workflow-platform-embedded :is(.designer-shell, .bpmn-readonly-viewer) { display: grid; grid-template-columns: minmax(0, 1fr); flex: none; }
+  .workflow-platform-embedded .designer-palette { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); }
+  .workflow-platform-embedded .designer-palette h2 { width: 100%; }
+  .workflow-platform-embedded .designer-palette button { width: auto; min-height: 44px; }
+  .workflow-platform-embedded :is(.bpmn-canvas, .bpmn-readonly-canvas-wrap) { height: clamp(360px, 60dvh, 600px); }
+  .workflow-platform-embedded .properties-panel { max-height: none; border-top: 1px solid var(--line); border-left: 0; }
+  .workflow-platform-embedded .dmn-canvas { flex: none; min-height: 450px; overflow: auto; }
+  .workflow-platform-embedded .validation-drawer { position: static; width: auto; max-height: 240px; margin: 12px; flex-shrink: 0; }
+  .workflow-platform-embedded .definition-list-table .row-actions { display: flex; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line-soft); padding-top: 10px; }
+}
+
+@media (max-width: 600px) {
+  .workflow-platform-embedded .page { padding-top: 16px; }
+  .workflow-platform-embedded :is(.page-heading, .configuration-sticky-heading, .designer-header, .readonly-banner) { flex-direction: column; align-items: stretch; gap: 12px; }
+  .workflow-platform-embedded :is(.page-heading, .configuration-sticky-heading) > .primary-button { width: 100%; min-height: 44px; }
+  .workflow-platform-embedded .form-card { padding: 16px; margin-top: 16px; }
+  .workflow-platform-embedded :is(.test-run-panel, .claim-row) { grid-template-columns: minmax(0, 1fr); }
+  .workflow-platform-embedded :is(.toolbar, .dialog-actions, .heading-actions) { justify-content: flex-start; }
+  .workflow-platform-embedded :is(.toolbar, .row-actions, .dialog-actions) > :is(button, a) { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .workflow-platform-embedded .case-pagination { align-items: stretch; flex-direction: column; }
+  .workflow-platform-embedded label.case-page-size { justify-content: space-between; }
+  .workflow-platform-embedded .case-page-size select { min-height: 44px; }
+  .workflow-platform-embedded .case-pagination-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .workflow-platform-embedded .case-pagination-current { grid-column: 1 / -1; grid-row: 1; }
+  .workflow-platform-embedded .case-pagination-buttons button { width: 100%; min-height: 44px; }
+  .workflow-platform-embedded .runtime-summary dl { grid-template-columns: minmax(0, 1fr); }
+  .workflow-platform-embedded .runtime-summary dd { margin: 0 0 10px; }
+  .workflow-platform-embedded :is(.version-card dl, .approval-test-card dl) { grid-template-columns: minmax(0, 1fr); }
+  .workflow-platform-embedded :is(.version-card dd, .approval-test-card dd) { margin-bottom: 8px; }
+  .workflow-platform-embedded .incident-event-history > div { grid-template-columns: minmax(0, 1fr); }
+  .workflow-platform-embedded .readonly-banner .readonly-version-date { text-align: left; }
+  .workflow-platform-embedded .runtime-canvas { height: 360px; }
+  .workflow-platform-embedded .audit-change-comparison > div { grid-template-columns: minmax(0, 1fr); }
+  .workflow-platform-embedded :is(.panel, .version-card) { padding: 14px; }
+}
+
+/* Every mounted route fits the host; overflow belongs to its content area. */
+.workflow-platform-embedded { height: var(--workspace-height, 100dvh); min-height: 0; overflow: hidden; }
+.workflow-platform-embedded .page { height: var(--workspace-height, 100dvh); min-height: 0; min-width: 0; overflow: auto; overscroll-behavior: contain; }
+.workflow-platform-embedded :is(.workflows-page, .decisions-page, .cases-page, .executions-page, .configuration-page, .business-calendar-page, .configuration-detail-page) { display: flex; flex-direction: column; overflow: hidden; }
+.workflow-platform-embedded :is(.page-heading, .configuration-sticky-heading, .case-search, .filter-bar, .case-pagination, .page > .alert) { flex: 0 0 auto; min-width: 0; }
+.workflow-platform-embedded :is(.definition-list-table, .case-table, .execution-table, .configuration-table, .calendar-list-table, .configuration-detail-content) { flex: 1 1 0; min-height: 0; min-width: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.workflow-platform-embedded .workflow-table:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.workflow-platform-embedded :is(.definition-list-table, .case-table, .calendar-list-table) .table-head { position: sticky; top: 0; z-index: 2; }
+.workflow-platform-embedded :is(.page, .designer-page) :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+.workflow-platform-embedded :is(.panel, .card, .form-card, .runtime-section, .configuration-detail-content, .calendar-detail-grid, .calendar-maintenance-grid) { min-width: 0; }
+.workflow-platform-embedded :is(.heading-actions, .form-actions, .dialog-actions, .import-confirm-bar, .calendar-version-strip) { flex-wrap: wrap; }
+.workflow-platform-embedded .configuration-dialog { max-height: calc(var(--workspace-height, 100dvh) - 24px); }
+.workflow-platform-embedded .configuration-notice { max-width: calc(100% - 24px); right: 12px; }
+.workflow-platform-embedded .designer-page { height: var(--workspace-height, 100dvh); min-height: 0; min-width: 0; overflow: hidden; }
+.workflow-platform-embedded :is(.designer-shell, .bpmn-readonly-viewer) { min-height: 0; min-width: 0; overflow: auto; }
+.workflow-platform-embedded .dmn-canvas { flex: 1 1 0; min-height: 0; min-width: 0; overflow: auto; }
+.workflow-platform-embedded .test-run-panel { flex-shrink: 0; max-height: calc(var(--workspace-height, 100dvh) * .35); overflow: auto; }
+.workflow-platform-embedded :is(.designer-header, .readonly-banner) { max-height: calc(var(--workspace-height, 100dvh) * .45); overflow: auto; }
+
+@media (max-width: 900px) {
+  .workflow-platform-embedded :is(.designer-shell, .bpmn-readonly-viewer) { flex: 1 1 0; grid-auto-rows: max-content; }
+  .workflow-platform-embedded .execution-filters { min-height: 0; flex: 0 1 auto; max-height: calc(var(--workspace-height, 100dvh) * .35); overflow: auto; }
+  .workflow-platform-embedded .compact-form { grid-template-columns: minmax(0, 1fr); }
+  .workflow-platform-embedded :is(.configuration-summary-card dl, .read-only-calendar-settings dl) { min-width: 0; }
+}
+
+@media (max-width: 600px) {
+  .workflow-platform-embedded .page-heading { gap: 10px; margin-bottom: 12px; }
+  .workflow-platform-embedded :is(.form-actions, .dialog-actions, .heading-actions, .import-confirm-bar) { align-items: stretch; gap: 8px; }
+  .workflow-platform-embedded :is(.form-actions, .dialog-actions, .heading-actions) > :is(a, button) { flex: 1 1 auto; min-height: 44px; }
+  .workflow-platform-embedded .calendar-version-strip { align-items: flex-start; }
+  .workflow-platform-embedded .read-only-calendar-settings dl { grid-template-columns: minmax(0, 1fr); }
+  .workflow-platform-embedded .weekday-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .workflow-platform-embedded .configuration-notice { width: calc(100% - 24px); }
+}
+
+@media (max-width: 600px) {
+  /* A column pager must not wrap into a second off-screen column. */
+  .workflow-platform-embedded .case-pagination { flex-wrap: nowrap; }
+  .workflow-platform-embedded .case-pagination-summary { flex: 0 0 auto; min-width: 0; }
+  .workflow-platform-embedded .execution-filters { max-height: calc(var(--workspace-height, 100dvh) * .25); }
+}
+
+.workflow-platform-embedded .page :is(strong, code, .back-link, .runtime-navigation a) { overflow-wrap: anywhere; }
+.workflow-platform-embedded .runtime-navigation > a { min-width: 0; max-width: 100%; }
+.workflow-platform-embedded .runtime-summary > div { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.workflow-platform-embedded .runtime-summary dl { min-width: 0; max-width: 100%; }
+
+/* A sticky runtime header must cover the scrollport, including its gutters. */
+.workflow-platform-embedded .page.runtime-page { padding-top: 0; }
+.workflow-platform-embedded .runtime-page .runtime-navigation { padding-top: 20px; }
+.workflow-platform-embedded .runtime-page .runtime-view-tabs { margin-inline: calc(-1 * var(--workspace-padding)); padding-inline: var(--workspace-padding); border-inline: 0; border-radius: 0; }
+.workflow-platform-embedded .runtime-page .execution-history-list { width: 100%; max-width: none; min-width: 0; }
+.workflow-platform-embedded .runtime-page .execution-history-entry > div:last-child { min-width: 0; }

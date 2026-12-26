@@ -1,0 +1,21 @@
+{
+  "name": "workbench-data-import-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Explicit operator-only Redshift/PostgreSQL provisioning and refresh tools; not an API runtime dependency",
+  "type": "commonjs",
+  "scripts": {
+    "data:setup": "node migrate-client-data.js --setup",
+    "data:sync:gold": "node migrate-client-data.js --gold",
+    "data:import:pdpa": "node migrate-client-data.js --pdpa",
+    "data:setup:ca": "node setup-account-segregation.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1184.0",
+    "@aws-sdk/rds-signer": "3.1184.0",
+    "csv-parse": "7.0.3",
+    "dotenv": "16.6.1",
+    "pg": "8.23.0",
+    "pg-copy-streams": "7.0.0"
+  }
+}

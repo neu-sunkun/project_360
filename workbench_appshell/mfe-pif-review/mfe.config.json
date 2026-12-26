@@ -1,0 +1,10 @@
+{
+  "name": "mfe-pif-review",
+  "moduleKey": "pif-review",
+  "basePath": "/orders/pif-review",
+  "contractVersion": 1,
+  "apiPrefixes": [
+    "/pif-test/reviews",
+    "/pif-test/intake/emails"
+  ]
+}

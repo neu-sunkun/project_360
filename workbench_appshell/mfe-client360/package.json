@@ -1,0 +1,22 @@
+{
+  "name": "mfe-client360",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && vite preview --port 5175 --strictPort",
+    "build": "vite build && node scripts/generate-manifest.mjs && node scripts/verify-contract.mjs",
+    "preview": "vite preview --port 5175",
+    "test": "node --test",
+    "test:contract": "node --test test/contract.test.js",
+    "test:artifact": "node scripts/verify-contract.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.1",
+    "vite": "^8.3.0"
+  }
+}

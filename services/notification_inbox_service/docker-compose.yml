@@ -1,0 +1,37 @@
+name: workbench_shared_inbox
+services:
+  inbox:
+    image: workbench-shared-inbox:local
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: ./.local/service.env
+        required: false
+    environment:
+      INBOX_DB_URL: jdbc:postgresql://search-db:5432/workbench
+      INBOX_DB_USERNAME: workbench_inbox_service
+      INBOX_DB_PASSWORD_FILE: /run/secrets/inbox-db-password
+      INBOX_GATEWAY_KEY_FILE: /run/secrets/inbox-gateway-key
+      INBOX_SOURCE_ROUTES_FILE: /run/config/inbox-source-routes.json
+      INBOX_RABBITMQ_HOST: inbox-rabbitmq
+      INBOX_RABBITMQ_USERNAME: inbox-service
+      INBOX_RABBITMQ_PASSWORD_FILE: /run/secrets/inbox-broker-password
+      INBOX_GATEWAY_BROKER_USER: workbench-inbox-service
+      INBOX_RABBITMQ_WORKFLOW_USER: workflow-service
+    ports: ["127.0.0.1:${INBOX_SERVICE_PORT:-8083}:8083"]
+    networks: [workbench]
+    volumes:
+      - ./.local/db-runtime.password:/run/secrets/inbox-db-password:ro
+      - ./.local/gateway.key:/run/secrets/inbox-gateway-key:ro
+      - ./.local/broker-consumer.password:/run/secrets/inbox-broker-password:ro
+      - ./.local/source-routes.json:/run/config/inbox-source-routes.json:ro
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8083/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 30s
+networks:
+  workbench:
+    external: true
+    name: ${WORKBENCH_NETWORK:-workbench_appshell_default}

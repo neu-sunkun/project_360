@@ -1,0 +1,4 @@
+# API networks and server-only credentials belong to the independent API repository.
+# Keep this UI-only override for compatibility with existing local deployment calls.
+# The live Node API retains its current mounts until a separate API cutover.
+services: {}

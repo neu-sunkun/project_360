@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow.task-result.v1.schema.json",
+  "title": "workflow.task-result.v1",
+  "description": "A worker's answer to workflow.task.v1. The BPMN step must declare app:externalOutputVariables; Workflow Service accepts only those declared scalar names and rejects platform-reserved names. If requestId is no longer waiting, the result is stale and changes nothing.",
+  "type": "object",
+  "required": ["requestId", "taskId", "topic", "outcome"],
+  "if": { "properties": { "outcome": { "const": "FAILED" } } },
+  "then": { "required": ["errorCode"], "properties": { "errorCode": { "type": "string" } } },
+  "additionalProperties": false,
+  "properties": {
+    "requestId": { "description": "The request's requestId, unchanged.", "type": "string", "format": "uuid" },
+    "taskId": { "description": "The request's taskId, unchanged.", "type": "string", "maxLength": 64 },
+    "topic": { "description": "The request's topic, unchanged.", "type": "string", "maxLength": 200 },
+    "outcome": {
+      "description": "COMPLETED: the work is done. Business results, including 'did not apply' answers such as NOT_SUBMITTED, travel in variables for the workflow's gateways. FAILED: the worker cannot do the work and retrying will not help; the step keeps waiting and gets a dead-letter job, shown as an incident, whose operator retry republishes the same request (same requestId). A transient error is not FAILED: the worker nacks the request so it is redelivered.",
+      "enum": ["COMPLETED", "FAILED"]
+    },
+    "errorCode": {
+      "description": "Required when outcome is FAILED. Shown to operators in the incident.",
+      "type": ["string", "null"],
+      "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+    },
+    "errorMessage": {
+      "description": "Optional detail when outcome is FAILED. Kept with the dead-letter job, never shown as the incident's message, so it may not be safe to display.",
+      "type": ["string", "null"],
+      "maxLength": 500
+    },
+    "variables": {
+      "description": "Set on the process before the step continues only when the BPMN step declares the name in app:externalOutputVariables. JSON scalars only, text at most 4000 characters.",
+      "type": "object",
+      "maxProperties": 50,
+      "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$" },
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string", "maxLength": 4000 },
+          { "type": ["number", "boolean", "null"] }
+        ]
+      }
+    },
+    "completedAt": { "type": ["string", "null"], "format": "date-time" }
+  }
+}

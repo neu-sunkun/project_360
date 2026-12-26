@@ -1,0 +1,7 @@
+{
+  "name": "mfe-uam",
+  "moduleKey": "uam",
+  "basePath": "/clients/uam",
+  "contractVersion": 1,
+  "apiPrefixes": ["/uam/host-token"]
+}

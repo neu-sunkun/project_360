@@ -1,0 +1,39 @@
+{
+  "modules": [
+    { "key": "cases", "label": "Workbench", "abbr": "WB", "group": "", "order": 1, "path": "/workflow/cases", "type": "federated", "manifestUrl": "/ui/cases/manifest.json","roles": ["*"] },
+    { "key": "mywork", "label": "My Work / Team Work", "abbr": "MW", "group": "", "order": 2, "path": "/my-work", "type": "workflow", "roles": ["*"] },
+
+    { "key": "client-360", "label": "Client 360", "abbr": "C3", "group": "Clients", "order": 10, "path": "/clients/360", "type": "federated", "manifestUrl": "http://localhost:5175/manifest.json", "roles": ["*"] },
+    { "key": "inhouse-systems", "label": "Regulatory Services", "abbr": "RS", "group": "Clients", "order": 11, "path": "/clients/inhouse-systems", "type": "federated", "manifestUrl": "http://localhost:5176/manifest.json", "roles": ["*"] },
+    { "key": "cdb", "label": "CDB", "abbr": "CD", "group": "Clients", "order": 11.1, "path": "/clients/inhouse-systems/cdb", "type": "federated", "manifestUrl": "/ui/cdb/manifest.json", "showInNavigation": false, "roles": ["*"] },
+    { "key": "master-search", "label": "Master Search", "abbr": "MS", "group": "Clients", "order": 12, "path": "/clients/master-search", "type": "federated", "manifestUrl": "http://localhost:5177/manifest.json", "roles": ["*"] },
+
+    { "key": "pif-review", "label": "PIF Review (test)", "abbr": "PR", "group": "Orders", "order": 18, "path": "/orders/pif-review", "type": "federated", "manifestUrl": "http://localhost:5183/manifest.json", "roles": ["superadmin"] },
+
+    { "key": "contracts", "label": "Contract Amendments", "abbr": "CT", "group": "Operations", "order": 20, "path": "/ops/contracts", "type": "workflow", "roles": ["superadmin"] },
+    { "key": "commission", "label": "Commission Book-Out", "abbr": "CB", "group": "Operations", "order": 21, "path": "/ops/commission", "type": "workflow", "roles": ["superadmin"] },
+    { "key": "settle", "label": "Settlement & Custody", "abbr": "SC", "group": "Operations", "order": 22, "path": "/ops/settlement", "type": "workflow", "roles": ["superadmin"] },
+    { "key": "requests", "label": "Client Requests", "abbr": "CR", "group": "Operations", "order": 23, "path": "/ops/requests", "type": "workflow", "roles": ["*"] },
+
+    { "key": "findet", "label": "Financial Details", "abbr": "FD", "group": "Reference & Records", "order": 30, "path": "/reference/financial-details", "type": "internal", "roles": ["superadmin"] },
+    { "key": "fx", "label": "FX Rates", "abbr": "FX", "group": "Reference & Records", "order": 31, "path": "/reference/fx", "type": "internal", "roles": ["*"] },
+    { "key": "docs", "label": "Documents", "abbr": "DO", "group": "Reference & Records", "order": 32, "path": "/reference/documents", "type": "internal", "roles": ["*"] },
+    { "key": "report", "label": "Reporting", "abbr": "RP", "group": "Reference & Records", "order": 33, "path": "/reference/reporting", "type": "federated", "manifestUrl": "http://localhost:5178/manifest.json", "roles": ["*"] },
+    { "key": "audit", "label": "Audit Trail", "abbr": "AU", "group": "Reference & Records", "order": 34, "path": "/reference/audit", "type": "internal", "roles": ["superadmin"] },
+
+    { "key": "access", "label": "Access Rights", "abbr": "AR", "group": "Administration", "order": 40, "path": "/admin/access", "type": "federated", "manifestUrl": "/ui/admin/manifest.json", "roles": ["admin", "superadmin"] },
+    { "key": "daily-processing", "label": "Daily Processing", "abbr": "DP", "group": "Administration", "order": 41, "path": "/admin/daily-processing", "type": "local", "appId": "daily-processing", "roles": ["admin", "superadmin"] },
+
+    { "key": "hr", "label": "HR Service", "abbr": "HR", "group": "Integrations", "order": 50, "path": "/integrations/hr", "type": "microservice", "serviceKey": "hr", "roles": ["superadmin"] },
+    { "key": "finance-svc", "label": "Finance Service", "abbr": "FN", "group": "Integrations", "order": 51, "path": "/integrations/finance", "type": "microservice", "serviceKey": "finance", "roles": ["superadmin"] },
+    {"key": "admin-email-templates","label": "Email Templates","abbr": "EM","group": "Administration","order": 46,"path": "/workflow/email-templates","type": "local","appId": "workflow-platform","roles": ["superadmin", "email-template-editor", "email-template-publisher"]},
+    {"key": "admin-executions","label": "Execution Monitor","abbr": "EX","group": "Administration","order": 43,"path": "/workflow/executions","type": "local","appId": "workflow-platform","roles": ["admin", "superadmin"]},
+    {"key": "admin-processes","label": "Process Execution","abbr": "EX","group": "Administration","order": 43,"path": "/workflow/processes","type": "local","appId": "workflow-platform","showInNavigation": false,"roles": ["admin", "superadmin"]},
+    {"key": "admin-workflows","label": "Workflow Editor","abbr": "WF","group": "Administration","order": 44,"path": "/workflow/workflows","type": "local","appId": "workflow-platform","roles": ["superadmin"]},
+    {"key": "admin-decisions","label": "Decision Tables","abbr": "DM","group": "Administration","order": 45,"path": "/workflow/decisions","type": "local","appId": "workflow-platform","roles": ["superadmin"]},
+    {"key": "admin-case-configuration","label": "Case Configuration","abbr": "CC","group": "Administration","order": 47,"path": "/workflow/case-configuration","type": "local","appId": "workflow-platform","roles": ["superadmin", "case-configuration-editor", "case-configuration-publisher"]},
+    {"key": "admin-business-calendars","label": "Business Calendars","abbr": "BC","group": "Administration","order": 48,"path": "/workflow/business-calendars","type": "local","appId": "workflow-platform","roles": ["superadmin"]},
+    {"key": "admin-dead-letters","label": "Workflow Incidents","abbr": "IN","group": "Administration","order": 43.5,"path": "/workflow/dead-letters","type": "local","appId": "workflow-platform","roles": ["admin", "superadmin"]},
+    {"key": "delegation", "label": "Availability & Delegation", "abbr": "DG", "group": "Administration", "order": 49, "path": "/my/availability", "type": "federated", "manifestUrl": "/ui/delegation/manifest.json", "roles": ["*"]}
+  ]
+}

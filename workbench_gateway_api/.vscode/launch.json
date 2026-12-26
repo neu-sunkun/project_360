@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Workbench Java Backend",
+      "request": "launch",
+      "mainClass": "com.workbench.WorkbenchApplication",
+      "cwd": "${workspaceFolder}",
+      "vmArgs": "-Djdk.net.unixdomain.tmpdir=${workspaceFolder}/.local/selector-tcp-fallback",
+      "env": { "WORKBENCH_ENV_FILE": "${workspaceFolder}/.env.local" },
+      "console": "integratedTerminal"
+    }
+  ]
+}

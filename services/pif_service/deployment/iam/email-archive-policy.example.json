@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ArchiveEmailObjects",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject", "s3:GetObjectVersion"],
+      "Resource": "arn:aws:s3:::<archive-bucket>/<archive-prefix>/*"
+    },
+    {
+      "Sid": "EncryptAndVerifyEmailArchives",
+      "Effect": "Allow",
+      "Action": ["kms:GenerateDataKey", "kms:Decrypt"],
+      "Resource": "<archive-kms-key-arn>",
+      "Condition": {
+        "StringEquals": {
+          "kms:ViaService": "s3.<archive-region>.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

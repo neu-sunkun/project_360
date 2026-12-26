@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "notification.send.v1.schema.json",
+  "title": "notification.send.v1",
+  "type": "object",
+  "required": ["notificationId", "template", "recipients", "correlation"],
+  "additionalProperties": false,
+  "properties": {
+    "notificationId": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]*$"
+    },
+    "template": {
+      "type": "object",
+      "required": ["key"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,99}$" },
+        "version": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "recipients": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "to": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/address" } },
+        "groups": { "type": "array", "maxItems": 20, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,99}$" } },
+        "cc": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/address" } },
+        "bcc": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/address" } }
+      }
+    },
+    "data": { "type": "object" },
+    "correlation": {
+      "type": "object",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string", "maxLength": 100 },
+        "caseId": { "type": "string", "maxLength": 200 },
+        "caseNumber": { "type": "string", "maxLength": 200 },
+        "processInstanceId": { "type": "string", "maxLength": 200 },
+        "activityId": { "type": "string", "maxLength": 200 },
+        "businessKey": { "type": "string", "maxLength": 200 },
+        "traceId": { "type": "string", "maxLength": 200 }
+      }
+    }
+  },
+  "$defs": {
+    "address": {
+      "type": "object",
+      "required": ["email"],
+      "additionalProperties": false,
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 320 },
+        "name": { "type": "string", "maxLength": 200 }
+      }
+    }
+  }
+}

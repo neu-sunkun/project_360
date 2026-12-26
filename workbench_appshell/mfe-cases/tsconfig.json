@@ -1,0 +1,33 @@
+{
+  "extends": "../frontend/tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": [
+      "../frontend/node_modules/@types",
+      "../frontend/node_modules"
+    ],
+    "paths": {
+      "react": [
+        "../frontend/node_modules/@types/react"
+      ],
+      "react/*": [
+        "../frontend/node_modules/@types/react/*"
+      ],
+      "react-dom": [
+        "../frontend/node_modules/@types/react-dom"
+      ],
+      "react-dom/*": [
+        "../frontend/node_modules/@types/react-dom/*"
+      ],
+      "react-router-dom": [
+        "../frontend/node_modules/react-router-dom"
+      ],
+      "react-router": [
+        "../frontend/node_modules/react-router"
+      ]
+    }
+  },
+  "include": [
+    "src/entry.tsx",
+    "src/routes.tsx"
+  ]
+}

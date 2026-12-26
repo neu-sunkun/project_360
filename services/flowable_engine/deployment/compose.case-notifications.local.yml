@@ -1,0 +1,14 @@
+# Opt-in local case inbox publisher. Supply the same server-only key to Workbench.
+services:
+  workflow-service:
+    environment:
+      CASE_NOTIFICATIONS_ENABLED: "true"
+      CASE_NOTIFICATIONS_WORKBENCH_URL: http://host.docker.internal:4000
+      CASE_NOTIFICATIONS_KEY_FILE: /run/secrets/case-notifications
+      CASE_NOTIFICATIONS_GROUP_MAP: ${CASE_NOTIFICATIONS_GROUP_MAP:-{}}
+    volumes:
+      - type: bind
+        source: ./.local/case-notifications/gateway.key
+        target: /run/secrets/case-notifications
+        read_only: true
+        bind: { create_host_path: false }

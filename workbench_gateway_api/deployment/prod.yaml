@@ -1,0 +1,60 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `api.image.tag` and
+# `database.host`.
+# Replace every <placeholder> before the first production release. Sizing starts from UAT; revisit it after the UAT load test.
+# Open: the chart still runs its own Redis; using ElastiCache needs a chart change.
+rolePrefix: prod_
+
+# The shell's HTTPS origin: also the Entra redirect origin.
+publicUrl: https://<prod-workbench-host>
+
+# The portal modules in this environment's workbench-api image (Helm ignores this block). The pipeline passes no build
+# arguments, so workbench_gateway_api/Dockerfile defaults to this list: change it there too, and rebuild.
+# The list must equal the modules workbench_appshell deploys here (its chart's mfes).
+imageBuild:
+  MFE_KEYS: access,cases,cdb,client-360,delegation,inhouse-systems,master-search,pif-review
+
+# One RDS instance per database: the pipeline sets database.host to the Shared Entra (entra_access) instance.
+
+entraService:
+  url: "https://<prod-shared-entra-internal-host>"
+
+serviceAuth:
+  # Every service's serviceAuth.issuer in this environment must match.
+  issuer: workbench-eks-prod
+  transport: tls
+  # Verify against the prod cluster's Kubernetes API token audience.
+  kubernetesAudience: "<prod-kubernetes-api-audience>"
+  clients:
+    # pif-service: creates its configured external case type and delegates only its configured review task.
+    system:serviceaccount:<prod-namespace>:pif-service:
+      service: pif-service
+      grants:
+        case-api: [case.create.service]
+        entra: [directory.lookup.service]
+        mastersearch: [pif.directory.service]
+        notification: [notification.templates.read, notification.recipient-groups.read]
+        workflow-service: [workflow.task.complete.service]
+
+# The prod Workbench Entra registration (public identifiers, not secrets).
+entra:
+  tenantId: <prod-entra-tenant-id>
+  clientId: <prod-workbench-client-id>
+  apiScope: api://<prod-workbench-client-id>/UOBKH_SG_PROJECT360_Access
+  # 2.0 once the registration's accessTokenAcceptedVersion is 2; otherwise "1.0,2.0".
+  tokenVersions: "2.0"
+
+uam:
+  issuer: workbench-eks-prod
+
+api:
+  # One active replica until the pod-local PIF store and export files move to shared storage.
+  replicas: 1
+  env:
+    MS_WORKFLOW_PLATFORM_BASE_URL: "https://<prod-workflow-service-internal-host>"
+    MS_WORKFLOW_PLATFORM_CASES_BASE_URL: "https://<prod-case-api-internal-host>"
+    MS_WORKFLOW_PLATFORM_NOTIFICATIONS_BASE_URL: "https://<prod-notification-internal-host>"
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits: { memory: 1Gi }
+serviceAccount:
+  roleArn: "<prod-workbench-api-role-arn>"

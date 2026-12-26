@@ -1,0 +1,23 @@
+# Production (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `image.tag` and `database.host`.
+# Replace every <placeholder> before the first production release. Sizing starts from UAT; revisit it after the UAT load test.
+rolePrefix: prod_
+serviceAuth:
+  # Must match the gateway's serviceAuth.issuer in this environment.
+  issuer: workbench-eks-prod
+  gatewayUrl: "https://<prod-gateway-internal-host>"
+  peerUrl: "https://<prod-workflow-service-internal-host>"
+  transport: tls
+workflowCases:
+  rbacUrl: "https://<prod-gateway-internal-host>"
+  # Amazon MQ (RabbitMQ) private AMQPS endpoint, the same one Workflow Service uses.
+  brokerHost: "<prod-amazon-mq-host>"
+  brokerPort: 5671
+  brokerTls: true
+env:
+  WORKFLOW_SERVICE_URL: "https://<prod-workflow-service-internal-host>"
+replicas: 2
+resources:
+  requests: { cpu: 500m, memory: 1536Mi }
+  limits: { memory: 1536Mi }
+serviceAccount:
+  roleArn: "<prod-case-api-role-arn>"

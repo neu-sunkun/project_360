@@ -1,0 +1,54 @@
+{
+  "$comment": "The pipeline supplies the Aurora endpoint only. The workload uses RDS IAM for entra_access as <prefix>entra_access_role.",
+  "enabled": true,
+  "release": "shared-entra",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "inputs": [
+    ".",
+    "../shared_services/deployment/preflight.sh"
+  ],
+  "secrets": [
+    {
+      "name": "shared-entra-credentials",
+      "requiredKeys": [
+        "workbench-gateway.key",
+        "token-encryption.key",
+        "webhook-client-state.key"
+      ]
+    },
+    {
+      "name": "workbench-api-redis",
+      "requiredKeys": [
+        "REDIS_PASSWORD"
+      ]
+    }
+  ],
+  "database": {
+    "endpointOnly": true
+  },
+  "images": [
+    {
+      "repository": "shared-entra",
+      "context": ".",
+      "dockerfile": "Dockerfile",
+      "build": "mvn -B -ntp verify",
+      "inputs": [
+        "pom.xml",
+        "src/main",
+        "src/test",
+        "database",
+        "Dockerfile",
+        ".dockerignore",
+        "deployment/dev-deploy.json",
+        "deployment/test-bootstrap-image.sh"
+      ],
+      "tagValue": "image.tag"
+    }
+  ],
+  "smoke": {
+    "service": "shared-entra",
+    "port": 8095,
+    "path": "/ready"
+  }
+}

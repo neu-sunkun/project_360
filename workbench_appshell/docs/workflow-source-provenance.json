@@ -1,0 +1,735 @@
+{
+  "source": "C:/Projects/WorkflowSystem/UI/WorkBenchGateway/workbench_appshell_gateway",
+  "target": "C:/Projects/WorkflowSystem/UI/Updated_WorkbenchGateway/workbench_appshell",
+  "branch": "feature/workbench_gateway",
+  "sourceCommit": "53283a9b7a5a45a971c00baa8011d868ed0af9fb",
+  "sourceIncludesWorkingTreeChanges": true,
+  "copiedAt": "2026-10-08",
+  "sourceFiles": [
+    {
+      "file": "frontend/workflow-platform/src/api/client.ts",
+      "target": "frontend/flowable-shared-components/src/api/client.ts",
+      "sha256": "39a825925b39cf0e255115b3ad087840a89f4e06a54fd965b83d2b64da7434bb"
+    },
+    {
+      "file": "frontend/workflow-platform/src/api/notificationDeadLetters.test.ts",
+      "target": "frontend/flowable-shared-components/src/api/notificationDeadLetters.test.ts",
+      "sha256": "cd0605e413d170df01202a571570cc499d639a0d0cf325527122665b4d0e1a08"
+    },
+    {
+      "file": "frontend/workflow-platform/src/api/types.ts",
+      "target": "frontend/flowable-shared-components/src/api/types.ts",
+      "sha256": "da6e1cd61a57c4525840a11e8c7f5e21d2be5b57071b3a5cf390e642d1f29f02"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/appModdle.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/appModdle.ts",
+      "sha256": "3e5f7ddb09e8035264aac603d357b2ace95b3280601ddfaeada143220fbb1e08"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/ensureBpmnDiagram.test.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/ensureBpmnDiagram.test.ts",
+      "sha256": "a4aaf08c9412daa759f33afb95601111668f7466c65cbc83cbd839e4a337dab2"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/ensureBpmnDiagram.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/ensureBpmnDiagram.ts",
+      "sha256": "b7b3b378ae1a905b4f6e539d839b8c591dd805853e907ea55664de53b8a18174"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/iconFont.test.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/iconFont.test.ts",
+      "sha256": "b65fc7e6cfcef7512ff4f249bb18316f9670a63603734fb1d4dacb5980d75556"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/iconFont.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/iconFont.ts",
+      "sha256": "5a28b46e316081f0db5c70780e6f542b329a932f98f79c818fbc490afba75018"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/mapping.test.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/mapping.test.ts",
+      "sha256": "15b862634a1fc87cb4b7490ed2dc82a3dab8899d072c275e96bb2539ede703ac"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/mapping.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/mapping.ts",
+      "sha256": "c0fad18dc1b7b63e2d453640911742939df5fb9f79915e3fa3a0f4b87be68d80"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/modelerTypes.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/modelerTypes.ts",
+      "sha256": "9a5589eb00c23ac1f06ef9adac4081092efd74351c866da0e308504a0dd607e1"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/reusableOverrides.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/reusableOverrides.ts",
+      "sha256": "ef466f89f61205f0a7f76b445c35b1faa5d99c86cccf3bee45eff459c6bc8140"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/validateDiagram.test.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/validateDiagram.test.ts",
+      "sha256": "7bb3c3b6be6cfc4d8170eda7ff97feae0b5b84aaa0047e12aaa9dfab125c05cf"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn/validateDiagram.ts",
+      "target": "frontend/flowable-shared-components/src/bpmn/validateDiagram.ts",
+      "sha256": "7415388b508196c35e88d0afadbdb3ff9ed5612a64b36dc12db7d372524b5012"
+    },
+    {
+      "file": "frontend/workflow-platform/src/bpmn-moddle.d.ts",
+      "target": "frontend/flowable/workflow-platform/src/bpmn-moddle.d.ts",
+      "sha256": "c35df06b73fabfc43099360530c7803f6dfffbbad8acb7e2cc020ea716034189"
+    },
+    {
+      "file": "frontend/workflow-platform/src/case/testAssignees.ts",
+      "target": "frontend/flowable-shared-components/src/case/testAssignees.ts",
+      "sha256": "da7a97e902956d90ccb42041f8b9c361e436178381f9c6b1cf2ef999a174f3e9"
+    },
+    {
+      "file": "frontend/workflow-platform/src/case/workflowView.test.ts",
+      "target": "frontend/flowable-shared-components/src/case/workflowView.test.ts",
+      "sha256": "83bc5580cfee8d96321399a751659507682b80e9bf25b00797a40eb2ff83d0f1"
+    },
+    {
+      "file": "frontend/workflow-platform/src/case/workflowView.ts",
+      "target": "frontend/flowable-shared-components/src/case/workflowView.ts",
+      "sha256": "f825fdeeee8cb6f8738346c5f0c6e3bb74e30aa6ee197baa44418d58b419a330"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/ApprovalTestPanel.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/ApprovalTestPanel.test.tsx",
+      "sha256": "9a9bc1ee381bb8e39acc7d01de4f96640b482abfeb5a4fae09fd733b3e849177"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/ApprovalTestPanel.tsx",
+      "target": "frontend/flowable-shared-components/src/components/ApprovalTestPanel.tsx",
+      "sha256": "768f1c64e4d796ee25b47781e1341377c2690d9979840ec9b830cdefda7c6348"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/BpmnEditor.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/BpmnEditor.test.tsx",
+      "sha256": "7bc300570350494f35677326f4dd720b164fa5e0be6c1445ff8cf8897a3b34c6"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/BpmnEditor.tsx",
+      "target": "frontend/flowable-shared-components/src/components/BpmnEditor.tsx",
+      "sha256": "0d3d389080117a150588c7d380a6eb0715ce32a53c5f4e9a45a74ba3365cae53"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/BpmnReadOnlyViewer.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/BpmnReadOnlyViewer.test.tsx",
+      "sha256": "89cce65e289e5152a53d5b8eb9154edfa781c203f0e6ae4d35119e9bd772aae7"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/BpmnReadOnlyViewer.tsx",
+      "target": "frontend/flowable-shared-components/src/components/BpmnReadOnlyViewer.tsx",
+      "sha256": "ff42567eedd37ef0ca418e30a3e6c3e751f2fea4720b6ee22dac06df740ab2a3"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/CaseApprovalProgress.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/CaseApprovalProgress.test.tsx",
+      "sha256": "29c6775c13c2ef9143f1b931588303f6826979b481ac13259fb7a2b4b571d0b0"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/CaseApprovalProgress.tsx",
+      "target": "frontend/flowable-shared-components/src/components/CaseApprovalProgress.tsx",
+      "sha256": "2bd96d4097ce1d88489cfdc459c4c9283b1ab4778630ac5d60823a918ea9f810"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/CaseDataTable.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/CaseDataTable.test.tsx",
+      "sha256": "3c36d1620157d19e152cd4de9611adc5361d23c22b7917719e56a01395dd448b"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/CaseDataTable.tsx",
+      "target": "frontend/flowable-shared-components/src/components/CaseDataTable.tsx",
+      "sha256": "6e9090e88ca1b3fb98e7364be1ec093987f779a00460910d5b3ce6c38fdfaf07"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/CaseProcessTimeline.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/CaseProcessTimeline.test.tsx",
+      "sha256": "56bac41e7690a7fcb8016d406ed2819731fa9f8cccbdf940e85522f9cece14a9"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/CaseProcessTimeline.tsx",
+      "target": "frontend/flowable-shared-components/src/components/CaseProcessTimeline.tsx",
+      "sha256": "b6046c036c8f47740cdcbeedf1bba4103ad7085c97a3ce1cae8428d70ea58aa2"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/CaseTaskAssignee.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/CaseTaskAssignee.test.tsx",
+      "sha256": "06b34e2811762a5c3664518a134388266bd2cadbb5576f1a45069203c88cf985"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/CaseTaskAssignee.tsx",
+      "target": "frontend/flowable-shared-components/src/components/CaseTaskAssignee.tsx",
+      "sha256": "f59b9646475206685cd190022328a359694e93ec579854e9fe1dd972c4378ec0"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/dead-letter-email.css",
+      "target": "frontend/flowable-shared-components/src/components/dead-letter-email.css",
+      "sha256": "15aa92255cb3006c61ff6cdd02a81271f9badd4879b1f727e5facc9eabc3499b"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DeadLetterEmailDialog.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DeadLetterEmailDialog.tsx",
+      "sha256": "f8fb169a77ec47655cbbcd9fcaa815969cbb98e4a417876c4eb560b6fb76025f"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DeadLetterRecoveryDialog.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DeadLetterRecoveryDialog.tsx",
+      "sha256": "6e875c93b3c99a0f8dac7e7fb068fec571b8669bdb46938cb9e45033233b7f89"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DefinitionAuditTimeline.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DefinitionAuditTimeline.tsx",
+      "sha256": "ac74aea4c56576a0c7431587d4e8142b94342954fbc9f47980f8ffd216dc9a35"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DesignerPalette.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DesignerPalette.test.tsx",
+      "sha256": "8643484bbb462f662762e174d47ebf31dddc64674ce74ba9babaf67fc580e833"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DesignerPalette.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DesignerPalette.tsx",
+      "sha256": "c00f20ec1fbf931d729b7f368fc53dc009a20388e518d864787a2530ac9dca37"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DirectoryUserField.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DirectoryUserField.tsx",
+      "sha256": "03eb44cc3fed5accccc1633f41e932952e27d206051606d934801d502fad7dff"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DirectoryUserName.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DirectoryUserName.test.tsx",
+      "sha256": "bb0d5d1f9f0a9441c07e5519e4f6bf03c28cbf6c3747d85e35abf78efccd2ec8"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DirectoryUserName.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DirectoryUserName.tsx",
+      "sha256": "91a72d20902596efa1dab2f33866eedf2521e071ff61cfbabce447ed04742072"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DirectoryUserPicker.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DirectoryUserPicker.test.tsx",
+      "sha256": "5213211cff27a033a19321955ab9c4bcd1374426f28737da86cb238ca00e5599"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DirectoryUserPicker.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DirectoryUserPicker.tsx",
+      "sha256": "a0f81e6ec7d5def0474b66b6a9acc951be9833d3840943e50f3f6f074b83d651"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DirectoryViews.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DirectoryViews.test.tsx",
+      "sha256": "d9eac08b7f1aa43a70adabca2ff6ed8974a2e2c5f65470bd03a40242e2230da9"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DmnEditor.directory.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DmnEditor.directory.test.tsx",
+      "sha256": "7b5d32355a0144c580c495832c9df2af10c0a4256d629f8cd4710685081e7ec1"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DmnEditor.interaction.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DmnEditor.interaction.test.tsx",
+      "sha256": "dda55c1cd2e95ba386b3cae8b396946bc5fb0854c8d6bd93e2e5dffc20215d6d"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DmnEditor.rows.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DmnEditor.rows.test.tsx",
+      "sha256": "be4c2689a93455b45dc2587524f5c5704a4838639c1981ed7cf9d74b5f44cb73"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DmnEditor.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DmnEditor.test.tsx",
+      "sha256": "c2841cd65d1a30369e03f9ff8c26d6c6549f502e8be680140de8171be855a116"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DmnEditor.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DmnEditor.tsx",
+      "sha256": "7b92db8c7ff77b5e174174571c4882b1dd89f4de95a2a2be21797d32f0335d84"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DmnReadOnlyViewer.directory.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DmnReadOnlyViewer.directory.test.tsx",
+      "sha256": "e065c6b51cee0d51ec44f7fcb915067319c17cb27ba3798cb1ff1da793edba86"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DmnReadOnlyViewer.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DmnReadOnlyViewer.test.tsx",
+      "sha256": "490187a2d786745ba4eb9cb7e8449871553315f4ed0d32b64ca6d0f0a62186c9"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/DmnReadOnlyViewer.tsx",
+      "target": "frontend/flowable-shared-components/src/components/DmnReadOnlyViewer.tsx",
+      "sha256": "f8b56d2a9502ff7922f3a177254ae54ff641b9ca4ccdab8f39be597183702bed"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/ExecutionIncidents.tsx",
+      "target": "frontend/flowable-shared-components/src/components/ExecutionIncidents.tsx",
+      "sha256": "316bdaaa75453512da392ef6736561bb0a62646c5cdb50015188376c6f911006"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/ExecutionRestartDialog.tsx",
+      "target": "frontend/flowable-shared-components/src/components/ExecutionRestartDialog.tsx",
+      "sha256": "7d0788146b2af02bd2ba154d69e5841dd0098fdcfc2d908633152694ff4a1d5b"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/ExecutionTimeline.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/ExecutionTimeline.test.tsx",
+      "sha256": "426165f86914818db63e206e619ba8a6d199ae94a46b0744e7b25c533d77c51d"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/ExecutionTimeline.tsx",
+      "target": "frontend/flowable-shared-components/src/components/ExecutionTimeline.tsx",
+      "sha256": "ffdf6b1e0fc140fbb3e9c12caf6909d30282b1437f16ab4d95883c74de1d7cc6"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/FeedbackNotice.tsx",
+      "target": "frontend/flowable-shared-components/src/components/FeedbackNotice.tsx",
+      "sha256": "07428b27efd85b611554abaa99b4c5c6e4167cdbf529cac760747ee4792b0f36"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/MappingEditor.tsx",
+      "target": "frontend/flowable-shared-components/src/components/MappingEditor.tsx",
+      "sha256": "99604a7f5dd35f08878a96e8a4a94e05accb0993403c2ea118cde6e5bc61872f"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/PropertiesPanel.directory.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/PropertiesPanel.directory.test.tsx",
+      "sha256": "f05e5ec7a6c54866941358b977ea2d41f5c6f120109700f09ae444934811f9fd"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/PropertiesPanel.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/PropertiesPanel.test.tsx",
+      "sha256": "928c2445ec09b6a0a4a5f6abba6f661c87da681482787ce2352180eddfe6c77c"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/PropertiesPanel.tsx",
+      "target": "frontend/flowable-shared-components/src/components/PropertiesPanel.tsx",
+      "sha256": "37e843497ed68bef7662eab94beffed16915e84d9e171655530b5c2f227c2321"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/ReusableOverridesEditor.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/ReusableOverridesEditor.test.tsx",
+      "sha256": "6ae6821b90b1399f307524f7a06960ecc60110a1cc450e49b3fb10ef66b5d781"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/ReusableOverridesEditor.tsx",
+      "target": "frontend/flowable-shared-components/src/components/ReusableOverridesEditor.tsx",
+      "sha256": "c099fef622dcf78b0ce68cfb627d184f975c76018ca3346acae77ba9ca00dc2b"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/RuntimeViewer.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/RuntimeViewer.test.tsx",
+      "sha256": "778196f78400a5db13cd26443be65dd25f2af905cb5467d27ae5b9ce9d049e5d"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/RuntimeViewer.tsx",
+      "target": "frontend/flowable-shared-components/src/components/RuntimeViewer.tsx",
+      "sha256": "e7c13a6840c59f80cb4770af33e64e8e7537f1c75cbcf5137cdc26f2088527a4"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/TestRunPanel.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/TestRunPanel.test.tsx",
+      "sha256": "779a09e4a05365db1faf38efdf09367141457be634f39adb992f94f33b8dbc61"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/TestRunPanel.tsx",
+      "target": "frontend/flowable-shared-components/src/components/TestRunPanel.tsx",
+      "sha256": "63d72cd10b2985ee1197c8ec8aa66ad7592954d4a4fda8c38d5988c9521548df"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/timelinePresentation.ts",
+      "target": "frontend/flowable-shared-components/src/components/timelinePresentation.ts",
+      "sha256": "52d8f64f1f4e3ca45ad543eb4290b594a7fba7033162b9e4ffbb46ad23201d12"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/useHistoryOverflow.test.tsx",
+      "target": "frontend/flowable-shared-components/src/components/useHistoryOverflow.test.tsx",
+      "sha256": "8b9fa597c9b6ce09a5a8e4309eb317899b6849b255d2cad796896fa5831f909f"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/useHistoryOverflow.ts",
+      "target": "frontend/flowable-shared-components/src/components/useHistoryOverflow.ts",
+      "sha256": "272ff32493f3396661ce429cb916ad99ea92f77360679cfa31241d30bb24e871"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/useStatusRefresh.ts",
+      "target": "frontend/flowable-shared-components/src/components/useStatusRefresh.ts",
+      "sha256": "313fc6376e84d2dee4f30f5ad5cb7fa37b8d199e0f79dd3175066fb62c23bf37"
+    },
+    {
+      "file": "frontend/workflow-platform/src/components/WorkflowError.tsx",
+      "target": "frontend/flowable-shared-components/src/components/WorkflowError.tsx",
+      "sha256": "192466d700992f3606bae4a9face9ad9a83b4f3af48ef52cca460b64c0bf0770"
+    },
+    {
+      "file": "frontend/workflow-platform/src/dmn/headerEditing.js",
+      "target": "frontend/flowable-shared-components/src/dmn/headerEditing.js",
+      "sha256": "1ebcf5da503397433c1ad7e623a4fbf947688327c785a6bd753df543b6a62189"
+    },
+    {
+      "file": "frontend/workflow-platform/src/dmn/readOnlyUserNames.js",
+      "target": "frontend/flowable-shared-components/src/dmn/readOnlyUserNames.js",
+      "sha256": "994ca98279ffb2b9a790511f635a405142bac302136030e92354a3839804cacc"
+    },
+    {
+      "file": "frontend/workflow-platform/src/dmn/ruleRowActions.js",
+      "target": "frontend/flowable-shared-components/src/dmn/ruleRowActions.js",
+      "sha256": "453b6868f113838e521ae34c790bb08f25ae7e2bf1c7d46fe2026caa9170efc2"
+    },
+    {
+      "file": "frontend/workflow-platform/src/dmn/shadowEvents.ts",
+      "target": "frontend/flowable-shared-components/src/dmn/shadowEvents.ts",
+      "sha256": "c2f2fd072e7c444f1f6e13f76b40fd625ab4ac24987c1eed9d84fc7fd66871cc"
+    },
+    {
+      "file": "frontend/workflow-platform/src/dmn/userSelection.js",
+      "target": "frontend/flowable-shared-components/src/dmn/userSelection.js",
+      "sha256": "55b2e4a3fb339bd936da4ee6f725de5f6d9d3b107ef5210e5014911343e7e1d9"
+    },
+    {
+      "file": "frontend/workflow-platform/src/dmn-js.d.ts",
+      "target": "frontend/flowable/workflow-platform/src/dmn-js.d.ts",
+      "sha256": "c33247524ede4bfac5606d574cbbfb10696cb022a29cc87bf62774d81d4fbfb3"
+    },
+    {
+      "file": "frontend/workflow-platform/src/hostIntegration.test.ts",
+      "target": "frontend/flowable/workflow-platform/src/hostIntegration.test.ts",
+      "sha256": "a76c336282158d7e8d9150579ba539d22021ca29adff9c6a1bc77a31c09a6659"
+    },
+    {
+      "file": "frontend/workflow-platform/src/hostIntegration.ts",
+      "target": "frontend/flowable-shared-components/src/hostIntegration.ts",
+      "sha256": "be7186b4c07e592c81715f3c1de9a1fbf312541cf036a8d4d8accfa0fa9490e5"
+    },
+    {
+      "file": "frontend/workflow-platform/src/module/apps/cases.tsx",
+      "target": "mfe-cases/src/routes.tsx",
+      "sha256": "906d652f15bc368db5eb41137e2db7400955eb4ec6035bee92b1be86dddc38dc"
+    },
+    {
+      "file": "frontend/workflow-platform/src/module/mount.tsx",
+      "target": "mfe-cases/src/entry.tsx",
+      "sha256": "a66816fd02302697dc847468c93f87456d91e5cf903546860b7a7bb26096006f"
+    },
+    {
+      "file": "frontend/workflow-platform/src/module/responsive.css",
+      "target": "frontend/flowable-shared-components/src/responsive.css",
+      "sha256": "ba12366a64307d95a80a2704cdf0cd3b89c072a0946cb81edff266a258eaf413"
+    },
+    {
+      "file": "frontend/workflow-platform/src/module-app.d.ts",
+      "target": "frontend/flowable/workflow-platform/src/module-app.d.ts",
+      "sha256": "eebd2996f823e511a765255484ecf4217243840ea73e6004297774fc19157a2e"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/BusinessCalendarDetailPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/BusinessCalendarDetailPage.test.tsx",
+      "sha256": "3bab028d0d5e305a99d2b93d604568a2d03a1a7ecf9ca70362f56575909a6ac4"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/BusinessCalendarDetailPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/BusinessCalendarDetailPage.tsx",
+      "sha256": "33fd4811e6dd080f4bc7ef63237e63765c2ea79b0fb172a5d691a3fd36139856"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/BusinessCalendarsPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/BusinessCalendarsPage.test.tsx",
+      "sha256": "e10a7634564c06efaac978f4e3c4d802de5e17a08c6780dcc32f08d573aa735e"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/BusinessCalendarsPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/BusinessCalendarsPage.tsx",
+      "sha256": "0fbc50eda69481d2ea029c1e0f888c3b94ade779661d9097cf6d7029921070fd"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/CaseConfigurationDetailPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/CaseConfigurationDetailPage.tsx",
+      "sha256": "2c7902e660f687c5b24443e164264233ea7ca06bfec812dd81c896bc005e6430"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/CaseConfigurationPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/CaseConfigurationPage.test.tsx",
+      "sha256": "5f85b8d844f6acca880696fe94775e969e471510c8827ec1b63ee98374b7de4b"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/CaseConfigurationPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/CaseConfigurationPage.tsx",
+      "sha256": "9c458639fdf8cc787f5bacb75ee3f2f57cda282c233c8d9360efdf2fdc9ba7bd"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/CaseDetailPage.test.tsx",
+      "target": "mfe-cases/src/pages/CaseDetailPage.test.tsx",
+      "sha256": "a14995acd7aba176395ecdd3513c7615e59a50fad2696303c1e5df83a80505cc"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/CaseDetailPage.tsx",
+      "target": "mfe-cases/src/pages/CaseDetailPage.tsx",
+      "sha256": "5dc162197173ab65ebf67cdee4d34b3c84b4745ee442deea357515446fe55409"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/CasesPage.test.tsx",
+      "target": "mfe-cases/src/pages/CasesPage.test.tsx",
+      "sha256": "f632b8c00dfc4cf56df64f135dcd57c2bda08afba7cce03cca8d317593ccdafb"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/CasesPage.tsx",
+      "target": "mfe-cases/src/pages/CasesPage.tsx",
+      "sha256": "21b380a8e496aee8ae7eb778d747404e4e51310042f82e4aa46f539c3fe4ae9d"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DeadLettersPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DeadLettersPage.test.tsx",
+      "sha256": "d583a12d67ed65bb299ca26b7fdc4b9581241c3de50955c3d43038abad6f1678"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DeadLettersPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DeadLettersPage.tsx",
+      "sha256": "91cc6613316518abe2f166fa85fe5716434009269712a290c14c3f4ba58d0929"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DecisionDesignerPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DecisionDesignerPage.test.tsx",
+      "sha256": "22a7141a70d8c6c20aa87cd31e6175ed1c58ad90fa90f3714cd885a0150825d2"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DecisionDesignerPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DecisionDesignerPage.tsx",
+      "sha256": "9e1d22106c269bc0cfe4a98dc2bcd26044a322d8e5bcb181748ef2d24364013d"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DecisionsPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DecisionsPage.tsx",
+      "sha256": "394fcfb72c43dddd8473411fce8ccd0eb12f39097a30a8ccb2a894c71f0941c4"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DecisionVersionPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DecisionVersionPage.tsx",
+      "sha256": "0a080d123db77fcd32c53d190fc4b29f5ef549dad1a01950a28a14cbc7e9cd5e"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DecisionVersionsPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DecisionVersionsPage.test.tsx",
+      "sha256": "de7003efaf240aaa85e44dd7f3c697f54b86486b5c7fcb09d2651f767cddb36d"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DecisionVersionsPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DecisionVersionsPage.tsx",
+      "sha256": "3b56f721c85bb86ff15f5dc61cb54e0b957a94262785a21850950c196745f41a"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DefinitionHistoryPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DefinitionHistoryPage.test.tsx",
+      "sha256": "eae60989d5e34d933316080fe86e2f01d48558a69888e3632261e36db51f8ec9"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DesignerPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DesignerPage.test.tsx",
+      "sha256": "3809b77100ff8378dbce89c1e549226c74946521f2b17fed1db931c395b672a3"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DesignerPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DesignerPage.tsx",
+      "sha256": "1a311d903f2e4a84ae9519c01e9a0423a636cd58dd6ecbfee8df01389fd00e51"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DesignerPage.viewport.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DesignerPage.viewport.test.tsx",
+      "sha256": "158b942da999f748518d542ee12769923262438837a699c224a60413f8371a14"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/DesignerValidation.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/DesignerValidation.test.tsx",
+      "sha256": "f3d2e6cbfa0a3108cc3ccbea8f52d7123bab726a0d0786f765182ab88e4d4949"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/ExecutionsPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/ExecutionsPage.test.tsx",
+      "sha256": "128d0472277c80eed7b237fa46b4a24ad448862f2921c622f64dd883ea4a894f"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/ExecutionsPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/ExecutionsPage.tsx",
+      "sha256": "d56a49694bb088b5aae28048021f114b287bcb46e0dde5e79ef0bc9f3340aaf3"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/NewCasePage.test.tsx",
+      "target": "mfe-cases/src/pages/NewCasePage.test.tsx",
+      "sha256": "ffe1babfe6d90face6b60ad9f3dc22e13999c5d330749c9fd8e3d73857bffa6b"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/NewCasePage.tsx",
+      "target": "mfe-cases/src/pages/NewCasePage.tsx",
+      "sha256": "16a122537f001f5971de8876bc9d1d390963a8ac05b2649ab4992161bfba8004"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/NewDecisionPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/NewDecisionPage.test.tsx",
+      "sha256": "1fe7e8f5e3402a3f0800e61da7047eb3866e010b00a7658643e5d055515c1618"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/NewDecisionPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/NewDecisionPage.tsx",
+      "sha256": "273af39923155416507f0bdd5a5320423e73ed9712878ea8ce823dd6d79595f5"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/NewWorkflowPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/NewWorkflowPage.test.tsx",
+      "sha256": "ef181a4713a972eafe422de4f8cd22a3e59ec6207520d4290934d8bd988744f3"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/NewWorkflowPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/NewWorkflowPage.tsx",
+      "sha256": "3bc488de77bb48006634283ab43150775faf2b485af58b96206a5ad04ebb3eb9"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/ProcessPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/ProcessPage.test.tsx",
+      "sha256": "b9e9e3dc1f90defd8c427b240a136095c7acec34e5e47df099d9cd2143f8f67b"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/ProcessPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/ProcessPage.tsx",
+      "sha256": "f6bdc46e58915afd4fec05b5c2db64a405cf9aceafca6e576919acdf530879ed"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/ResponsiveDefinitionLists.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/ResponsiveDefinitionLists.test.tsx",
+      "sha256": "94df4bfde34c8c82d6d477da4aa6fcdff4e473673939aab691fd8e02e1d60fcf"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/VersionsPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/VersionsPage.test.tsx",
+      "sha256": "f37bb6cf7e4e3cdf89bf5583caa9dacb2ee5c83a36bb310bfc1730f12904ce88"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/VersionsPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/VersionsPage.tsx",
+      "sha256": "16874994feb6cb1545103fd6bd0133578df768abed8f34bacbdb9783b5f5605d"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/WorkflowsPage.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/WorkflowsPage.test.tsx",
+      "sha256": "1eb802ef6665fc9438b99f4af83524f4845964f05ce2d4c0ea4084f859bd718f"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/WorkflowsPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/WorkflowsPage.tsx",
+      "sha256": "36eb0155e8cd90aaf919bd3106b2e4528a2d92b5d6f7a22b896118803fbede19"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/WorkflowVersionPage.context.test.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/WorkflowVersionPage.context.test.tsx",
+      "sha256": "587c6351084ab2c6e9371b36bb0249f0ec406ecc995baef9fea78c9e5d109249"
+    },
+    {
+      "file": "frontend/workflow-platform/src/pages/WorkflowVersionPage.tsx",
+      "target": "frontend/flowable/workflow-platform/src/pages/WorkflowVersionPage.tsx",
+      "sha256": "2c7a8d0b2d00fc908e335d3cf3836191ef4bf49817cea6bff82a85b94367398f"
+    },
+    {
+      "file": "frontend/workflow-platform/src/platform/runtime.ts",
+      "target": "frontend/flowable-shared-components/src/platform/runtime.ts",
+      "sha256": "45c516d455e7678cf7a120f37f23d63e8ac51fee7c1492e1386ae45b16c2ee1d"
+    },
+    {
+      "file": "frontend/workflow-platform/src/standalone.css",
+      "target": "frontend/flowable/workflow-platform/src/standalone.css",
+      "sha256": "fc1a88210ab9ce00dc3a15bd596709d82124365c09e7c33ac31be00e5139593e"
+    },
+    {
+      "file": "frontend/workflow-platform/src/styles.css",
+      "target": "frontend/flowable-shared-components/src/styles.css",
+      "sha256": "396a97e25f24b63dc0d6d68b5f1ff1fc0bb542ab1b72a3a04482583f0411b333"
+    },
+    {
+      "file": "frontend/workflow-platform/src/test/setup.ts",
+      "target": "frontend/flowable/workflow-platform/src/test/setup.ts",
+      "sha256": "977afde26bba6a51325908cd7713cbfdc87d18f06b78b237c8f364c44864b7de"
+    },
+    {
+      "file": "frontend/workflow-platform/src/vite-env.d.ts",
+      "target": "frontend/flowable/workflow-platform/src/vite-env.d.ts",
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    },
+    {
+      "file": "frontend/email-template-editor/src/api.ts",
+      "target": "frontend/flowable/email-template-editor/src/api.ts",
+      "sha256": "f65b8457c7b4e0438f1b678d93cbf34d88d36a771057d6fbd4e3cd96d8f9cf3f"
+    },
+    {
+      "file": "frontend/email-template-editor/src/App.tsx",
+      "target": "frontend/flowable/email-template-editor/src/App.tsx",
+      "sha256": "6c3d3db8f2cd97258037363fb318df8649048ec960887b1c7865ecdbf1f9acad"
+    },
+    {
+      "file": "frontend/email-template-editor/src/design.test.ts",
+      "target": "frontend/flowable/email-template-editor/src/design.test.ts",
+      "sha256": "2e1e795af066fd0cccfe718c3edc3c5ca57edd033929bd8d0a044f8c3540508c"
+    },
+    {
+      "file": "frontend/email-template-editor/src/design.ts",
+      "target": "frontend/flowable/email-template-editor/src/design.ts",
+      "sha256": "2f04be4893381a089f1f240089a67ebf8f2c55bc073d9e312b7c0140d2175853"
+    },
+    {
+      "file": "frontend/email-template-editor/src/DirectoryUserName.tsx",
+      "target": "frontend/flowable/email-template-editor/src/DirectoryUserName.tsx",
+      "sha256": "32b00754a80098296710cd9d6b77716cb3b0dc23b55704ed7ca62874c75a32ff"
+    },
+    {
+      "file": "frontend/email-template-editor/src/EmailTemplateEditorPage.directory.test.tsx",
+      "target": "frontend/flowable/email-template-editor/src/EmailTemplateEditorPage.directory.test.tsx",
+      "sha256": "f17bfc626c19aeebac3e0e9f6f04c5bbdf05126df534e4af47fb868404499d71"
+    },
+    {
+      "file": "frontend/email-template-editor/src/EmailTemplateEditorPage.test.tsx",
+      "target": "frontend/flowable/email-template-editor/src/EmailTemplateEditorPage.test.tsx",
+      "sha256": "dc0cee5b3258abc5171eb37a6e2301ea460dc59306a98ce4abcd11040c33ab70"
+    },
+    {
+      "file": "frontend/email-template-editor/src/EmailTemplateEditorPage.tsx",
+      "target": "frontend/flowable/email-template-editor/src/EmailTemplateEditorPage.tsx",
+      "sha256": "101d148c4115c62efc5c99bf54098889cbf599497f6801df8639e54339190bd8"
+    },
+    {
+      "file": "frontend/email-template-editor/src/hostIntegration.test.ts",
+      "target": "frontend/flowable/email-template-editor/src/hostIntegration.test.ts",
+      "sha256": "a76c336282158d7e8d9150579ba539d22021ca29adff9c6a1bc77a31c09a6659"
+    },
+    {
+      "file": "frontend/email-template-editor/src/styles.css",
+      "target": "frontend/flowable/email-template-editor/src/styles.css",
+      "sha256": "66ff0a94b85ac1dbe324c927b2a7b6531a36e0af6d81303c23950986579276a9"
+    },
+    {
+      "file": "frontend/email-template-editor/src/test/setup.ts",
+      "target": "frontend/flowable/email-template-editor/src/test/setup.ts",
+      "sha256": "977afde26bba6a51325908cd7713cbfdc87d18f06b78b237c8f364c44864b7de"
+    },
+    {
+      "file": "frontend/email-template-editor/src/types.ts",
+      "target": "frontend/flowable/email-template-editor/src/types.ts",
+      "sha256": "a5be81c567a9f097b5a4d22b00be1c70c5965d81a3543ac0b9be66f0a7f75645"
+    },
+    {
+      "file": "frontend/email-template-editor/src/vite-env.d.ts",
+      "target": "frontend/flowable/email-template-editor/src/vite-env.d.ts",
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    },
+    {
+      "file": "frontend/email-template-editor/src/workbenchBridge.ts",
+      "target": "frontend/flowable/email-template-editor/src/workbenchBridge.ts",
+      "sha256": "37153334ce546697ecacf9c1a5f57dd796a2577cf9bfeee7e336712d3b1e3f79"
+    }
+  ],
+  "actorAttributionAdaptation": {
+    "date": "2026-10-08",
+    "description": "Removed client actor defaults/headers from Workflow, Cases and Email; gateway owns verified stable actor IDs. Directory views fall back to the stored ID when a name cannot be resolved.",
+    "hashes": "sourceFiles.sha256 describes the original donor snapshot, not the current adapted destination."
+  }
+}

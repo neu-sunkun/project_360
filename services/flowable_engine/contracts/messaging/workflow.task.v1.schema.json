@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow.task.v1.schema.json",
+  "title": "workflow.task.v1",
+  "description": "Request from an EXTERNAL_TASK workflow step for another service to do a piece of work. Published by Workflow Service (RabbitMQ user 'workflow-service') to the topic exchange 'workflow.tasks' with the topic as routing key; a worker binds its own queue by topic prefix (for example 'pif.#'). Persistent, at least once: the worker processes each requestId once and answers with workflow.task-result.v1. The step waits, without holding a thread, until that answer arrives.",
+  "type": "object",
+  "required": ["requestId", "taskId", "topic", "processInstanceId", "variables", "requestedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "requestId": {
+      "description": "Unique per request, and the idempotency key. Flowable reuses an execution when a process loops back to a step, so a step that runs again sends a new requestId for the same taskId. Also the message_id.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "taskId": {
+      "description": "The waiting Flowable execution. The result names it so the step can continue; it is not unique across requests.",
+      "type": "string",
+      "maxLength": 64
+    },
+    "topic": {
+      "description": "The work, '<worker prefix>.<task>' in lower case, for example 'pif.send-order'. The step's app:externalTopic.",
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$"
+    },
+    "processInstanceId": { "type": "string", "maxLength": 64 },
+    "rootProcessInstanceId": { "type": ["string", "null"], "maxLength": 64 },
+    "businessKey": { "type": ["string", "null"], "maxLength": 255 },
+    "caseId": { "description": "The Case API case, when the process runs for one.", "type": ["string", "null"], "maxLength": 200 },
+    "caseNumber": { "type": ["string", "null"], "maxLength": 200 },
+    "variables": {
+      "description": "The process variables the step lists in app:externalInputVariables, as JSON scalars; a variable that is not set is null. Nothing else from the process is sent.",
+      "type": "object",
+      "maxProperties": 50,
+      "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$" },
+      "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+    },
+    "requestedAt": { "description": "When the step ran (ISO-8601 UTC).", "type": "string", "format": "date-time" }
+  }
+}

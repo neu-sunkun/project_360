@@ -1,0 +1,13 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  max-http-request-header-size: 16KB
+spring:
+  application:
+    name: cdb-service
+  jackson:
+    time-zone: UTC
+    use-jackson2-defaults: true
+    datatype:
+      datetime:
+        write-dates-as-timestamps: false

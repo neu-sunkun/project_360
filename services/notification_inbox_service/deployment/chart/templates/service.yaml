@@ -1,0 +1,84 @@
+{{- if not .Values.serviceAccount.podIdentity }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ required "serviceAccount.name is required" .Values.serviceAccount.name }}
+  annotations:
+    eks.amazonaws.com/role-arn: {{ required "serviceAccount.roleArn is required unless serviceAccount.podIdentity is true" .Values.serviceAccount.roleArn | quote }}
+automountServiceAccountToken: true
+---
+{{- end }}
+{{- if not (regexMatch "^[1-9][0-9]*$" (toString .Values.replicas)) }}
+{{- fail "shared-inbox replicas must be a positive integer" }}
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shared-inbox
+spec:
+  replicas: {{ .Values.replicas }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app.kubernetes.io/name: shared-inbox}
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+      labels: {app.kubernetes.io/name: shared-inbox}
+    spec:
+      terminationGracePeriodSeconds: 40
+      serviceAccountName: {{ required "serviceAccount.name is required" .Values.serviceAccount.name }}
+      automountServiceAccountToken: true
+      securityContext: {runAsNonRoot: true, runAsUser: 1000680000, runAsGroup: 0, fsGroup: 0}
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: inbox
+          image: "{{ required "registry is required" .Values.registry }}/{{ .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
+          ports: [{name: http, containerPort: 8083}]
+          envFrom:
+            - configMapRef: {name: {{ required "configMapName is required" .Values.configMapName }}}
+          env:
+            - { name: DATABASE_AUTH, value: "iam" }
+            - { name: AWS_REGION, value: {{ $.Values.awsRegion | quote }} }
+            - { name: DATABASE_ROLE_PREFIX, value: {{ $.Values.rolePrefix | quote }} }
+            - { name: DATABASE_SESSION_ROLE, value: "{{ $.Values.rolePrefix }}workbench_inbox_service" }
+            - {name: PORT, value: "8083"}
+            - {name: INBOX_RABBITMQ_PASSWORD_FILE, value: /run/secrets/inbox/broker.password}
+            - {name: INBOX_GATEWAY_KEY_FILE, value: /run/secrets/inbox/gateway.key}
+            - {name: JAVA_TOOL_OPTIONS, value: "-XX:MaxRAMPercentage=70"}
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 10
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: credentials, mountPath: /run/secrets/inbox, readOnly: true}
+      volumes:
+        - {name: tmp, emptyDir: {}}
+        - name: credentials
+          secret:
+            secretName: {{ required "credentialsSecretName is required" .Values.credentialsSecretName }}
+            defaultMode: 0440
+            items:
+              - {key: broker.password, path: broker.password}
+              - {key: gateway.key, path: gateway.key}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shared-inbox
+spec:
+  type: ClusterIP
+  selector: {app.kubernetes.io/name: shared-inbox}
+  ports: [{name: http, port: 8083, targetPort: http}]

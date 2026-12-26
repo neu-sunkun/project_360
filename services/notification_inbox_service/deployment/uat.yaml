@@ -1,0 +1,20 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# Replace every <placeholder> with the value agreed for UAT before the first UAT release.
+rolePrefix: uat_
+config:
+  # Amazon MQ (RabbitMQ) private AMQPS endpoint; the inbox-service user is created on the broker by the platform team.
+  INBOX_RABBITMQ_HOST: <uat-amazon-mq-host>
+  INBOX_RABBITMQ_PORT: "5671"
+  INBOX_RABBITMQ_TLS: "true"
+replicas: 1
+resources:
+  requests: {cpu: 250m, memory: 768Mi}
+  limits: {cpu: "1", memory: 768Mi}
+# Its own database and schema, as in the RDS accounts and schemas table.
+database:
+  name: notification_inbox
+  schema: notification_inbox
+# EKS Pod Identity: the platform-owned account below is associated with the uobkh-sg-uat-360portal-notification-inbox-eks-app role.
+serviceAccount:
+  name: uobkh-sg-uat-360portal-notification-inbox-app
+  podIdentity: true

@@ -1,0 +1,51 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "CronJob",
+  "metadata": {
+    "name": "pdpa-daily-processing",
+    "annotations": { "batch.workbench/trigger": "Successful CDB completion for the same GOLD publication; keep this CronJob suspended" },
+    "labels": { "app.kubernetes.io/name": "pdpa-daily-processing", "app.kubernetes.io/component": "data-processing" }
+  },
+  "spec": {
+    "schedule": "0 10 * * 1-5",
+    "timeZone": "Asia/Singapore",
+    "suspend": true,
+    "concurrencyPolicy": "Forbid",
+    "startingDeadlineSeconds": 900,
+    "successfulJobsHistoryLimit": 3,
+    "failedJobsHistoryLimit": 5,
+    "jobTemplate": {
+      "spec": {
+        "backoffLimit": 2,
+        "activeDeadlineSeconds": 5700,
+        "ttlSecondsAfterFinished": 604800,
+        "template": {
+          "metadata": { "labels": { "app.kubernetes.io/name": "pdpa-daily-processing", "app.kubernetes.io/component": "data-processing" } },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "securityContext": { "runAsNonRoot": true, "seccompProfile": { "type": "RuntimeDefault" } },
+            "containers": [{
+              "name": "processing",
+              "imagePullPolicy": "IfNotPresent",
+              "command": ["node"],
+              "args": ["/opt/workbench/deployment/gold-refresh/run.cjs", "pdpa"],
+              "env": [
+                { "name": "TZ", "value": "Asia/Singapore" },
+                { "name": "WORKBENCH_ENV_FILE", "value": "/dev/null" },
+                { "name": "RDS_CA_FILE", "value": "/etc/database-ca/ca-bundle.pem" }
+              ],
+              "resources": { "requests": { "cpu": "100m", "memory": "128Mi" }, "limits": { "cpu": "500m", "memory": "256Mi" } },
+              "securityContext": { "allowPrivilegeEscalation": false, "readOnlyRootFilesystem": true, "capabilities": { "drop": ["ALL"] } },
+              "volumeMounts": [
+                { "name": "tmp", "mountPath": "/tmp" },
+                { "name": "database-ca", "mountPath": "/etc/database-ca", "readOnly": true }
+              ]
+            }],
+            "volumes": [{ "name": "tmp", "emptyDir": { "sizeLimit": "16Mi" } }]
+          }
+        }
+      }
+    }
+  }
+}

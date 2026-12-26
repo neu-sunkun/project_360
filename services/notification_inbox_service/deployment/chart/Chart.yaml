@@ -1,0 +1,6 @@
+apiVersion: v2
+name: shared-inbox
+description: Private in-app notification inbox and change feed
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

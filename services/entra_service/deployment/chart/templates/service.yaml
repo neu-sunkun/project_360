@@ -1,0 +1,95 @@
+{{- if not .Values.serviceAccount.podIdentity }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ required "serviceAccount.name is required" .Values.serviceAccount.name }}
+  annotations:
+    eks.amazonaws.com/role-arn: {{ required "serviceAccount.roleArn is required unless serviceAccount.podIdentity is true" .Values.serviceAccount.roleArn | quote }}
+automountServiceAccountToken: true
+---
+{{- end }}
+{{- include "serviceAuth.validate" . }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shared-entra
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels: { app: shared-entra }
+  template:
+    metadata:
+      labels: { app: shared-entra }
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/config.yaml") . | sha256sum }}
+        credentials/revision: {{ .Values.credentialRevision | quote }}
+    spec:
+      serviceAccountName: {{ required "serviceAccount.name is required" .Values.serviceAccount.name }}
+      automountServiceAccountToken: true
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, fsGroup: 1000, seccompProfile: { type: RuntimeDefault } }
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: entra
+          image: "{{ required "registry is required" .Values.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports: [{ name: http, containerPort: 8095 }]
+          envFrom:
+            - configMapRef: { name: {{ .Values.configMapName | quote }} }
+          env:
+            - { name: DATABASE_AUTH, value: "iam" }
+            - { name: AWS_REGION, value: {{ $.Values.awsRegion | quote }} }
+            - { name: DATABASE_ROLE_PREFIX, value: {{ $.Values.rolePrefix | quote }} }
+            - { name: DATABASE_SESSION_ROLE, value: "{{ $.Values.rolePrefix }}workbench_entra_sync" }
+            - { name: ENTRA_APPS_FILE, value: /run/config/entra/applications.json }
+            - { name: ENTRA_TOKEN_ENCRYPTION_KEY_FILE, value: /run/secrets/entra/token-encryption.key }
+            - { name: ENTRA_GRAPH_CLIENT_SECRET_FILE, value: /run/secrets/entra-oauth/client.secret }
+            - { name: ENTRA_WEBHOOK_CLIENT_STATE_FILE, value: /run/secrets/entra/webhook-client-state.key }
+            - name: ENTRA_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Values.redis.credentialsSecret }}, key: {{ .Values.redis.passwordKey }} }
+            - { name: ENTRA_REDIS_URL, value: {{ printf "%s://:$(ENTRA_REDIS_PASSWORD)@%s:%v/%v" (ternary "rediss" "redis" (.Values.redis.tls | default false)) .Values.redis.host .Values.redis.port .Values.redis.database | quote }} }
+            {{- include "serviceAuth.env" . | trim | nindent 12 }}
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: { path: /ready, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+          volumeMounts:
+            - { name: credentials, mountPath: /run/secrets/entra, readOnly: true }
+            - { name: oauth, mountPath: /run/secrets/entra-oauth, readOnly: true }
+            - { name: config, mountPath: /run/config/entra, readOnly: true }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: credentials
+          secret:
+            secretName: {{ required "credentialsSecret is required" .Values.credentialsSecret | quote }}
+            defaultMode: 0440
+            items:
+              - { key: workbench-gateway.key, path: workbench-gateway.key }
+              - { key: token-encryption.key, path: token-encryption.key }
+              - { key: webhook-client-state.key, path: webhook-client-state.key }
+        - name: oauth
+          secret:
+            secretName: {{ .Values.oauthSecret }}
+            defaultMode: 0440
+            items: [{ key: {{ .Values.oauthSecretKey | quote }}, path: client.secret }]
+        - name: config
+          configMap:
+            name: {{ .Values.configMapName }}-applications
+            items: [{ key: applications.json, path: applications.json }]
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shared-entra
+spec:
+  selector: { app: shared-entra }
+  ports: [{ name: http, port: 8095, targetPort: http }]

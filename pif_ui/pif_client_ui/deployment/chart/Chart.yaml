@@ -1,0 +1,8 @@
+apiVersion: v2
+name: pif-client-ui
+description: >-
+  PIF client acceptance page: the public page a client opens from the emailed link (no login). Static files served by
+  nginx; the browser calls the Workbench gateway's public acceptance API directly.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

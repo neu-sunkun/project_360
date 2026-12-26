@@ -1,0 +1,28 @@
+// Gold's indexes: [name, table, expression, unique]. The Gold importer creates them in gold, and the daily jobs
+// create the same indexes on the copies they keep in each consuming database (gold-refresh/gold-copies.cjs).
+module.exports = [
+  ["account_id", "dim_account", "account_id"], ["account_number", "dim_account", "account_number"],
+  ["account_customer", "dim_account", "customer_id"], ["account_dealer", "dim_account", "dealer_code"],
+  ["account_group_number", "dim_account", "account_group_code, account_number, account_id"],
+  ["account_category", "dim_account", "trim(account_category)"], ["customer_id", "dim_customer", "customer_id"],
+  ["customer_identity", "dim_customer", "upper(trim(id_number))"], ["account_identity", "dim_account", "upper(trim(id_number))"],
+  ["dealer_code", "dim_dealer", "dealer_code"],
+  ["marketinfo_business_key", "dim_account_marketinfo", "companyid, branchid, eafid, acctno, acctsbno, mrktcd", true],
+  ["marketinfo_account_number", "dim_account_marketinfo", "acctno"],
+  ["marketinfo_account_id", "dim_account_marketinfo", "account_id"],
+  ["client_add_id", "fact_client_add", "client_add_id", true],
+  ["client_add_account", "fact_client_add", "account_id"],
+  ["client_add_number_date", "fact_client_add", "clino, dateup"],
+  ["client_add_date", "fact_client_add", "dateup, client_add_id"],
+  ["client_change_id", "fact_client_change", "client_change_id", true],
+  ["client_change_account", "fact_client_change", "account_id"],
+  ["client_change_number_date", "fact_client_change", "clino, dateup"],
+  ["client_change_date", "fact_client_change", "dateup, client_change_id"],
+  ["client_delete_id", "fact_client_delete", "client_delete_id", true],
+  ["client_delete_account", "fact_client_delete", "account_id"],
+  ["client_delete_number_date", "fact_client_delete", "clino, dateup"],
+  ["client_delete_date", "fact_client_delete", "dateup, client_delete_id"],
+  ["subs8_cliadd_date", "subs8_cliadd", "dateup, clino"],
+  ["subs8_clichg_date", "subs8_clichg", "dateup, chgcde, clino"],
+  ["subs8_clidel_date", "subs8_clidel", "dateup, clino"],
+];

@@ -1,0 +1,11 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# EKS dev previously stored CSVs in the gateway's emptyDir. Preserve that behaviour.
+# Pod replacement loses files, as before; jobs/metadata remain in PostgreSQL.
+rolePrefix: dev_
+exportStorageMode: ephemeral
+replicas: 1
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: "1", memory: 768Mi}
+serviceAccount:
+  roleArn: "<dev-export-service-role-arn>"

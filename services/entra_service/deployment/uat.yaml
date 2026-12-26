@@ -1,0 +1,31 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and `image.tag`.
+# Replace every <placeholder> with the value agreed for UAT before the first UAT release.
+# The uat Workbench Entra registration (public identifiers, not secrets).
+rolePrefix: uat_
+application:
+  tenantId: 7eadc1e1-1a4d-4f70-9305-931a048687ff
+  clientId: 2049b968-1864-4ad1-a385-38eb417098d5
+  # TEMPORARY: not a confirmed address. Sign-in needs the real UAT portal origin here, in the gateway and shell publicUrl,
+  # and as a redirect URI in the Entra registration.
+  publicBaseUrl: https://360portal-uat.aws002nonprod.uobkh.com
+  scope: api://2049b968-1864-4ad1-a385-38eb417098d5/UOBKH_SG_PROJECT360_Access
+# ElastiCache (Valkey) primary endpoint. It encrypts in transit, so tls: true makes the URL rediss://.
+redis:
+  host: master.uobkh-sg-uat-360portal-elasticache.l7pvbp.apse1.cache.amazonaws.com
+  tls: true
+serviceAuth:
+  # Must match the gateway's serviceAuth.issuer in this environment.
+  issuer: workbench-eks-uat
+  # The gateway Service serves plain HTTP inside the cluster; Istio must encrypt it (strict mTLS), hence transport: mesh.
+  gatewayUrl: "http://workbench-api:4000"
+  transport: mesh
+  directoryLookup:
+    callerWorkload: system:serviceaccount:uobkh-sg-uat-360portal:uobkh-sg-uat-360portal-pif-app
+replicas: 2
+resources:
+  requests: { cpu: 250m, memory: 768Mi }
+  limits: { cpu: "1", memory: 1Gi }
+# EKS Pod Identity: the platform-owned account below is associated with the uobkh-sg-uat-360portal-entra-access-eks-app role.
+serviceAccount:
+  name: uobkh-sg-uat-360portal-entra-access-app
+  podIdentity: true

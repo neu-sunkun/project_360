@@ -1,0 +1,29 @@
+version: 0.2
+# This buildspec lives in mfe-pif/ and is wired to its OWN CodePipeline,
+# triggered only by changes under mfe-pif/ (e.g. a CodeStar Connections
+# webhook scoped to that path, or a monorepo trigger filter). It never
+# runs when frontend/ or backend/ change, and nothing here ever touches
+# their pipelines - that's what makes a module release independent.
+phases:
+  install:
+    runtime-versions: { nodejs: 20 }
+  pre_build:
+    commands:
+      - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
+      - export IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c1-12)
+  build:
+    commands:
+      - npm install
+      - npm run build   # hashes mount.js + regenerates manifest.json together, see scripts/generate-manifest.mjs
+      - docker build -t $ECR_REGISTRY/mfe-pif:$IMAGE_TAG .
+  post_build:
+    commands:
+      - docker push $ECR_REGISTRY/mfe-pif:$IMAGE_TAG
+      # Roll out just this module's Deployment on the ROSA cluster - the
+      # shell's Deployment (frontend/backend) is a separate resource and
+      # is not part of this command.
+      - oc set image deployment/mfe-pif mfe-pif=$ECR_REGISTRY/mfe-pif:$IMAGE_TAG -n $NAMESPACE
+      - oc rollout status deployment/mfe-pif -n $NAMESPACE --timeout=120s
+artifacts:
+  files:
+    - dist/manifest.json  # convenient to publish as a build artifact for audit/rollback reference, even though it's baked into the image

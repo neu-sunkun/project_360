@@ -1,0 +1,52 @@
+name: workbench_shared_entra
+services:
+  entra-service:
+    image: workbench-shared-entra:local
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: ./.local/service.env
+        required: true
+    expose: ["8095"]
+    networks: [workbench]
+    volumes:
+      - type: bind
+        source: ./.local/applications.json
+        target: /run/secrets/entra/applications.json
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./.local/client.secret
+        target: /run/secrets/entra/client.secret
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./.local/sync-db.password
+        target: /run/secrets/entra/sync-db.password
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./.local/workbench-gateway.key
+        target: /run/secrets/entra/workbench-gateway.key
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./.local/webhook-client-state.key
+        target: /run/secrets/entra/webhook-client-state.key
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./.local/token-encryption.key
+        target: /run/secrets/entra/token-encryption.key
+        read_only: true
+        bind: { create_host_path: false }
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8095/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 30s
+networks:
+  workbench:
+    external: true
+    name: ${WORKBENCH_NETWORK:-workbench_appshell_default}

@@ -1,0 +1,17 @@
+{
+  "pif.client-confirmation": {
+    "description": "PIF email to the client, sent when the order is submitted",
+    "subject": "Product information: {{product}} {{clientCurrency}} {{clientAmount}} ({{orderId}})",
+    "textBody": "Dear {{clientName}},\n\nPlease find below the terms of the structured product order placed for account {{accountNumber}}.\n\nAmount: {{clientCurrency}} {{clientAmount}}\nIssuer: {{issuer}}\nProduct: {{product}}\nUnderlyings and initial spot reference prices:\n{{#underlyings}}\n- {{ticker}} {{name}}: {{spot}}\n{{/underlyings}}\nCurrency: {{currency}}\nTenor: {{tenor}}\nStrike: {{strike}}\nCoupon p.a.: {{coupon}}\nKnock-out: {{koType}} {{koLevel}}\nKnock-in: {{kiType}} {{kiLevel}}\nObservation frequency: {{observationFrequency}}\nInitial price basis: {{initialPriceBasis}}\nIssue price: {{issuePrice}}\nTrade date: {{tradeDate}}\nStrike date: {{strikeDate}}\nIssue date: {{issueDate}}\nFinal valuation date: {{finalValuationDate}}\nMaturity date: {{maturityDate}}\n\nYour trading representative is {{trName}} ({{trEmail}}).\nReference: {{orderId}}"
+  },
+  "pif.order-desk": {
+    "description": "Internal order email to the Products Desk for credit approval and order placement",
+    "subject": "Order for credit approval: {{product}} {{currency}} {{size}}, {{clientNames}} ({{orderId}})",
+    "textBody": "{{side}} order from {{trName}} ({{trCode}}, {{trEmail}}), quoted size {{size}}, for:\n{{#clients}}\n- {{name}} (a/c {{accountNumber}}): {{currency}} {{amount}}\n{{/clients}}\n\nQuote ID: {{quoteId}}\nIssuer: {{issuer}}\nProduct: {{product}}\nUnderlyings and initial spot reference prices:\n{{#underlyings}}\n- {{ticker}} {{name}}: {{spot}}\n{{/underlyings}}\nCurrency: {{currency}}\nTenor: {{tenor}}\nStrike: {{strike}}\nCoupon p.a.: {{coupon}}\nKnock-out: {{koType}} {{koLevel}}\nKnock-in: {{kiType}} {{kiLevel}}\nObservation frequency: {{observationFrequency}}\nInitial price basis: {{initialPriceBasis}}\nIssue price: {{issuePrice}}\nTrade date: {{tradeDate}}\nStrike date: {{strikeDate}}\nIssue date: {{issueDate}}\nFinal valuation date: {{finalValuationDate}}\nMaturity date: {{maturityDate}}\nEffective date offset: {{effectiveDateOffset}}\nReoffer price: {{reofferPrice}}\nClient price: {{clientPrice}}\n\nFee remarks (internal):\n{{feeRemarks}}\n\nReference: {{orderId}} (order {{orderId}})"
+  },
+  "pif.order-returned": {
+    "description": "Tells the TR an order email was returned by the verifier",
+    "subject": "Order returned: {{product}} for {{clientNames}} ({{orderId}})",
+    "textBody": "Dear {{trName}},\n\nYour order for {{clientNames}} was returned without being sent.\n\nNote from the verifier: {{note}}\n\nPlease send a corrected order to the order mailbox.\nReference: {{orderId}}"
+  }
+}

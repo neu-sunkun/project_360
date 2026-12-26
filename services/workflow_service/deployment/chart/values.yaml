@@ -1,0 +1,112 @@
+# Shared defaults for every environment. deployment/dev.yaml, uat.yaml and prod.yaml hold only what differs.
+# The pipeline sets `registry` (the ECR host), `image.tag` and `database.host`.
+#
+# No Ingress: open Swagger from a machine that can reach the cluster API, with
+#   kubectl -n <namespace> port-forward svc/workflow-service 8080:8080
+# then browse to http://localhost:8080/swagger-ui.html.
+
+# ECR registry host; set by the pipeline from the AWS account, so no account ID lives in Git.
+registry: ""
+# issuer, gatewayUrl, peerUrl and transport are set per environment.
+serviceAuth:
+  # JWT selected; complete docs/eks-service-jwt-settings-checklist.md before deployment.
+  enabled: true
+  workloadAudience: workbench-service-exchange
+# rbacUrl, brokerHost, brokerPort and brokerTls are set per environment (docs/eks-workflow-cases-checklist.md).
+workflowCases:
+  enabled: true
+  brokerVirtualHost: /
+  # Shared integration Secret; each broker user has its own password entry.
+  credentialsSecret: workflow-cases-credentials
+  passwordKey: WORKFLOW_RABBIT_PASSWORD
+  caseSecretName: workflow-cases-credentials
+  caseKey: case-api.key
+
+
+# Configures private RBAC reads and recovery for shared-key deployments.
+# Delegation independently validates Entra user access tokens.
+# This is a Secret reference only; never put the credential value in Helm values.
+executionRecovery:
+  gatewaySecretName: workflow-execution-recovery
+  gatewaySecretKey: gateway.key
+
+# Host and port are set by the pipeline. The Helm pre-rollout Job runs tools.MigrateApplication from the release
+# image with these DB settings before serving replacement. Runtime application Flyway is disabled. V1 establishes
+# the schemas before engine startup.
+database:
+  host: ""
+  port: 5432
+  name: workflow
+
+
+# UID the pods run as, with group 0.
+rosaLike:
+  uid: 1000680000
+
+# The email broker. host, port and tls are set per environment.
+rabbitmq:
+  virtualHost: /
+  # Optional comma-separated endpoints. UAT/prod use amqps://host:5671 only, with no URI credentials/vhost.
+  # An explicit URI scheme takes precedence over tls; leave empty to use host/port/tls.
+  addresses: ""
+  username: workflow-service
+  credentialsSecret: notification-dev-credentials
+  passwordKey: RABBITMQ_WORKFLOW_PASSWORD
+
+# Flowable's async executor and the notification outbox both lock rows in the database, so replicas share work.
+replicas: 1
+# Trusted service case creators (docs/group-voting.md). Workflow Service re-reads the list on each approval check.
+trustedCaseCreators: ["service:pif-service"]
+port: 8080
+image:
+  repository: workflow-service
+  tag: ""
+env:
+  SPRING_LIFECYCLE_TIMEOUT_PER_SHUTDOWN_PHASE: 20s
+  # Local operator test groups are opt-in; no test identities are shipped to EKS.
+  APPROVAL_GROUPS_FILE: ""
+  # Projected from trustedCaseCreators above; PIF cases are created as service:pif-service.
+  TRUSTED_CASE_CREATORS_FILE: /run/config/trusted-service-account-list/Trusted_Service_Account_List.json
+  TZ: Asia/Singapore
+  MESSAGING_ENABLED: "true"
+  EXTERNAL_TASKS_ENABLED: "true"
+  EXTERNAL_TASK_PRODUCERS: "pif-service=pif."
+  FLOWABLE_ASYNC_EXECUTOR_ENABLED: "true"
+  DELEGATION_ENABLED: "true"
+  # Enable only after all replicas use V19/V20 and the time-capable release.
+  DELEGATION_PERIOD_TIMES_ENABLED: "false"
+  DELEGATION_WORK_RETENTION_HOURS: "24"
+  DELEGATION_DELAY_MS: "60000"
+  DELEGATION_ALERT_DELAY_MS: "60000"
+  EXECUTION_RECOVERY_GATEWAY_KEY_FILE: /run/secrets/execution-recovery/gateway.key
+  DELEGATION_AUTH_MODE: entra
+  USER_DIRECTORY_PROVIDER: entra
+resources:
+  requests: { cpu: 500m, memory: 1536Mi }
+  limits: { memory: 1536Mi }
+
+# Database roles carry the environment's prefix (dev_, uat_, prod_; database/roles.txt), prepended to every database
+# username this chart renders. Set per environment.
+rolePrefix: ""
+
+# The pod's IAM role requires rds-db:connect on arn:aws:rds-db:<region>:<account>:dbuser:<cluster-resource-id>/<prefix>workflow_role.
+awsRegion: ap-southeast-1
+# How the pods get their IAM role:
+#   podIdentity: true   EKS Pod Identity. The platform creates the account `name` and its association with the role;
+#                       every pod of this chart that needs AWS uses it, and the chart creates no account. roleArn is unused.
+#   podIdentity: false  IRSA. This chart creates `name` and workflow-service-migrate. roleArn is required, and the role's trust
+#                       policy must name both.
+serviceAccount:
+  name: workflow-service
+  podIdentity: false
+  roleArn: ""
+
+# Every pod (Deployments, hook Jobs, CronJobs) runs on the EKS application node pool, which is labelled and tainted
+# workload-tier=application:NoSchedule. Rendered by templates/_scheduling.tpl.
+nodeSelector:
+  workload-tier: application
+tolerations:
+  - key: workload-tier
+    operator: Equal
+    value: application
+    effect: NoSchedule

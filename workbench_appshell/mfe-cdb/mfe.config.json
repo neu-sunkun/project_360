@@ -1,0 +1,7 @@
+{
+  "name": "mfe-cdb",
+  "moduleKey": "cdb",
+  "basePath": "/clients/inhouse-systems/cdb",
+  "contractVersion": 1,
+  "apiPrefixes": ["/cdb", "/exports"]
+}

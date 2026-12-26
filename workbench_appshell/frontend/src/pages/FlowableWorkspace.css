@@ -1,0 +1,18 @@
+/* Only migrated Workflow routes opt in; existing client remotes are unchanged. */
+.wb-workflow-workspace .wb-sidebar { height: 100%; }
+@media (max-width: 900px) {
+  .wb-workflow-workspace .wb-sidebar { width: 60px !important; }
+  .wb-workflow-workspace :is(.wb-sidebar__brand, .wb-sidebar__group-title, .wb-sidebar__label, .wb-sidebar__count, .wb-sidebar__recent) { display: none; }
+  .wb-workflow-workspace .wb-sidebar__header { padding-inline: 8px; justify-content: center; }
+  .wb-workflow-workspace .wb-sidebar__toggle { display: none; }
+  .wb-workflow-workspace .wb-sidebar__header::after { content: "WB"; color: #fff; font-size: 12px; font-weight: 700; }
+  .wb-workflow-workspace .wb-sidebar__item { justify-content: center; padding-inline: 6px; min-height: 44px; }
+  .wb-workflow-workspace .wb-topbar { gap: 10px; padding-inline: 12px; }
+  .wb-workflow-workspace :is(.wb-topbar__date, .wb-topbar__badge) { display: none; }
+}
+@media (max-width: 600px) {
+  .wb-workflow-workspace .wb-topbar { flex-wrap: wrap; height: auto; min-height: 56px; padding-block: 8px; }
+  .wb-workflow-workspace .wb-topbar__search { order: 3; flex-basis: 100%; max-width: none; }
+  .wb-workflow-workspace .wb-topbar__right { margin-left: auto; gap: 6px; }
+  .wb-workflow-workspace .wb-topbar__user-name { display: none; }
+}

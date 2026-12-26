@@ -1,0 +1,41 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and each portal's
+# image tag. Replace every <placeholder> before the first UAT release.
+#
+# Internet-facing, with Entra sign-in through the gateway. Entra Web redirect URIs for this environment:
+#   https://<uat-pif-tr-host>/api/auth/entra/callback/pif-tr
+#   https://<uat-pif-eam-host>/api/auth/entra/callback/pif-eam
+# The gateway release needs PIF_PORTAL_ENABLED=true, PIF_TR_ORIGIN=https://<uat-pif-tr-host> and
+# PIF_EAM_ORIGIN=https://<uat-pif-eam-host>. Put a WAF web ACL with rate limiting in front of both portals.
+
+# The Workbench gateway's HTTPS origin as seen from these pods (no path). Its certificate must be trusted by the
+# image's CA bundle. Note that nginx sends the portal's own Host header upstream.
+backendUrl: https://<uat-gateway-internal-host>
+
+portals:
+  tr:
+    replicas: 2
+    resources:
+      requests: { cpu: 100m, memory: 128Mi }
+      limits: { memory: 128Mi }
+    ingress: { host: <uat-pif-tr-host>, tlsSecretName: "", annotations: {} }
+  eam:
+    replicas: 2
+    resources:
+      requests: { cpu: 100m, memory: 128Mi }
+      limits: { memory: 128Mi }
+    ingress: { host: <uat-pif-eam-host>, tlsSecretName: "", annotations: {} }
+
+# The intended exposure is a public (internet-facing) HTTPS load balancer per portal host. The annotations assume the
+# AWS Load Balancer Controller (ALB); replace them if another ingress controller is chosen.
+ingress:
+  enabled: true
+  className: <uat-ingress-class>
+  annotations:
+    alb.ingress.kubernetes.io/scheme: <uat-ingress-scheme>
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/certificate-arn: <uat-acm-certificate-arn>
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06
+    alb.ingress.kubernetes.io/wafv2-acl-arn: <uat-waf-web-acl-arn>
+    alb.ingress.kubernetes.io/healthcheck-path: /healthz
+  tls: { enabled: true }

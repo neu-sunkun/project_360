@@ -1,0 +1,34 @@
+# EKS dev values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and each image tag.
+#
+# Users reach the shell through the internal NLB 360-dev-workbench-nlb by its DNS name, which is also the Entra
+# redirect URI (self-signed certificate for now). When the shell moves to another DNS name (including a new NLB's),
+# change publicUrl here, VITE_ENTRA_REDIRECT_URI in dev-deploy.json and the workbench_gateway_api deployment's
+# publicUrl and PUBLIC_URL, and register the new redirect URI in Entra.
+publicUrl: https://360-dev-workbench-nlb-08be6093f26a6a62.elb.ap-southeast-1.amazonaws.com
+
+# The chart's own NLB (templates/load-balancer.yaml), in every zone of the EC2 node groups, so the frontend pods are
+# not pinned to a zone. Off until the <dev-...> values are filled in: today the NLB is the hand-applied Service
+# workbench-nlb, which has one subnet and only reaches pods in that subnet's zone. To switch, delete that Service
+# (the NLB name below must be free, and an existing NLB's subnets and load balancer class are not changed in
+# place), then turn this on. The new NLB gets a new DNS name, so update publicUrl as above; reusing the old fixed IP
+# for its zone keeps the office's firewall rules valid.
+loadBalancer:
+  enabled: false
+  name: workbench-nlb
+  loadBalancerName: 360-dev-workbench-nlb
+  scheme: internal
+  certificateArn: <dev-acm-certificate-arn>
+  # One private subnet per zone; the office reaches the NLB at fixed IPs, one per subnet in the same order.
+  subnets: [<dev-private-subnet-zone-a>, <dev-private-subnet-zone-b>, <dev-private-subnet-zone-c>]
+  privateIPv4Addresses: [<dev-nlb-ip-zone-a>, <dev-nlb-ip-zone-b>, <dev-nlb-ip-zone-c>]
+
+frontend:
+  replicas: 1
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { memory: 128Mi }
+
+# Dev also deploys Reporting.
+mfes:
+  report:
+    image: { repository: workbench-mfe-reporting, tag: "" }

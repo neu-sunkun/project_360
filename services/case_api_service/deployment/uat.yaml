@@ -1,0 +1,25 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry`, `image.tag` and `database.host`.
+# Replace every <placeholder> with the value agreed for UAT before the first UAT release.
+rolePrefix: uat_
+serviceAuth:
+  # Must match the gateway's serviceAuth.issuer in this environment.
+  issuer: workbench-eks-uat
+  gatewayUrl: "https://<uat-gateway-internal-host>"
+  peerUrl: "https://<uat-workflow-service-internal-host>"
+  transport: tls
+workflowCases:
+  rbacUrl: "https://<uat-gateway-internal-host>"
+  # Amazon MQ (RabbitMQ) private AMQPS endpoint, the same one Workflow Service uses.
+  brokerHost: "<uat-amazon-mq-host>"
+  brokerPort: 5671
+  brokerTls: true
+env:
+  WORKFLOW_SERVICE_URL: "https://<uat-workflow-service-internal-host>"
+replicas: 2
+resources:
+  requests: { cpu: 500m, memory: 1536Mi }
+  limits: { memory: 1536Mi }
+# EKS Pod Identity: the platform-owned account below is associated with the uobkh-sg-uat-360portal-case-api-eks-app role.
+serviceAccount:
+  name: uobkh-sg-uat-360portal-case-api-app
+  podIdentity: true

@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/oidc.eks.ap-southeast-1.amazonaws.com/id/2D544674F4E4AA52C10D0CA379718DC7"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "oidc.eks.ap-southeast-1.amazonaws.com/id/2D544674F4E4AA52C10D0CA379718DC7:sub": "system:serviceaccount:dev:notification",
+          "oidc.eks.ap-southeast-1.amazonaws.com/id/2D544674F4E4AA52C10D0CA379718DC7:aud": "sts.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "rws-outbound",
+  "query": "export.sql",
+  "files": [
+    {
+      "key": "clients",
+      "filename": "EIP_clients.csv",
+      "columns": 11,
+      "encoding": "windows-1252",
+      "quoteColumns": [0, 2, 6, 7, 9]
+    },
+    {
+      "key": "oms",
+      "filename": "USG_ERPT_FEIPFLG_{YYYYMMDD}",
+      "columns": 1,
+      "encoding": "ascii",
+      "uniqueAscendingKey": "^[0-9]{7}$"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+# Isolated authentication lab only. No production databases, brokers, volumes or Entra bypass.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: workbench-api, namespace: workflow-jwt-lab}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: case-api, namespace: workflow-jwt-lab}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: workflow-jwt-lab-token-review}
+rules:
+  - apiGroups: [authentication.k8s.io]
+    resources: [tokenreviews]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: workflow-jwt-lab-token-review}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: workflow-jwt-lab-token-review}
+subjects:
+  - {kind: ServiceAccount, name: workbench-api, namespace: workflow-jwt-lab}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: service-jwt-lab-clients, namespace: workflow-jwt-lab}
+data:
+  clients.json: |
+    {"system:serviceaccount:workflow-jwt-lab:case-api":{"service":"case-api","grants":{"workflow-service":["case.read.service"],"workbench-api":["rbac.context"]}}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: workbench-api, namespace: workflow-jwt-lab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: service-jwt-lab-gateway}}
+  template:
+    metadata: {labels: {app: service-jwt-lab-gateway}}
+    spec:
+      serviceAccountName: workbench-api
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: gateway
+          image: LOCAL_GATEWAY_IMAGE
+          imagePullPolicy: Never
+          env:
+            - {name: SERVER_PORT, value: '4000'}
+            - {name: SERVER_SSL_ENABLED, value: 'true'}
+            - {name: SERVER_SSL_KEY_STORE, value: 'file:/run/lab/tls.p12'}
+            - {name: SERVER_SSL_KEY_STORE_TYPE, value: PKCS12}
+            - {name: SERVER_SSL_KEY_STORE_PASSWORD, valueFrom: {secretKeyRef: {name: service-jwt-lab, key: tls.password}}}
+            - {name: SERVICE_AUTH_MODE, value: jwt}
+            - {name: SERVICE_JWT_ISSUER, value: 'https://workbench-api:4000'}
+            - {name: SERVICE_JWT_SIGNING_KEY_FILE, value: /run/lab/signing.jwk}
+            - {name: SERVICE_JWT_CLIENTS_FILE, value: /run/clients/clients.json}
+            - {name: SERVICE_WORKLOAD_AUDIENCE, value: workbench-service-exchange}
+            - {name: SERVICE_KUBERNETES_API, value: 'https://kubernetes.default.svc'}
+            - {name: SERVICE_KUBERNETES_CA_FILE, value: /run/reviewer/ca.crt}
+            - {name: SERVICE_KUBERNETES_TOKEN_FILE, value: /run/reviewer/token}
+            - {name: EXPORT_WORKER_DISABLED, value: 'true'}
+            - {name: PIF_DATA_FILE, value: /tmp/pif/submissions.json}
+            - {name: PIF_EVENT_LOG_FILE, value: /tmp/pif/events.jsonl}
+            - {name: EXPORT_DATA_DIR, value: /tmp/exports}
+            - {name: BYPASS_AUTH, value: 'false'}
+          ports: [{name: https, containerPort: 4000}]
+          readinessProbe: {httpGet: {path: /health, port: https, scheme: HTTPS}, initialDelaySeconds: 10, periodSeconds: 5}
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 768Mi}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: keys, mountPath: /run/lab, readOnly: true}
+            - {name: clients, mountPath: /run/clients, readOnly: true}
+            - {name: reviewer, mountPath: /run/reviewer, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: keys, secret: {secretName: service-jwt-lab, defaultMode: 0440}}
+        - {name: clients, configMap: {name: service-jwt-lab-clients}}
+        - name: reviewer
+          projected:
+            defaultMode: 0440
+            sources:
+              - serviceAccountToken: {path: token, audience: 'https://kubernetes.default.svc.cluster.local', expirationSeconds: 600}
+              - configMap: {name: kube-root-ca.crt, items: [{key: ca.crt, path: ca.crt}]}
+        - {name: tmp, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: workbench-api, namespace: workflow-jwt-lab}
+spec:
+  selector: {app: service-jwt-lab-gateway}
+  ports: [{name: https, port: 4000, targetPort: https}]
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: case-api-client, namespace: workflow-jwt-lab}
+spec:
+  serviceAccountName: case-api
+  automountServiceAccountToken: false
+  securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
+  containers:
+    - name: client
+      image: curlimages/curl:8.16.0
+      command: [sh, -c, 'sleep 86400']
+      securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+      resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {memory: 64Mi}}
+      volumeMounts:
+        - {name: workload, mountPath: /run/workload, readOnly: true}
+        - {name: ca, mountPath: /run/ca, readOnly: true}
+        - {name: tmp, mountPath: /tmp}
+  volumes:
+    - name: workload
+      projected:
+        defaultMode: 0440
+        sources:
+          - serviceAccountToken: {path: token, audience: workbench-service-exchange, expirationSeconds: 600}
+          - serviceAccountToken: {path: wrong-audience, audience: unrelated-service, expirationSeconds: 600}
+    - {name: ca, configMap: {name: service-jwt-lab-ca}}
+    - {name: tmp, emptyDir: {}}

@@ -1,0 +1,11 @@
+# Operator-managed local test groups. Retain all existing live Compose overlays.
+services:
+  workflow-service:
+    environment:
+      APPROVAL_GROUPS_FILE: file:/run/config/approval-groups/groups.json
+    volumes:
+      - type: bind
+        source: ./.local/group-voting/groups.json
+        target: /run/config/approval-groups/groups.json
+        read_only: true
+        bind: { create_host_path: false }

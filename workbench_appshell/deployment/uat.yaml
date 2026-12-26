@@ -1,0 +1,17 @@
+# UAT (EKS) values. Shared defaults: deployment/chart/values.yaml. The pipeline sets `registry` and each image tag.
+# The shell's HTTPS origin, the same value as the workbench_gateway_api release's publicUrl and shared-entra's
+# publicBaseUrl. TEMPORARY until the host is confirmed; change all three together.
+publicUrl: https://360portal-uat.aws002nonprod.uobkh.com
+
+# Traffic enters through Istio (a VirtualService for the host above, to workbench-frontend:8080), so the chart creates no
+# load balancer of its own.
+loadBalancer:
+  enabled: false
+
+frontend:
+  # The UAT ECR repository for the shell is workbench-shell.
+  image: { repository: workbench-shell }
+  replicas: 2
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { memory: 128Mi }

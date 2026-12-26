@@ -1,0 +1,142 @@
+{
+  "defaults": {
+    "requiresAuth": true,
+    "roles": [
+      "*"
+    ],
+    "rateLimit": {
+      "windowMs": 60000,
+      "max": 300
+    },
+    "timeoutMs": 10000,
+    "breaker": {
+      "failureThreshold": 5,
+      "resetMs": 15000
+    },
+    "healthPath": "/health",
+    "methods": [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE"
+    ],
+    "forwardAuthorization": false
+  },
+  "services": [
+    {
+      "serviceKey": "hr", "roles": ["superadmin"],
+      "baseUrlEnv": "MS_HR_BASE_URL",
+      "pathPrefix": "/api/services/hr",
+      "stripPrefix": true,
+      "requiresAuth": true,
+      "m2m": true,
+      "m2mClientIdEnv": "MS_HR_M2M_CLIENT_ID",
+      "m2mClientSecretEnv": "MS_HR_M2M_CLIENT_SECRET",
+      "m2mTokenEndpointEnv": "M2M_TOKEN_ENDPOINT"
+    },
+    {
+      "serviceKey": "finance", "roles": ["superadmin"],
+      "baseUrlEnv": "MS_FINANCE_BASE_URL",
+      "pathPrefix": "/api/services/finance",
+      "stripPrefix": true,
+      "requiresAuth": true
+    },
+    {
+      "serviceKey": "workflow-platform",
+      "baseUrlEnv": "MS_WORKFLOW_PLATFORM_BASE_URL",
+      "pathPrefix": "/api/services/workflow-platform",
+      "stripPrefix": true,
+      "requiresAuth": true,
+      "roles": [
+        "*"
+      ],
+      "forwardAuthorization": true,
+      "timeoutMs": 30000,
+      "rateLimit": {
+        "windowMs": 60000,
+        "max": 600
+      },
+      "methods": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "HEAD"
+      ],
+      "healthPath": "/actuator/health"
+    },
+    {
+      "serviceKey": "workflow-platform-cases",
+      "baseUrlEnv": "MS_WORKFLOW_PLATFORM_CASES_BASE_URL",
+      "pathPrefix": "/api/services/workflow-platform-cases",
+      "stripPrefix": true,
+      "requiresAuth": true,
+      "roles": [
+        "*"
+      ],
+      "forwardAuthorization": true,
+      "timeoutMs": 30000,
+      "rateLimit": {
+        "windowMs": 60000,
+        "max": 600
+      },
+      "methods": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "HEAD"
+      ],
+      "healthPath": "/actuator/health"
+    },
+    {
+      "serviceKey": "workflow-platform-notifications",
+      "baseUrlEnv": "MS_WORKFLOW_PLATFORM_NOTIFICATIONS_BASE_URL",
+      "pathPrefix": "/api/services/workflow-platform-notifications",
+      "stripPrefix": true,
+      "requiresAuth": true,
+      "roles": [
+        "*"
+      ],
+      "forwardAuthorization": true,
+      "timeoutMs": 30000,
+      "rateLimit": {
+        "windowMs": 60000,
+        "max": 600
+      },
+      "methods": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "HEAD"
+      ],
+      "healthPath": "/actuator/health"
+    }
+  ],
+  "aggregates": [
+    {
+      "path": "/overview",
+      "roles": [
+        "superadmin"
+      ],
+      "timeoutMs": 4000,
+      "calls": [
+        {
+          "key": "hr",
+          "serviceKey": "hr",
+          "path": "/summary"
+        },
+        {
+          "key": "finance",
+          "serviceKey": "finance",
+          "path": "/summary"
+        }
+      ]
+    }
+  ]
+}

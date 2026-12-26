@@ -1,0 +1,32 @@
+.wb-login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: var(--wb-red, #c0392b);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.wb-login-button:hover:not(:disabled) {
+  background: var(--wb-red-600, #a32f23);
+}
+
+.wb-login-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.wb-login-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}

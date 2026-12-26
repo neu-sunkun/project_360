@@ -1,0 +1,54 @@
+{{- if .Values.database.bootstrap }}
+{{- if not .Values.serviceAccount.podIdentity }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: shared-entra-migrate
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-50"
+    helm.sh/hook-delete-policy: before-hook-creation
+    eks.amazonaws.com/role-arn: {{ required "serviceAccount.roleArn is required unless serviceAccount.podIdentity is true" .Values.serviceAccount.roleArn | quote }}
+automountServiceAccountToken: true
+---
+{{- end }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: shared-entra-database
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    spec:
+      restartPolicy: Never
+      # With Pod Identity the Job shares the runtime account: it exists before the hook and has the role association.
+      serviceAccountName: {{ ternary (required "serviceAccount.name is required" .Values.serviceAccount.name) "shared-entra-migrate" .Values.serviceAccount.podIdentity }}
+      automountServiceAccountToken: true
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, fsGroup: 1000, seccompProfile: { type: RuntimeDefault } }
+      {{- include "pod.scheduling" $.Values | trim | nindent 6 }}
+      containers:
+        - name: bootstrap
+          image: "{{ .Values.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          args: ["--bootstrap-database"]
+          env:
+            - { name: DATABASE_AUTH, value: "iam" }
+            - { name: AWS_REGION, value: {{ $.Values.awsRegion | quote }} }
+            - { name: DATABASE_ROLE_PREFIX, value: {{ $.Values.rolePrefix | quote }} }
+            - { name: ENTRA_GRAPH_TENANT_ID, value: {{ .Values.application.tenantId | quote }} }
+            - { name: ENTRA_SYNC_JDBC_URL, value: {{ printf "jdbc:aws-wrapper:postgresql://%s:%v/%s?sslmode=verify-full&sslrootcert=/app/rds-global-bundle.pem" .Values.database.host .Values.database.port .Values.database.name | quote }} }
+            - { name: ENTRA_SYNC_DB_USERNAME, value: "{{ .Values.rolePrefix }}entra_access_role" }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: {}
+{{- end }}

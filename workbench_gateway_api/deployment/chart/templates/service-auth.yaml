@@ -1,0 +1,65 @@
+{{- $serviceAuth := .Values.serviceAuth | default dict }}
+{{- $clients := deepCopy ($serviceAuth.clients | default dict) }}
+{{- $reservedScopes := list "notification.gateway" "notification.send" "notification.read" }}
+{{- range $client := $clients }}
+{{- if eq $client.service "workbench-api" }}
+{{- fail "serviceAuth.clients cannot use reserved service workbench-api" }}
+{{- end }}
+{{- range $scopes := $client.grants }}
+{{- range $scope := $scopes }}
+{{- if has $scope $reservedScopes }}
+{{- fail (printf "serviceAuth.clients cannot grant reserved scope %s" $scope) }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- if and (not .Values.serviceAccount.podIdentity) (or $serviceAuth.enabled (not (and .Values.dailyProcessing.enabled (eq (.Values.dailyProcessing.mode | default "service") "eks")))) }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ required "serviceAuth.serviceAccountName is required" $serviceAuth.serviceAccountName | quote }}
+  annotations:
+    eks.amazonaws.com/role-arn: {{ required "serviceAccount.roleArn is required unless serviceAccount.podIdentity is true" .Values.serviceAccount.roleArn | quote }}
+automountServiceAccountToken: true
+{{- end }}
+{{- if $serviceAuth.enabled }}
+---
+{{- $namespace := .Release.Namespace }}
+{{- $workflowSubject := printf "system:serviceaccount:%s:%s" $namespace (required "serviceAuth.workflowServiceAccount is required" $serviceAuth.workflowServiceAccount) }}
+{{- $caseSubject := printf "system:serviceaccount:%s:%s" $namespace (required "serviceAuth.caseApiServiceAccount is required" $serviceAuth.caseApiServiceAccount) }}
+{{- if or (hasKey $clients $workflowSubject) (hasKey $clients $caseSubject) }}
+{{- fail "serviceAuth.clients cannot override built-in Workflow/Case subjects" }}
+{{- end }}
+{{- $_ := set $clients $workflowSubject (dict "service" "workflow-service" "grants" (dict "workbench-api" (list "rbac.context" "rbac.identity" "rbac.groups" "case-session.verify") "case-api" (list "case.creator.read" "case.status.service") "notification" (list "notification.templates.read" "notification.outcomes.read"))) }}
+{{- $_ := set $clients $caseSubject (dict "service" "case-api" "grants" (dict "workbench-api" (list "rbac.context" "rbac.identity" "rbac.groups" "case-session.verify" "case-results.publish") "workflow-service" (list "case.catalog.user" "case.catalog.service" "case.start.user" "case.start.service" "case.read.user" "case.read.service" "case.responsibilities.user" "case.responsibilities.service" "case.recover.user"))) }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: workbench-service-jwt-clients
+data:
+  clients.json: {{ $clients | toJson | quote }}
+{{- if $serviceAuth.createTokenReviewRbac }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ printf "%s-%s-token-review" .Release.Namespace .Release.Name | trunc 63 | trimSuffix "-" }}
+rules:
+  - apiGroups: [authentication.k8s.io]
+    resources: [tokenreviews]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ printf "%s-%s-token-review" .Release.Namespace .Release.Name | trunc 63 | trimSuffix "-" }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ printf "%s-%s-token-review" .Release.Namespace .Release.Name | trunc 63 | trimSuffix "-" }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ $serviceAuth.serviceAccountName | quote }}
+    namespace: {{ .Release.Namespace | quote }}
+{{- end }}
+{{- end }}

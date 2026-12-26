@@ -1,0 +1,20 @@
+{
+  "$comment": "Optional scheduler only. Processing runs in the owning services. Use the service release for manual UAT runs.",
+  "release": "database-jobs",
+  "chart": "deployment/chart",
+  "values": "deployment/dev.yaml",
+  "images": [
+    {
+      "repository": "database-jobs",
+      "context": ".",
+      "dockerfile": "deployment/docker/database-jobs.Dockerfile",
+      "inputs": [
+        "deployment/docker/database-jobs.Dockerfile",
+        "deployment/docker/database-jobs.Dockerfile.dockerignore",
+        "deployment/docker/schedule.cjs",
+        "deployment/dev-deploy.json"
+      ],
+      "tagValue": "image.tag"
+    }
+  ]
+}

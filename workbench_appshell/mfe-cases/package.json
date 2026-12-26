@@ -1,0 +1,11 @@
+{
+  "name": "mfe-cases",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix ../frontend run build:cases",
+    "test": "npm --prefix ../frontend run check:cases",
+    "dev": "npm run build && npm --prefix ../frontend run preview:cases"
+  },
+  "description": "Independent Cases MFE artifact; dependency installation and shared source belong to the sibling frontend package."
+}

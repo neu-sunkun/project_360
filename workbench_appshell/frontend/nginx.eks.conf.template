@@ -1,0 +1,131 @@
+server {
+    listen 8080;
+    server_tokens off;
+    root /usr/share/nginx/html;
+
+    # Kubernetes DNS, for the per-module upstreams below (NGINX_ENTRYPOINT_LOCAL_RESOLVERS fills this in).
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+    # blob: for remoteLoader.js hash-verified module imports; 'unsafe-inline' for module/editor styles; report-only stays until EKS dev is checked.
+    set $csp "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
+
+    location /api/ {
+        proxy_pass ${BACKEND_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Temporary PIF Bedrock test: pif-service waits up to 180s for Bedrock, past nginx's default 60s read timeout.
+    location /api/pif-test/ {
+        proxy_pass ${BACKEND_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 200s;
+        client_max_body_size 1m;
+    }
+
+    # Temporary PIF sample-email upload (PIF Review test module): one raw .eml/.msg per request; pif-service accepts
+    # up to 10 MiB. Exact path, so the rest of /api/pif-test/ keeps its 1m limit.
+    location = /api/pif-test/intake/emails {
+        proxy_pass ${BACKEND_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        client_max_body_size 11m;
+        proxy_request_buffering off;
+    }
+
+    # Temporary PIF batch test: the upload is a .zip of sample order emails (pif-service accepts up to 50 MB),
+    # streamed to the gateway rather than buffered; Bedrock runs in the background, so no long read timeout.
+    location /api/pif-batch-test/ {
+        proxy_pass ${BACKEND_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        client_max_body_size 60m;
+        proxy_request_buffering off;
+        proxy_read_timeout 120s;
+        proxy_send_timeout 120s;
+    }
+
+    # The gateway's module links are paths, which need no rewriting. This is for a gateway image from before that, whose
+    # links are full URLs on PUBLIC_URL; remove it once none is deployed. Users may open
+    # the shell by another name for the same load balancer (its DNS name, a later corporate DNS name), and a
+    # manifest on a different origin then fails, e.g. on a certificate the browser was never told to accept. So
+    # serve them on whatever host this request came in on (TLS ends at the load balancer, hence https).
+    location = /api/modules {
+        proxy_pass ${BACKEND_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Accept-Encoding "";
+        sub_filter_types application/json;
+        sub_filter_once off;
+        sub_filter '"${PUBLIC_URL}/modules/' '"https://$host/modules/';
+    }
+
+    # UAM Customer Portal API (uam-customer-portal repository, Service uam-backend) on the shell's origin, where the
+    # portal calls it (UAM_API_BASE_URL = <publicUrl>/uam/v1). Uploads stream through: UAM accepts files up to
+    # about 150 MB. A variable upstream, so nginx starts even before uam-backend is deployed.
+    location ^~ /uam/ {
+        set $uam_backend http://uam-backend.${POD_NAMESPACE}.svc.cluster.local:3000;
+        proxy_pass $uam_backend$request_uri;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        client_max_body_size 160m;
+        proxy_request_buffering off;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+
+    # Federated modules on the shell's own origin, from the files the pod's init containers copy to
+    # /srv/modules/<module key>/ (chart/templates/workbench.yaml). Manifests are always revalidated so a release shows up;
+    # hashed bundles never change.
+    location ~ ^/modules/[a-z0-9-]+/manifest\.json$ {
+        root /srv;
+        add_header Cache-Control "no-cache, must-revalidate";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header Content-Security-Policy-Report-Only $csp always;
+        try_files $uri =404;
+    }
+    location ~ ^/modules/[a-z0-9-]+/mount\..+\.js$ {
+        root /srv;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header Content-Security-Policy-Report-Only $csp always;
+        try_files $uri =404;
+    }
+    location /modules/ {
+        root /srv;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header Content-Security-Policy-Report-Only $csp always;
+        try_files $uri =404;
+    }
+
+    # Hashed build assets never change; index.html must always be revalidated to pick up a new build.
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header Content-Security-Policy-Report-Only $csp always;
+        try_files $uri =404;
+    }
+
+    location / {
+        add_header Cache-Control "no-cache";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header Content-Security-Policy-Report-Only $csp always;
+        try_files $uri /index.html;
+    }
+}

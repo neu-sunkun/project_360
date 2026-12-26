@@ -1,0 +1,170 @@
+{
+  "realm": "workbench",
+  "enabled": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      { "name": "ta", "description": "Trading Adviser" },
+      { "name": "fin", "description": "Finance/Operations" },
+      { "name": "cus", "description": "Custody" },
+      { "name": "sup", "description": "Supervisor" },
+      { "name": "admin", "description": "Administrator" },
+      { "name": "tr", "description": "Trading Representative (PIF submitter)" },
+      { "name": "pwm", "description": "PWM Desk (PIF verifier)" }
+    ]
+  },
+  "clientScopes": [
+    {
+      "name": "aud-workbench-backend",
+      "protocol": "openid-connect",
+      "description": "Adds workbench-backend to the token audience so the API accepts frontend-obtained tokens",
+      "protocolMappers": [
+        {
+          "name": "audience-workbench-backend",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "workbench-backend",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "realm-roles-claim",
+      "protocol": "openid-connect",
+      "description": "Exposes realm roles as a flat top-level 'roles' claim (matches Entra ID's token shape so backend/src/auth/auth.js reads roles the same way from either provider)",
+      "protocolMappers": [
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "workbench-frontend",
+      "name": "Workbench Frontend (SPA)",
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "profile",
+        "roles",
+        "email",
+        "aud-workbench-backend",
+        "realm-roles-claim"
+      ]
+    },
+    {
+      "clientId": "workbench-backend",
+      "name": "Workbench Backend API + M2M service account",
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "secret": "change-me",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "bearerOnly": false,
+      "defaultClientScopes": ["profile", "roles", "realm-roles-claim"]
+    },
+    {
+      "clientId": "hr-service",
+      "name": "HR downstream microservice (m2m consumer)",
+      "description": "Example dedicated m2m client for the HR microservice, kept separate from workbench-backend so a leaked backend secret can't be replayed against HR.",
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "secret": "change-me-too",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "bearerOnly": false
+    },
+    {
+      "clientId": "pif-service",
+      "name": "PIF Trade Notification microservice (m2m consumer)",
+      "description": "Dedicated m2m client for the PIF service, so the gateway's token proves the call originated from the workbench backend without sharing the shared workbench-backend secret.",
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "secret": "change-me-pif",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "bearerOnly": false
+    },
+    {
+      "clientId": "reporting-service",
+      "name": "Reporting microservice (m2m consumer)",
+      "description": "Dedicated local M2M client for Reporting; replace development credentials in deployed environments.",
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "secret": "change-me-reporting",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "bearerOnly": false
+    }
+  ],
+  "users": [
+    {
+      "username": "supervisor",
+      "enabled": true,
+      "email": "supervisor@localhost",
+      "firstName": "Demo",
+      "lastName": "Supervisor",
+      "credentials": [{ "type": "password", "value": "supervisor123", "temporary": false }],
+      "realmRoles": ["sup"]
+    },
+    {
+      "username": "advisor",
+      "enabled": true,
+      "email": "advisor@localhost",
+      "firstName": "Demo",
+      "lastName": "Advisor",
+      "credentials": [{ "type": "password", "value": "advisor123", "temporary": false }],
+      "realmRoles": ["ta"]
+    },
+    {
+      "username": "trading-rep",
+      "enabled": true,
+      "email": "trading-rep@localhost",
+      "firstName": "Demo",
+      "lastName": "TradingRep",
+      "credentials": [{ "type": "password", "value": "tradingrep123", "temporary": false }],
+      "realmRoles": ["tr"]
+    },
+    {
+      "username": "pwm-desk",
+      "enabled": true,
+      "email": "pwm-desk@localhost",
+      "firstName": "Demo",
+      "lastName": "PwmDesk",
+      "credentials": [{ "type": "password", "value": "pwmdesk123", "temporary": false }],
+      "realmRoles": ["pwm"]
+    }
+  ]
+}

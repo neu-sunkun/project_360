@@ -1,0 +1,11 @@
+services:
+  api:
+    environment:
+      MODULES_CONFIG_PATH: /run/workbench-lan/modules.json
+      CORS_ORIGIN: http://localhost:5173,${LAN_PUBLIC_ORIGIN:?Prepare frontend LAN settings first}
+    volumes:
+      - type: bind
+        source: ${LAN_MODULES_FILE:?Prepare frontend LAN settings first}
+        target: /run/workbench-lan/modules.json
+        read_only: true
+        bind: { create_host_path: false }

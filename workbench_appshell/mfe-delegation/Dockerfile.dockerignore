@@ -1,0 +1,17 @@
+**
+!mfe-delegation/
+!mfe-delegation/**
+!deployment/docker/non-root-nginx.conf
+mfe-delegation/node_modules/**
+mfe-delegation/dist/**
+mfe-delegation/coverage/**
+mfe-delegation/*.log
+mfe-delegation/.env*
+mfe-delegation/.local/**
+mfe-delegation/.git/**
+!frontend/
+!frontend/flowable-shared-components/
+!frontend/flowable-shared-components/src/
+!frontend/flowable-shared-components/src/platform/
+!frontend/flowable-shared-components/src/platform/live.ts
+!frontend/flowable-shared-components/src/platform/runtime.ts

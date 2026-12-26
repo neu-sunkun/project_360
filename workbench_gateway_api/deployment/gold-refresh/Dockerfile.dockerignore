@@ -1,0 +1,28 @@
+# The API's root .dockerignore intentionally excludes operator tools. This build
+# has its own exact allowlist: no application code, env files or private runtime.
+*
+!tools/
+!tools/data-import/
+!tools/data-import/package.json
+!tools/data-import/package-lock.json
+!tools/data-import/migrate-client-data.js
+!tools/data-import/gold-job-checkpoint.js
+!tools/data-import/role-names.js
+!tools/data-import/database-auth.js
+!tools/data-import/gold-indexes.js
+!deployment/
+!deployment/gold-refresh/
+!deployment/gold-refresh/Dockerfile
+!deployment/gold-refresh/run.cjs
+!deployment/gold-refresh/recover.cjs
+!deployment/gold-refresh/gold-coordinator.cjs
+!deployment/gold-refresh/batch-runtime.cjs
+!deployment/gold-refresh/downstream-batch.cjs
+!deployment/gold-refresh/gold-copies.cjs
+!deployment/gold-refresh/*-runner.cjs
+!deployment/gold-refresh/kubernetes.cjs
+!deployment/gold-refresh/rws-files.cjs
+!deployment/gold-refresh/s3-outbound.cjs
+!deployment/gold-refresh/cdb-outbound.cjs
+!deployment/gold-refresh/rws-outbound/
+!deployment/gold-refresh/rws-outbound/definition.json

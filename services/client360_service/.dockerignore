@@ -1,0 +1,6 @@
+**/.git
+.env*
+.local
+target
+.mvn-cache
+.npm-cache

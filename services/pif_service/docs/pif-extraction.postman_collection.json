@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "PIF - OpenAI on Bedrock extraction",
+    "description": "Bedrock Converse through PIF's application inference profile arn:aws:bedrock:ap-southeast-1:542795122026:application-inference-profile/rempxvjv11ck (Singapore), AWS SDK SigV4. Global routing is approved and enabled for the local pilot. AWS currently denies invocation through an Organizations service control policy: expect BEDROCK_ORGANIZATION_POLICY_DENIED until an administrator resolves it. No API key header is required. No orders are stored or emails sent.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8086" }
+  ],
+  "item": [
+    {
+      "name": "Extract trade and client references",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subject\": \"Synthetic FCN order\",\n  \"body\": \"Issuer: Example Bank\\nProduct: FCN\\nCurrency: USD\\nTenor: 6M\\nSize: USD 100,000\\nStrike: 80%\\nCoupon: 12%\\nClient account 1000123: USD 100,000\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/v1/extractions"
+      }
+    }
+  ]
+}

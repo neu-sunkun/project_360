@@ -1,0 +1,7 @@
+{
+  "name": "mfe-admin",
+  "moduleKey": "access",
+  "basePath": "/admin/access",
+  "contractVersion": 1,
+  "apiPrefixes": ["/entra/groups", "/rbac", "/services/workflow-platform-cases/api/v1/request-types"]
+}

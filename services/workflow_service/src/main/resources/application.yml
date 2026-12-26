@@ -1,0 +1,174 @@
+workflow-task-delegation:
+  gateway-trust-file: ${FEATURE_TRUST_FILE:}
+
+spring:
+  application:
+    name: workflow-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/workflow_platform}
+    username: ${DB_USERNAME:workflow}
+    password: ${DB_PASSWORD:workflow_local_only}
+    hikari:
+      connection-init-sql: SET TIME ZONE 'Asia/Singapore'
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: application
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: false
+    default-schema: application
+    schemas: application
+    locations: classpath:db/migration,classpath:db/vendor/{vendor}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:workflow-service}
+    password: ${RABBITMQ_PASSWORD:workflow_local_only}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    # Native SPRING_RABBITMQ_ADDRESSES also accepts amqps:// endpoints; its URI scheme takes precedence.
+    # Keep credentials/vhost separate from endpoint URIs. TLS uses the JVM trust roots and checks the hostname.
+    ssl:
+      enabled: ${RABBITMQ_TLS:false}
+      validate-server-certificate: true
+      verify-hostname: true
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    # Only the external task result listener consumes here: a result that keeps failing is retried, then
+    # dead-lettered to workflow.task-results.v1.dlq, never requeued in a loop; a missing queue is not fatal.
+    listener:
+      simple:
+        default-requeue-rejected: false
+        missing-queues-fatal: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1s
+          multiplier: 2
+          max-interval: 10s
+
+flowable:
+  eventregistry:
+    enabled: false
+  database-schema: flowable
+  database-schema-update: true
+  async-executor-activate: ${FLOWABLE_ASYNC_EXECUTOR_ENABLED:true}
+  history-level: audit
+  check-process-definitions: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+case-api:
+  base-url: ${CASE_API_URL:http://localhost:8081}
+
+approval-groups:
+  file: ${APPROVAL_GROUPS_FILE:}
+
+trusted-case-creators:
+  file: ${TRUSTED_CASE_CREATORS_FILE:}
+
+workflow:
+  cors:
+    allowed-origins: "${CORS_ORIGIN:}"
+  reminders:
+    test-seconds-enabled: ${REMINDER_TEST_SECONDS_ENABLED:false}
+
+notification-service:
+  base-url: ${NOTIFICATION_SERVICE_URL:http://localhost:8082}
+  legacy-template-key: ${NOTIFICATION_LEGACY_TEMPLATE_KEY:workflow.legacy-inline}
+  legacy-template-version: ${NOTIFICATION_LEGACY_TEMPLATE_VERSION:1}
+  outcomes:
+    enabled: ${NOTIFICATION_OUTCOMES_ENABLED:true}
+    delay-ms: ${NOTIFICATION_OUTCOMES_DELAY_MS:15000}
+  messaging:
+    exchange: ${NOTIFICATION_EXCHANGE:notification}
+    routing-key: ${NOTIFICATION_ROUTING_KEY:notification.send.v1}
+    producer-user: ${NOTIFICATION_PRODUCER_USER:workflow-service}
+
+# EXTERNAL_TASK steps: requests to workflow.tasks (routing key = topic) and results from workflow.task-results, on the
+# spring.rabbitmq broker. Needs messaging.enabled too, and the workflow-service user's configure/write/read rights on
+# workflow.* first; off until then. Requests written while off wait in external_task_outbox.
+external-tasks:
+  enabled: ${EXTERNAL_TASKS_ENABLED:false}
+  poll-interval-ms: ${EXTERNAL_TASKS_POLL_INTERVAL_MS:1000}
+  # Which broker users may answer which topics: user=topic prefix, comma-separated.
+  producers: ${EXTERNAL_TASK_PRODUCERS:}
+
+
+messaging:
+  enabled: ${MESSAGING_ENABLED:false}
+  outbox:
+    poll-interval-ms: ${OUTBOX_POLL_INTERVAL_MS:60000}
+    batch-size: ${OUTBOX_BATCH_SIZE:20}
+    max-publish-attempts: ${OUTBOX_MAX_PUBLISH_ATTEMPTS:10}
+    confirm-timeout-seconds: ${OUTBOX_CONFIRM_TIMEOUT_SECONDS:10}
+
+server:
+  shutdown: graceful
+  error:
+    include-message: never
+
+user-directory:
+  provider: ${USER_DIRECTORY_PROVIDER:disabled}
+  local-users: ${USER_DIRECTORY_LOCAL_USERS:classpath:directory/local-users.json}
+  entra:
+    tenant-id: ${USER_DIRECTORY_ENTRA_TENANT_ID:}
+    client-id: ${USER_DIRECTORY_ENTRA_CLIENT_ID:}
+    client-secret: ${USER_DIRECTORY_ENTRA_CLIENT_SECRET:}
+delegation:
+  enabled: ${DELEGATION_ENABLED:false}
+  auth-mode: ${DELEGATION_AUTH_MODE:gateway-key}
+  entra:
+    tenant-id: ${DELEGATION_ENTRA_TENANT_ID:}
+    audience: ${DELEGATION_ENTRA_AUDIENCE:}
+    v1-audience: ${DELEGATION_ENTRA_V1_AUDIENCE:}
+    scope: ${DELEGATION_ENTRA_SCOPE:}
+    allowed-client-ids: ${DELEGATION_ENTRA_ALLOWED_CLIENT_IDS:}
+    token-versions: ${DELEGATION_ENTRA_TOKEN_VERSIONS:2.0}
+  delay-ms: ${DELEGATION_DELAY_MS:60000}
+  period-times-enabled: ${DELEGATION_PERIOD_TIMES_ENABLED:false}
+  wake-enabled: true
+  cleanup-delay-ms: 3600000
+  work-retention-hours: ${DELEGATION_WORK_RETENTION_HOURS:24}
+  alert-delay-ms: ${DELEGATION_ALERT_DELAY_MS:60000}
+  gateway-key-file: ${DELEGATION_GATEWAY_KEY_FILE:${EXECUTION_RECOVERY_GATEWAY_KEY_FILE:}}
+execution-recovery:
+  gateway-key-file: ${EXECUTION_RECOVERY_GATEWAY_KEY_FILE:}
+  case-key-file: ${EXECUTION_RECOVERY_CASE_KEY_FILE:}
+
+case-notifications:
+  enabled: ${CASE_NOTIFICATIONS_ENABLED:false}
+  workbench-url: ${CASE_NOTIFICATIONS_WORKBENCH_URL:}
+  key-file: ${CASE_NOTIFICATIONS_KEY_FILE:}
+  group-map: '${CASE_NOTIFICATIONS_GROUP_MAP:{}}'
+  delay-ms: ${CASE_NOTIFICATIONS_DELAY_MS:60000}
+
+workbench-rbac:
+  base-url: ${WORKBENCH_RBAC_URL:}
+
+workflow.live:
+  enabled: ${WORKFLOW_LIVE_ENABLED:false}
+  fallback-ms: ${WORKFLOW_LIVE_FALLBACK_MS:60000}
+  rabbit:
+    host: ${WORKFLOW_LIVE_RABBIT_HOST:inbox-rabbitmq}
+    port: ${WORKFLOW_LIVE_RABBIT_PORT:5672}
+    username: ${WORKFLOW_LIVE_RABBIT_USERNAME:workflow-service}
+    password-file: ${WORKFLOW_LIVE_RABBIT_PASSWORD_FILE:}
+    virtual-host: ${WORKFLOW_LIVE_RABBIT_VHOST:/}
+    tls: ${WORKFLOW_LIVE_RABBIT_TLS:false}

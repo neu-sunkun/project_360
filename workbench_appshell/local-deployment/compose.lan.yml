@@ -1,0 +1,21 @@
+# Opt-in LAN access; load after compose.local.yml using ignored lan.env.
+services:
+  frontend:
+    build:
+      args:
+        WORKBENCH_ENTRA_REDIRECT_URI: origin
+    ports:
+      - "${LAN_IP:?Run setup-lan.ps1 first}:5443:5443"
+    volumes:
+      - type: bind
+        source: ./local-deployment/nginx.lan.conf
+        target: /etc/nginx/conf.d/lan.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${LAN_CERT_DIRECTORY:?Run setup-lan.ps1 first}
+        target: /run/lan-tls
+        read_only: true
+        bind:
+          create_host_path: false

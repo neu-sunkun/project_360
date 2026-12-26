@@ -1,0 +1,116 @@
+name: workflow-platform-services
+
+services:
+  workflow-postgres:
+    image: postgres:18.6-alpine3.23
+    environment:
+      POSTGRES_DB: workflow_platform
+      POSTGRES_USER: workflow
+      POSTGRES_PASSWORD: workflow_local_only
+    ports:
+      - "5433:5432"
+    volumes:
+      - workflowpgdata:/var/lib/postgresql
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workflow -d workflow_platform"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  workflow-service:
+    build: ../workflow_service
+    depends_on:
+      workflow-postgres:
+        condition: service_healthy
+    environment:
+      SERVICE_AUTH_MODE: shared-key
+      SPRING_PROFILES_ACTIVE: local
+      USER_DIRECTORY_PROVIDER: ${USER_DIRECTORY_PROVIDER:-local}
+      USER_DIRECTORY_ENTRA_TENANT_ID: ${USER_DIRECTORY_ENTRA_TENANT_ID:-}
+      USER_DIRECTORY_ENTRA_CLIENT_ID: ${USER_DIRECTORY_ENTRA_CLIENT_ID:-}
+      USER_DIRECTORY_ENTRA_CLIENT_SECRET: ${USER_DIRECTORY_ENTRA_CLIENT_SECRET:-}
+      DB_URL: jdbc:postgresql://workflow-postgres:5432/workflow_platform
+      DB_USERNAME: workflow
+      DB_PASSWORD: workflow_local_only
+      CASE_API_URL: http://case-api:8081
+      FLOWABLE_ASYNC_EXECUTOR_ENABLED: "true"
+      REMINDER_TEST_SECONDS_ENABLED: ${REMINDER_TEST_SECONDS_ENABLED:-true}
+      EXECUTION_RECOVERY_GATEWAY_KEY_FILE: /run/secrets/execution-recovery-gateway
+      EXECUTION_RECOVERY_CASE_KEY_FILE: /run/secrets/execution-recovery-case
+      WORKBENCH_RBAC_URL: ${WORKBENCH_RBAC_URL:-http://host.docker.internal:4000}
+      MESSAGING_ENABLED: "true"
+      NOTIFICATION_SERVICE_URL: http://host.docker.internal:8082
+      RABBITMQ_HOST: host.docker.internal
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: workflow-service
+      RABBITMQ_PASSWORD: workflow_local_only
+      RABBITMQ_VHOST: /
+    volumes:
+      - type: bind
+        source: ./.local/execution-recovery/gateway.key
+        target: /run/secrets/execution-recovery-gateway
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./.local/execution-recovery/case-api.key
+        target: /run/secrets/execution-recovery-case
+        read_only: true
+        bind: { create_host_path: false }
+    ports:
+      - "8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 45s
+
+  case-api:
+    build: ../case_api_service
+    depends_on:
+      workflow-postgres:
+        condition: service_healthy
+      workflow-service:
+        condition: service_healthy
+    environment:
+      SERVICE_AUTH_MODE: shared-key
+      DB_URL: jdbc:postgresql://workflow-postgres:5432/workflow_platform
+      DB_USERNAME: workflow
+      DB_PASSWORD: workflow_local_only
+      WORKFLOW_SERVICE_URL: http://workflow-service:8080
+      EXECUTION_RECOVERY_GATEWAY_KEY_FILE: /run/secrets/execution-recovery-gateway
+      EXECUTION_RECOVERY_CASE_KEY_FILE: /run/secrets/execution-recovery-case
+      WORKBENCH_RBAC_URL: ${WORKBENCH_RBAC_URL:-http://host.docker.internal:4000}
+    volumes:
+      - type: bind
+        source: ./.local/execution-recovery/gateway.key
+        target: /run/secrets/execution-recovery-gateway
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./.local/execution-recovery/case-api.key
+        target: /run/secrets/execution-recovery-case
+        read_only: true
+        bind: { create_host_path: false }
+    ports:
+      - "8081:8081"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8081/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+networks:
+  default:
+    name: workflow-platform-integration
+
+volumes:
+  workflowpgdata:
+    external: true
+    name: workflow-platform_workflow-postgres-data

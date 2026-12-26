@@ -1,0 +1,22 @@
+# Keep build products, local configuration and credentials out of service commits.
+/*_service/target/
+/*_service/.mvn-cache/
+/*_service/.local/
+/*_service/.env
+/*_service/.env.*
+!/*_service/.env.example
+/*_service/**/*.class
+/*_service/**/*.jar
+!/*_service/.mvn/wrapper/maven-wrapper.jar
+/*_service/**/*.log
+/*_service/**/*.key
+/*_service/**/*.pem
+/*_service/**/*.p12
+/*_service/**/*.pfx
+/*_service/**/*.jks
+/*_service/**/kubeconfig*
+/*_service/**/.kube/
+/*_service/**/*credentials*.json
+/*_service/**/*-secret.json
+/*_service/.idea/
+/*_service/.vscode/
