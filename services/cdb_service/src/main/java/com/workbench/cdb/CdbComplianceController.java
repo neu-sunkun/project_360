@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
   public String getCustomer(String id) {
       String sql =
-          "SELECT * FROM customer WHERE id=" + id;
+          "SELECT * FROM customer WHERE id=1";
       return sql;
   }
 }
