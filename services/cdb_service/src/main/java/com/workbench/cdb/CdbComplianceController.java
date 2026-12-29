@@ -9,4 +9,12 @@ import org.springframework.web.bind.annotation.*;
   public CdbComplianceController(CdbCompliance compliance){this.compliance=compliance;}
   @GetMapping("/api/cdb/clients/{clientId}/accounts")
   public Object accounts(HttpServletRequest request,@PathVariable String clientId,@RequestParam(defaultValue="0")int page){User.from(request);return compliance.accounts(clientId,page);}
+
+
+  
+  public String getCustomer(String id) {
+      String sql =
+          "SELECT * FROM customer WHERE id=1";
+      return sql;
+  }
 }
